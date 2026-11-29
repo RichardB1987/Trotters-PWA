@@ -150,6 +150,15 @@
         .select-mode .player-card { animation: wiggle 0.9s ease-in-out infinite; cursor: pointer; }
         .player-card.is-winner { box-shadow: 0 0 0 6px var(--yellow), 0 0 30px 10px rgba(255, 210, 63, 0.9); }
 
+        /* Leader glow: while somebody is above zero, the cow eyes of the player(s)
+           sharing the top score light up. It is a visual hint only - the eye
+           shapes, the score circle, the +/- tap halves, the score maths and the
+           Pink Cow badge are all untouched. */
+        .player-card.is-leader .cow-eye { fill: #ffe873; }
+        .player-card.is-leader .cow-eyes { filter: drop-shadow(0 0 3px rgba(255, 210, 63, 0.95)) drop-shadow(0 0 7px rgba(255, 210, 63, 0.55)); animation: eyeGlow 1.8s ease-in-out infinite; }
+        @keyframes eyeGlow { 0%, 100% { opacity: 0.82; } 50% { opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { .player-card.is-leader .cow-eyes { animation: none; } }
+
         .p-who { flex: 0 0 auto; width: 84px; display: flex; flex-direction: column; align-items: center; min-width: 0; }
         .p-avatar { width: 72px; height: 78px; background: #eaf8f4; border: 3px solid var(--ink); border-radius: 50%; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
         .p-avatar svg { width: 100%; height: 100%; }
@@ -479,9 +488,11 @@
                 '<path d="M22 26L16 8L34 20Z" fill="#ffd23f" stroke="#111" stroke-width="2.5"/>' +
                 '<rect x="4" y="24" width="50" height="64" rx="22" fill="#fff" stroke="#111" stroke-width="4"/>' +
                 '<path d="M6 38Q6 26 22 26L30 26Q16 34 18 50Q6 50 6 38Z" fill="#111"/>' +
-                '<ellipse cx="20" cy="46" rx="7" ry="9" fill="#fff" stroke="#111" stroke-width="3"/>' +
-                '<ellipse cx="38" cy="46" rx="7" ry="9" fill="#fff" stroke="#111" stroke-width="3"/>' +
+                '<g class="cow-eyes">' +
+                '<ellipse class="cow-eye" cx="20" cy="46" rx="7" ry="9" fill="#fff" stroke="#111" stroke-width="3"/>' +
+                '<ellipse class="cow-eye" cx="38" cy="46" rx="7" ry="9" fill="#fff" stroke="#111" stroke-width="3"/>' +
                 '<circle cx="21" cy="48" r="3.5" fill="#111"/><circle cx="37" cy="48" r="3.5" fill="#111"/>' +
+                '</g>' +
                 '<rect x="9" y="62" width="40" height="27" rx="12" fill="#f06ab0" stroke="#111" stroke-width="3.5"/>' +
                 '<path d="M21 74Q19 81 25 81M37 74Q39 81 33 81" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>' +
                 '</g>' +
@@ -769,6 +780,15 @@
             playSound('moo');                       // the Pink Cow has gone back to the pen
         }
 
+        // Leader eye-glow: every player on the top score glows, but only once
+        // somebody is actually above zero - a fresh 0-0 game has no leader.
+        function leaderIndexes() {
+            if (!game || !game.players.length) return [];
+            const top = Math.max(...game.players.map(p => p.score));
+            if (top <= 0) return [];
+            return game.players.map((p, i) => (p.score === top ? i : -1)).filter(i => i !== -1);
+        }
+
         // Winners: 8+ points and NOT holding the Pink Cow. Highest score wins.
         function findWinners() {
             const eligible = [];
@@ -796,11 +816,11 @@
         // ---------------------------------------------------------------
         // Rendering
         // ---------------------------------------------------------------
-        function buildCard(p, i, flip, winners) {
+        function buildCard(p, i, flip, winners, leaders) {
             const hasCow = game.holder === i;
             const blocked = hasCow && p.score >= WIN_SCORE;
             const el = document.createElement('div');
-            el.className = 'player-card' + (hasCow ? ' has-cow' : '') + (winners.indexOf(i) !== -1 ? ' is-winner' : '');
+            el.className = 'player-card' + (hasCow ? ' has-cow' : '') + (winners.indexOf(i) !== -1 ? ' is-winner' : '') + (leaders.indexOf(i) !== -1 ? ' is-leader' : '');
             el.dataset.idx = i;
             el.innerHTML =
                 '<div class="p-who"><div class="p-avatar">' + avatarSvg(p.avatar) + '</div><div class="p-name"></div></div>' +
@@ -819,12 +839,13 @@
             document.body.classList.toggle('select-mode', selectMode);
 
             const winners = checkWin();
+            const leaders = leaderIndexes();
             const half = Math.ceil(game.players.length / 2);
             const left = $('leftSide'), right = $('rightSide');
             left.innerHTML = ''; right.innerHTML = '';
             game.players.forEach((p, i) => {
-                if (i < half) left.appendChild(buildCard(p, i, false, winners));
-                else right.appendChild(buildCard(p, i, true, winners));
+                if (i < half) left.appendChild(buildCard(p, i, false, winners, leaders));
+                else right.appendChild(buildCard(p, i, true, winners, leaders));
             });
 
             // Pen: only the Pink Cow lives here, and only while nobody holds it
