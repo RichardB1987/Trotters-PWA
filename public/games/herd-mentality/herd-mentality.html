@@ -165,8 +165,11 @@
         .float-pop { position: absolute; left: 50%; top: 20%; font-weight: 900; font-size: 1.8rem; color: var(--yellow); text-shadow: 2px 2px 0 var(--ink); pointer-events: none; animation: floatUp 0.8s ease-out forwards; z-index: 5; }
         .float-pop.minus { color: #ff8a8a; }
 
-        .cow-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 3px; background: var(--pink); color: #fff; font-weight: 900; font-size: 0.75rem; text-transform: uppercase; border: 3px solid var(--ink); border-radius: 1rem; padding: 0 0.5rem 0 0.2rem; touch-action: none; cursor: grab; }
+        .cow-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 3px; background: var(--pink); color: #fff; font-weight: 900; font-size: 0.75rem; text-transform: uppercase; border: 3px solid var(--ink); border-radius: 1rem; padding: 0 0.5rem 0 0.2rem; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
         .cow-badge svg { width: 34px; height: 26px; }
+        /* Bigger, invisible grab target around the badge: it grows upwards and outwards
+           only (never further down over the score cow) so score-circle taps stay clean. */
+        .cow-badge::before { content: ""; position: absolute; inset: -16px -16px 0; }
         .hold-msg { position: absolute; left: 4px; right: 4px; bottom: -13px; z-index: 6; background: var(--yellow); border: 3px solid var(--ink); border-radius: 0.6rem; font-weight: 900; font-size: 0.72rem; text-align: center; padding: 1px 4px; }
 
         @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.12) rotate(-2deg); } 100% { transform: scale(1); } }
@@ -210,7 +213,9 @@
         }
         .pen.drop-hover .pen-yard, .select-mode .pen.can-return .pen-yard { outline: 4px dashed var(--yellow); }
         .pen-empty { color: #fff; font-weight: 800; font-size: 0.9rem; text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5); }
-        .pink-cow { height: 100%; max-height: 130px; aspect-ratio: 160 / 110; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.25)); }
+        .pink-cow { position: relative; height: 100%; max-height: 130px; aspect-ratio: 160 / 110; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.25)); }
+        /* Padded, invisible grab target so a finger catches the cow first time */
+        .pink-cow::before { content: ""; position: absolute; inset: -16px; }
         .pink-cow svg { width: 100%; height: 100%; display: block; pointer-events: none; }
         .pink-cow.selected { animation: wiggle 0.5s ease-in-out infinite; filter: drop-shadow(0 0 10px var(--yellow)); }
         .pen-tip { position: absolute; bottom: 4px; left: 0; right: 0; text-align: center; font-size: 0.72rem; font-weight: 900; color: var(--ink); z-index: 3; pointer-events: none; }
@@ -515,6 +520,42 @@
         // ---------------------------------------------------------------
         const $ = id => document.getElementById(id);
 
+        // ---------------------------------------------------------------
+        // Sound effects (moo.mp3 / ding.mp3 / shuffle.mp3)
+        // A tiny per-sound pool of Audio players so quick repeated taps,
+        // cow moves or card changes overlap cleanly: each play rewinds its
+        // player first and any rejected play() promise (autoplay rules,
+        // interrupted playback) is swallowed, so audio can never throw or
+        // stall the game.
+        // ---------------------------------------------------------------
+        const SOUND_FILES = { moo: './moo.mp3', ding: './ding.mp3', shuffle: './shuffle.mp3' };
+        const SOUND_VOLUME = { moo: 0.7, ding: 0.6, shuffle: 0.55 };
+        const SOUND_POOL_SIZE = 4;
+        const soundPools = {};
+
+        function playSound(name) {
+            try {
+                const src = SOUND_FILES[name];
+                if (!src) return;
+                let pool = soundPools[name];
+                if (!pool) {
+                    pool = { players: [], next: 0 };
+                    for (let i = 0; i < SOUND_POOL_SIZE; i++) {
+                        const audio = new Audio(src);
+                        audio.preload = 'auto';
+                        pool.players.push(audio);
+                    }
+                    soundPools[name] = pool;
+                }
+                const audio = pool.players[pool.next];
+                pool.next = (pool.next + 1) % pool.players.length;
+                audio.volume = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.7;
+                try { audio.currentTime = 0; } catch (e) { /* not seekable yet - ignore */ }
+                const played = audio.play();
+                if (played && typeof played.catch === 'function') played.catch(() => { /* blocked or interrupted - ignore */ });
+            } catch (e) { /* audio must never break the game */ }
+        }
+
         const FALLBACK_QUESTIONS = [
             { id: 1, category: 'Food & Drink', question: "What's the best type of biscuit?" },
             { id: 2, category: 'Animals', question: 'Name a farm animal.' },
@@ -698,6 +739,7 @@
             const next = Math.max(0, p.score + delta);
             if (next === p.score) return;           // already at 0, nothing to undo
             commit(() => { p.score = next; });
+            playSound('ding');                      // manual score tap that really changed the score
             flashScore(idx, delta);
         }
 
@@ -706,21 +748,25 @@
                 game.pos++;
                 if (game.pos >= game.order.length) { game.order = shuffledOrder(); game.pos = 0; }
             });
+            playSound('shuffle');                   // a fresh card has been dealt
         }
 
         function prevQuestion() {
-            if (game.pos <= 0) return;
+            if (game.pos <= 0) return;              // nothing to step back to, so no sound
             commit(() => { game.pos--; });
+            playSound('shuffle');                   // stepping back through the deck
         }
 
         function giveCow(idx) {
-            if (game.holder === idx) return;
+            if (game.holder === idx) return;        // same target - nothing changed, so no sound
             commit(() => { game.holder = idx; });
+            playSound('moo');                       // the Pink Cow has landed on a player
         }
 
         function returnCow() {
-            if (game.holder === null) return;
+            if (game.holder === null) return;       // already in the pen - nothing changed
             commit(() => { game.holder = null; });
+            playSound('moo');                       // the Pink Cow has gone back to the pen
         }
 
         // Winners: 8+ points and NOT holding the Pink Cow. Highest score wins.
@@ -894,6 +940,13 @@
         document.addEventListener('pointerup', endPointer);
         document.addEventListener('pointercancel', cancelPointer);
 
+        // On a touchscreen a long press (or a right-click) over the Pink Cow used to
+        // pop the browser/Windows menu (Hide menu / Copy / Search). Swallow it while a
+        // drag is running, or whenever the press lands on the cow control itself.
+        document.addEventListener('contextmenu', function (e) {
+            if (drag || e.target.closest('.pink-cow, .cow-badge')) e.preventDefault();
+        });
+
         // ---------------------------------------------------------------
         // Clicks: tap-to-assign, score cow halves
         // ---------------------------------------------------------------
@@ -935,6 +988,8 @@
 
         $('undoBtn').addEventListener('click', undo);
         $('winUndoBtn').addEventListener('click', undo);
+        // stopPropagation keeps the back tap from bubbling up to #questionCard, so
+        // stepping back never also counts as tapping the card for the next question.
         $('prevBtn').addEventListener('click', e => { e.stopPropagation(); prevQuestion(); });
         $('questionCard').addEventListener('click', nextQuestion);
         $('questionCard').addEventListener('keydown', e => {
