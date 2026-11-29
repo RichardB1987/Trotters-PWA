@@ -131,16 +131,7 @@ body {
   transition: filter 0.3s ease, opacity 0.3s ease;
 }
 
-.wedge-label {
-  fill: #ffffff;
-  font-size: 13px;
-  font-weight: 900;
-  text-anchor: middle;
-  dominant-baseline: middle;
-  paint-order: stroke;
-  stroke: #000000;
-  stroke-width: 3.5px;
-  stroke-linejoin: round;
+.wedge-icon {
   pointer-events: none;
 }
 
@@ -153,6 +144,10 @@ body {
   stroke-width: 5;
   filter: brightness(1.35) drop-shadow(0 0 14px #ffffff);
   animation: winnerPulse 0.9s infinite alternate ease-in-out;
+}
+
+.wedge-group.winner .wedge-icon {
+  filter: brightness(1.3) drop-shadow(0 0 10px #ffffff);
 }
 
 @keyframes winnerPulse {
@@ -200,4 +195,459 @@ body {
   letter-spacing: 1px;
   text-align: center;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* Category reminder pill: identical look, now a tappable button. */
+.result-box {
+  -webkit-appearance: none;
+  appearance: none;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.2s ease;
+}
+
+.result-box:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.75);
+}
+
+.result-box:active {
+  transform: scale(0.97);
+}
+
+.result-box:focus-visible {
+  outline: 3px solid var(--uno-yellow);
+  outline-offset: 3px;
+}
+
+/* Category reminder modal: dark navy card with the wheel's accent colour. */
+.cat-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.cat-modal.open {
+  display: flex;
+}
+
+.cat-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 8, 20, 0.82);
+}
+
+.cat-modal-card {
+  --cat: var(--uno-red);
+  position: relative;
+  z-index: 1;
+  width: min(92vw, 470px);
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2.6rem 1.75rem 1.75rem;
+  text-align: center;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #17224a 0%, #0b1226 100%);
+  border: 4px solid #ffffff;
+  border-top: 10px solid var(--cat);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+  animation: catModalPop 0.24s cubic-bezier(0.2, 0.9, 0.25, 1.2);
+}
+
+@keyframes catModalPop {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.cat-modal-close {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.65rem;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  background: rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.cat-modal-close:hover {
+  background: var(--uno-red);
+  transform: scale(1.08);
+}
+
+.cat-modal-close:focus-visible,
+.cat-modal-done:focus-visible {
+  outline: 3px solid var(--uno-yellow);
+  outline-offset: 2px;
+}
+
+.cat-modal-icon-wrap {
+  width: clamp(96px, 24vw, 130px);
+  height: clamp(96px, 24vw, 130px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02) 72%);
+  border: 3px solid var(--cat);
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.16);
+}
+
+.cat-modal-icon {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+}
+
+.cat-modal-title {
+  font-size: clamp(1.4rem, 4.2vw, 2.1rem);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--uno-yellow);
+  text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 4px 0 var(--cat);
+}
+
+.cat-modal-text {
+  font-size: clamp(0.98rem, 2.6vw, 1.2rem);
+  line-height: 1.5;
+  color: #eef2ff;
+}
+
+.cat-modal-done {
+  margin-top: 0.35rem;
+  padding: 0.7rem 2.2rem;
+  border-radius: 999px;
+  border: 4px solid #ffffff;
+  background: var(--uno-red);
+  color: var(--uno-yellow);
+  font-family: inherit;
+  font-size: clamp(1rem, 2.6vw, 1.3rem);
+  letter-spacing: 1px;
+  cursor: pointer;
+  text-shadow: 2px 2px 0 #000;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6);
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.cat-modal-done:hover {
+  background: #ff2a32;
+  transform: scale(1.05);
+}
+
+
+/* Full rules pill: bottom-right corner, same navy / white-rim / yellow-letter look. */
+.rules-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 120;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  border: 3px solid #ffffff;
+  background: linear-gradient(160deg, #17224a 0%, #0b1226 100%);
+  color: var(--uno-yellow);
+  font-family: inherit;
+  font-size: clamp(0.78rem, 1.6vmin, 0.95rem);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #000;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.rules-btn:hover {
+  filter: brightness(1.15);
+  border-color: var(--uno-yellow);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.75);
+}
+
+.rules-btn:active {
+  transform: scale(0.97);
+}
+
+.rules-btn:focus-visible {
+  outline: 3px solid var(--uno-yellow);
+  outline-offset: 3px;
+}
+
+/* On very short windows the centred category pill reaches into the corner,
+   so the RULES pill moves up to the free top-right corner instead. */
+@media (max-height: 470px) {
+  .rules-btn {
+    top: 14px;
+    bottom: auto;
+  }
+}
+
+/* Full rules modal: same dark navy card, scrollable body, fixed head and foot. */
+.rules-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.rules-modal.open {
+  display: flex;
+}
+
+.rules-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 8, 20, 0.82);
+}
+
+.rules-modal-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(94vw, 660px);
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #17224a 0%, #0b1226 100%);
+  border: 4px solid #ffffff;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+  animation: catModalPop 0.24s cubic-bezier(0.2, 0.9, 0.25, 1.2);
+}
+
+.rules-modal-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: linear-gradient(90deg, var(--uno-red) 0%, var(--uno-red) 25%, var(--uno-blue) 25%, var(--uno-blue) 50%, var(--uno-green) 50%, var(--uno-green) 75%, var(--uno-yellow) 75%, var(--uno-yellow) 100%);
+}
+
+.rules-modal-head {
+  flex: 0 0 auto;
+  padding: 1.65rem 4.2rem 0.9rem 1.5rem;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.18);
+}
+
+.rules-modal-title {
+  font-size: clamp(1.2rem, 3.6vw, 1.75rem);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--uno-yellow);
+  text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 4px 0 var(--uno-red);
+}
+
+.rules-modal-sub {
+  margin-top: 0.35rem;
+  font-family: 'Arial', 'Helvetica', sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.82rem, 2.1vw, 0.95rem);
+  line-height: 1.4;
+  color: #b9c4e6;
+}
+
+.rules-modal-close {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.65rem;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  background: rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.rules-modal-close:hover {
+  background: var(--uno-red);
+  transform: scale(1.08);
+}
+
+.rules-modal-close:focus-visible,
+.rules-modal-done:focus-visible {
+  outline: 3px solid var(--uno-yellow);
+  outline-offset: 2px;
+}
+
+.rules-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: 1.1rem 1.5rem 1.35rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+}
+
+.rules-modal-body:focus-visible {
+  outline: 3px solid var(--uno-yellow);
+  outline-offset: -3px;
+}
+
+.rules-modal-body::-webkit-scrollbar {
+  width: 10px;
+}
+
+.rules-modal-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+}
+
+.rules-section {
+  border-left: 5px solid var(--uno-red);
+  padding-left: 0.9rem;
+}
+
+.rules-section:nth-child(2) {
+  border-left-color: var(--uno-blue);
+}
+
+.rules-section:nth-child(3) {
+  border-left-color: var(--uno-green);
+}
+
+.rules-section:nth-child(4) {
+  border-left-color: var(--uno-yellow);
+}
+
+.rules-heading {
+  margin-bottom: 0.55rem;
+  font-size: clamp(0.95rem, 2.6vw, 1.12rem);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 2px 0 #000;
+}
+
+.rules-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rules-list li {
+  position: relative;
+  padding-left: 1.05rem;
+  font-family: 'Arial', 'Helvetica', sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.88rem, 2.2vw, 1rem);
+  line-height: 1.5;
+  color: #eef2ff;
+}
+
+.rules-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.48em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--uno-red);
+}
+
+.rules-section:nth-child(2) .rules-list > li::before {
+  background: var(--uno-blue);
+}
+
+.rules-section:nth-child(3) .rules-list > li::before {
+  background: var(--uno-green);
+}
+
+.rules-section:nth-child(4) .rules-list > li::before {
+  background: var(--uno-yellow);
+}
+
+.rules-list strong {
+  color: #ffffff;
+  font-weight: 900;
+}
+
+.rules-sublist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+  padding-left: 0.7rem;
+  border-left: 2px dashed rgba(255, 255, 255, 0.28);
+}
+
+.rules-sublist li {
+  padding-left: 0.9rem;
+  font-size: 0.95em;
+}
+
+.rules-sublist li::before {
+  width: 5px;
+  height: 5px;
+  top: 0.55em;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.rules-modal-foot {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  padding: 0.9rem 1.5rem 1.25rem;
+  border-top: 2px solid rgba(255, 255, 255, 0.18);
+}
+
+.rules-modal-done {
+  padding: 0.7rem 2.2rem;
+  border-radius: 999px;
+  border: 4px solid #ffffff;
+  background: var(--uno-red);
+  color: var(--uno-yellow);
+  font-family: inherit;
+  font-size: clamp(1rem, 2.6vw, 1.3rem);
+  letter-spacing: 1px;
+  cursor: pointer;
+  text-shadow: 2px 2px 0 #000;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6);
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.rules-modal-done:hover {
+  background: #ff2a32;
+  transform: scale(1.05);
 }

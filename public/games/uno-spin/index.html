@@ -12,6 +12,8 @@
 
   <a href="../../game-hub.html" class="back-link">Back to Games Hub</a>
 
+  <button id="rules-btn" class="rules-btn" type="button" aria-haspopup="dialog" aria-controls="rules-modal" aria-expanded="false">RULES</button>
+
   <div class="game-container">
     <h1 class="title">UNO SPIN!</h1>
 
@@ -23,7 +25,100 @@
       <button id="spin-btn" class="spin-btn">SPIN</button>
     </div>
 
-    <div id="result-box" class="result-box">Press SPIN to play!</div>
+    <button id="result-box" class="result-box" type="button" aria-haspopup="dialog">Press SPIN to play!</button>
+  </div>
+
+  <div id="cat-modal" class="cat-modal" aria-hidden="true">
+    <div class="cat-modal-backdrop"></div>
+    <div class="cat-modal-card" role="dialog" aria-modal="true" aria-labelledby="cat-modal-title" aria-describedby="cat-modal-text">
+      <button id="cat-modal-close" class="cat-modal-close" type="button" aria-label="Close reminder">&times;</button>
+      <div class="cat-modal-icon-wrap">
+        <img id="cat-modal-icon" class="cat-modal-icon" alt="" />
+      </div>
+      <h2 id="cat-modal-title" class="cat-modal-title">CATEGORY</h2>
+      <p id="cat-modal-text" class="cat-modal-text"></p>
+      <button id="cat-modal-done" class="cat-modal-done" type="button">GOT IT</button>
+    </div>
+  </div>
+
+  <div id="rules-modal" class="rules-modal" aria-hidden="true">
+    <div class="rules-modal-backdrop"></div>
+    <div class="rules-modal-card" role="dialog" aria-modal="true" aria-labelledby="rules-modal-title" aria-describedby="rules-modal-sub">
+      <button id="rules-modal-close" class="rules-modal-close" type="button" aria-label="Close rules">&times;</button>
+      <div class="rules-modal-head">
+        <h2 id="rules-modal-title" class="rules-modal-title">UNO SPIN RULES</h2>
+        <p id="rules-modal-sub" class="rules-modal-sub">Standard UNO plus the wheel &mdash; scroll for all four parts.</p>
+      </div>
+      <div class="rules-modal-body" tabindex="0">
+        <section class="rules-section">
+          <h3 class="rules-heading">Part 1: Quick Standard UNO Refresher</h3>
+          <ul class="rules-list">
+            <li><strong>Setup:</strong> Shuffle the deck and deal 7 cards to each player. Place the rest face-down as the Draw Pile, and flip the top card face-up to start the Discard Pile.</li>
+            <li><strong>On Your Turn:</strong> Play 1 card from your hand that matches the top card of the Discard Pile by colour, number, or symbol (or play a Wild card).</li>
+            <li><strong>Can't Play?</strong> Draw 1 card from the Draw Pile. If you can play it right away, you may; otherwise, your turn ends.</li>
+            <li><strong>Action Cards:</strong>
+              <ul class="rules-sublist">
+                <li><strong>Skip:</strong> Next player loses their turn.</li>
+                <li><strong>Reverse:</strong> Reverses the direction of play.</li>
+                <li><strong>Draw Two (+2):</strong> Next player draws 2 cards and loses their turn.</li>
+                <li><strong>Wild:</strong> You choose the new colour to continue play.</li>
+                <li><strong>Wild Draw Four (+4):</strong> You choose the new colour, and the next player draws 4 cards and loses their turn. (Only play this if you do not have a card matching the current colour.)</li>
+              </ul>
+            </li>
+            <li><strong>Winning:</strong> When you play your second-to-last card (leaving 1 card in your hand), you must yell "UNO!" before the next player goes&mdash;if someone catches you first, draw 2 cards. The first player to get rid of all their cards wins!</li>
+          </ul>
+        </section>
+
+        <section class="rules-section">
+          <h3 class="rules-heading">Part 2: How UNO Spin Works</h3>
+          <ul class="rules-list">
+            <li><strong>Spin Cards (16 Total):</strong> Whenever you play Any 0 (all colours), Any 5 (all colours), or Any regular Wild card (not Wild +4 or custom cards) on your turn, you must spin the wheel!</li>
+            <li><strong>When you play a Spin Card:</strong> You spin the wheel right away and follow what it says. Then play passes to the next person. (If the very first card flipped at the start of the game is a Spin Card, ignore the spin and play normally.)</li>
+            <li><strong>Winning the game:</strong>
+              <ul class="rules-sublist">
+                <li>If you play a Spin Card as your very last card, you win immediately&mdash;no spin needed!</li>
+                <li>You cannot win from a wheel effect. If a wheel action empties your hand, draw 1 card and keep playing.</li>
+              </ul>
+            </li>
+            <li><strong>Discarding multiple cards:</strong> Whenever the wheel lets you discard more than one card, you choose which card goes on top of the pile. (Action cards or Spin cards discarded this way do not trigger their powers.)</li>
+          </ul>
+        </section>
+
+        <section class="rules-section">
+          <h3 class="rules-heading">Part 3: Your 8 Wheel Spaces</h3>
+          <ul class="rules-list">
+            <li><strong>Show Hand:</strong> Show all of your cards to everyone at the table.</li>
+            <li><strong>Trade Hands:</strong> Everyone passes their entire hand to the player on their left. (If your new hand has 1 card, yell "UNO!" right away or draw 2.)</li>
+            <li><strong>Discard Number:</strong> Pick one number in your hand and discard all cards of that number.</li>
+            <li><strong>Discard Colour:</strong> Pick one colour in your hand and discard all cards of that colour.</li>
+            <li><strong>Draw Red:</strong> Draw cards from the deck until you pull a Red card or a Wild card. Keep everything you draw.</li>
+            <li><strong>Draw 2:</strong> Draw 2 cards from the deck.</li>
+            <li><strong>UNO War:</strong> Everyone reveals their highest number card at the same time. The highest number discards their card (everyone else puts theirs back). Ties face off with their next-highest card.</li>
+            <li><strong>Almost UNO:</strong> Pick any 2 cards to keep in your hand and discard all the rest.</li>
+          </ul>
+        </section>
+
+        <section class="rules-section">
+          <h3 class="rules-heading">Part 4: Optional Custom Dry-Wipe Cards</h3>
+          <ul class="rules-list">
+            <li><strong>Setup:</strong> Add 2 to 4 custom dry-wipe cards to the deck before shuffling. (Let dry-wipe ink dry for 10&ndash;15 seconds before shuffling so it doesn't smudge!)</li>
+            <li><strong>How they work:</strong> Custom cards act like Wild cards&mdash;play them on any colour or number, and you choose the new colour. They do not trigger a wheel spin unless the written rule specifically says to spin.</li>
+            <li><strong>Popular Custom Card Ideas (Pick 2 to 4):</strong>
+              <ul class="rules-sublist">
+                <li><strong>Pick a Spinner:</strong> Choose any player at the table (including yourself) to spin the wheel right now!</li>
+                <li><strong>Targeted Hand Swap:</strong> Pick any one player at the table and trade hands with them. (If your new hand has 1 card, yell "UNO!" right away or draw 2.)</li>
+                <li><strong>Everyone Draws 2:</strong> Every other player at the table must draw 2 cards from the Draw Pile.</li>
+                <li><strong>Dump a Pair:</strong> After playing this card, immediately discard any 2 matching cards (same colour or same number) from your hand on top of it.</li>
+                <li><strong>No-Mercy Shuffle:</strong> Collect everyone's hands, shuffle them together, and deal them back out evenly. (Best limited to 1 card per deck!)</li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <div class="rules-modal-foot">
+        <button id="rules-modal-done" class="rules-modal-done" type="button">GOT IT</button>
+      </div>
+    </div>
   </div>
 
   <script src="script.js"></script>
