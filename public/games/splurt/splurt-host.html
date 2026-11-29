@@ -85,8 +85,12 @@
         /* Stage: two upright cards (pink Category left, black Rule right) */
         .stage { container-type: size; min-height: 0; display: flex; align-items: center; justify-content: center; gap: clamp(14px, 4vw, 64px); padding: 8px; }
         .card { --h: min(94cqh, calc(43cqw * 1.4)); position: relative; flex: 0 0 auto; height: var(--h); width: calc(var(--h) * 5 / 7); perspective: 1400px; container-type: inline-size; }
-        .flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .flip { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
         .card.up .flip { transform: rotateY(180deg); }
+        /* The 3D turn is driven by element.animate() (see setCardFlipped). Where the Web
+           Animations API exists the old CSS transition is switched off so the two never
+           fight over `transform`; a browser without animate() keeps the transition above. */
+        html.waapi-flip .flip { transition: none; }
         .face { position: absolute; inset: 0; border-radius: 7cqw; border: 1.2cqw solid #fff; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; box-shadow: 0 1.5cqw 4cqw rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; align-items: center; }
         .face::after { content: ""; position: absolute; inset: 3.2cqw; border: 0.7cqw solid rgba(255, 255, 255, 0.35); border-radius: 4cqw; pointer-events: none; }
         .front { transform: rotateY(180deg); }
@@ -153,7 +157,7 @@
             .btn-big { font-size: 1.2rem; padding: 0.55rem 1.8rem; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .flip { transition: none; }
+            .flip { transition: none; will-change: auto; }
             .pl.hit { animation: none; }
         }
     </style>
@@ -324,6 +328,66 @@
             return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="' + ICON_COLORS[i] + '" stroke="' + INK + '" stroke-width="4"/><circle cx="50" cy="50" r="34" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + GLYPHS[i] + '</svg>';
         }
         function $(id) { return document.getElementById(id); }
+        // Splurt's game screen is otherwise completely idle (no timer, no audio, no
+        // animation), so a class change made from a PeerJS message can land in the DOM
+        // without ever being painted until the next real input. Force layout + a frame
+        // after every visual change - the same trick the Gibberish host already uses.
+        let wakeScheduled = false;
+        function wakePaint() {
+            const el = $('game-screen');
+            if (!el) return;
+            el.getBoundingClientRect();      // flush style + layout now
+            el.offsetHeight;
+            if (wakeScheduled) return;
+            wakeScheduled = true;
+            requestAnimationFrame(() => { wakeScheduled = false; el.offsetHeight; });
+        }
+
+        // ---------------------------------------------------------------
+        // Card flip: the 3D turn runs on the Web Animations API timeline
+        // ---------------------------------------------------------------
+        // The flip used to be a CSS class toggle (.card.up) plus a `transition: transform`
+        // on .flip. On an idle Edge/Chromium host the compositor could hold that transition
+        // back until real input arrived, so the card looked frozen even though the DOM had
+        // already changed. Running element.animate() instead puts the turn on the document's
+        // own animation timeline, which schedules its frames itself. The .up class is still
+        // applied - as the committed resting state and as a fallback - but it no longer
+        // drives the motion.
+        const FLIP_MS = 700;
+        const FLIP_EASING = 'cubic-bezier(0.2, 0.8, 0.2, 1)';   // the old transition's curve
+        const flipAnims = new WeakMap();                          // .flip element -> running animation
+        if (typeof Element !== 'undefined' && Element.prototype && typeof Element.prototype.animate === 'function') {
+            document.documentElement.classList.add('waapi-flip'); // switches the CSS transition off
+        }
+        function prefersReducedMotion() {
+            try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+            catch (e) { return false; }
+        }
+        // up=true turns a card face up (180deg), up=false turns it back face down (0deg).
+        // opts.instant jumps straight to the end state with no animation, which is what the
+        // old class-only reset in beginRound() did.
+        function setCardFlipped(cardEl, up, opts) {
+            if (!cardEl) return;
+            const instant = !!(opts && opts.instant);
+            const wasUp = cardEl.classList.contains('up');
+            cardEl.classList.toggle('up', up);
+            const flip = cardEl.querySelector('.flip');
+            if (!flip) { wakePaint(); return; }
+            const running = flipAnims.get(flip);
+            if (running) { try { running.cancel(); } catch (e) { /* ignore */ } flipAnims.delete(flip); }
+            const from = wasUp ? 180 : 0, to = up ? 180 : 0;
+            if (instant || from === to || typeof flip.animate !== 'function') { wakePaint(); return; }
+            try {
+                const anim = flip.animate(
+                    [{ transform: 'rotateY(' + from + 'deg)' }, { transform: 'rotateY(' + to + 'deg)' }],
+                    { duration: prefersReducedMotion() ? 0 : FLIP_MS, easing: FLIP_EASING, fill: 'backwards' }
+                );
+                flipAnims.set(flip, anim);
+                anim.addEventListener('finish', () => { if (flipAnims.get(flip) === anim) flipAnims.delete(flip); });
+                anim.addEventListener('cancel', () => { if (flipAnims.get(flip) === anim) flipAnims.delete(flip); });
+            } catch (e) { /* the class state above is already the correct end state */ }
+            wakePaint();
+        }
         function safeGetItem(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
         function safeSetItem(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
         function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -450,17 +514,21 @@
             clearRevealTimers();
             const token = revealToken;
             current = card;
-            $('card-cat').classList.remove('up');
-            $('card-rule').classList.remove('up');
+            // Face-down first: each card turns back over on its own animation timeline, so
+            // the later face-up turn always starts from a real, rendered 0deg frame.
+            setCardFlipped($('card-cat'), false);
+            setCardFlipped($('card-rule'), false);
             phase = 'revealing';
             revealTimers.push(setTimeout(() => {
                 if (token !== revealToken) return;
                 $('cat-text').textContent = card.cat;
-                $('card-cat').classList.add('up');
+                setCardFlipped($('card-cat'), true);
+                wakePaint();
             }, REVEAL_CAT_MS));
             revealTimers.push(setTimeout(() => {
                 if (token !== revealToken) return;
                 finishReveal();
+                wakePaint();
             }, REVEAL_CAT_MS + REVEAL_RULE_MS));
             refreshUi();
         }
@@ -470,8 +538,8 @@
             $('cat-text').textContent = current.cat;
             $('rule-label').textContent = current.label;
             $('rule-letter').textContent = current.letter;
-            $('card-cat').classList.add('up');
-            $('card-rule').classList.add('up');
+            setCardFlipped($('card-cat'), true);
+            setCardFlipped($('card-rule'), true);
             phase = 'revealed';
             refreshUi();
         }
@@ -647,6 +715,7 @@
                 d.appendChild(tok); d.appendChild(meta);
                 list.appendChild(d);
             });
+            wakePaint();
         }
         function refreshUi() {
             $('chip-target').textContent = target === null ? 'Open Play' : 'First to ' + target;
@@ -654,6 +723,7 @@
             $('next-btn').textContent = phase === 'blank' ? 'Reveal Card' : (phase === 'revealing' ? 'Show Now' : 'Next Card');
             $('recycle-btn').disabled = phase !== 'revealed';
             sendState();
+            wakePaint();
         }
 
         // ---------------------------------------------------------------
@@ -662,6 +732,7 @@
         function showScreen(name) {
             $('lobby-screen').style.display = name === 'lobby' ? 'flex' : 'none';
             $('game-screen').style.display = name === 'game' ? 'grid' : 'none';
+            wakePaint();
         }
         // Fresh deck, both cards face-down, scores kept as they are
         function beginRound() {
@@ -670,8 +741,8 @@
             recycledCount = 0;
             current = null;
             phase = 'blank';
-            $('card-cat').classList.remove('up');
-            $('card-rule').classList.remove('up');
+            setCardFlipped($('card-cat'), false, { instant: true });
+            setCardFlipped($('card-rule'), false, { instant: true });
             $('cat-text').textContent = '';
             $('rule-label').textContent = '';
             $('rule-letter').textContent = '';
@@ -783,6 +854,8 @@
                 else if (d.action === 'score') { const slot = Number(d.slot), delta = Number(d.delta); if (Number.isInteger(slot) && (delta === 1 || delta === -1)) changeScore(slot, delta); }
                 else if (d.action === 'end') endGame();
                 else if (d.action === 'sync') sendState();
+                // A command from the phone must not depend on a later host touch to show.
+                wakePaint();
             });
             c.on('close', () => { if (c === conn) { setRemoteStatus(false); conn = null; } });
             c.on('error', (err) => { console.error('Connection error:', err); if (c === conn) setRemoteStatus(false); });
