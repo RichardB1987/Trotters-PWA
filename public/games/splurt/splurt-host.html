@@ -10,7 +10,7 @@
         /* Splurt host: hot magenta, chunky yellow, matte black cards, shouting-mouth motif. All art is inline SVG/CSS. */
         :root {
             --pink: #ec1a9c; --pink-deep: #b10e76; --yellow: #f6ea2c; --black: #19171c; --ink: #120610;
-            --green: #22b25a; --red: #e63946;
+            --green: #22b25a; --red: #e63946; --blue: #1d6fe8; --blue-deep: #0e3d8a;
             --font-display: "Arial Black", Impact, system-ui, sans-serif;
             --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
         }
@@ -65,6 +65,14 @@
         .opt { border: 3px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font: 800 1rem var(--font-ui); padding: 0.4rem 1.1rem; cursor: pointer; touch-action: manipulation; }
         .opt.on { background: var(--yellow); box-shadow: 0 0 0 3px var(--pink); }
         #custom-target { width: 4.6rem; font: 800 1.1rem var(--font-ui); padding: 0.35rem 0.5rem; border-radius: 12px; border: 3px solid var(--yellow); background: #fff; color: var(--ink); text-align: center; user-select: text; }
+        #mode-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 0.9rem; }
+        /* Latching game-mode toggle: when on it stays visually pressed in (inset shadow, lamp lit). */
+        .mode-toggle { display: inline-flex; align-items: center; gap: 0.55rem; border: 3px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font: 800 1rem var(--font-ui); padding: 0.5rem 1.3rem; cursor: pointer; box-shadow: 0 4px 0 var(--ink); text-transform: uppercase; letter-spacing: 0.03em; touch-action: manipulation; }
+        .mode-toggle .lamp { width: 0.95rem; height: 0.95rem; flex: 0 0 auto; border-radius: 50%; background: #d9d3dd; border: 2px solid var(--ink); }
+        .mode-toggle:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+        .mode-toggle[aria-pressed="true"] { background: var(--yellow); transform: translateY(2px); box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.35), 0 0 0 3px var(--pink); }
+        .mode-toggle[aria-pressed="true"] .lamp { background: var(--green); box-shadow: 0 0 8px var(--green); }
+        .mode-hint { font-size: 0.78rem; font-weight: 600; color: #f3c4e3; }
         .lobby-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 0.2rem; }
         .status { margin: 0; font-weight: 700; font-size: 0.9rem; color: #f3c4e3; text-align: center; }
         #start-msg { min-height: 1.2rem; color: var(--yellow); }
@@ -103,6 +111,17 @@
         .front-black { background: var(--black); padding: 13cqw 7cqw 6cqw; justify-content: flex-start; text-align: center; }
         .rule-label { font: 700 9.5cqw/1.12 var(--font-ui); color: #fff; }
         .rule-letter { flex: 1; display: flex; align-items: center; justify-content: center; font: 900 74cqw/1 var(--font-display); color: var(--yellow); text-shadow: 1.5cqw 1.5cqw 0 var(--pink-deep); }
+
+        /* Starts With / Ends With mode (lobby toggle): both cards turn blue and each shows
+           one big yellow letter - left "Starts with", right "Ends with". Classic mode is
+           untouched because these overrides only apply while body has .se-mode. */
+        body.se-mode .front-pink { background: var(--blue); padding: 13cqw 7cqw 6cqw; justify-content: flex-start; }
+        body.se-mode .front-black { background: var(--blue); }
+        body.se-mode .mini-brand { display: none; }
+        body.se-mode #cat-text, body.se-mode .rule-label { font: 800 10cqw/1.1 var(--font-ui); color: #fff; }
+        .se-letter { display: none; flex: 1; align-items: center; justify-content: center; font: 900 74cqw/1 var(--font-display); color: var(--yellow); text-shadow: 1.5cqw 1.5cqw 0 var(--blue-deep); }
+        body.se-mode .rule-letter { text-shadow: 1.5cqw 1.5cqw 0 var(--blue-deep); }
+        body.se-mode .se-letter { display: flex; }
 
         /* Bottom: scoreboard strip + backup controls */
         .bottom { background: rgba(18, 6, 16, 0.88); border-top: 3px solid var(--pink); padding: 6px 12px 8px; }
@@ -204,6 +223,13 @@
                 <button class="opt" type="button" data-t="open">End Game / Final Score</button>
             </div>
         </div>
+        <div class="lpanel">
+            <div class="lp-title">Game mode <small>tap to switch the card style</small></div>
+            <div id="mode-row">
+                <button id="mode-toggle" class="mode-toggle" type="button" aria-pressed="false" onclick="toggleMode()"><span class="lamp" aria-hidden="true"></span><span>Starts With / Ends With</span></button>
+                <span id="mode-hint" class="mode-hint">Classic: a category card + a rule card.</span>
+            </div>
+        </div>
         <p id="session-info" class="status">Generating session...</p>
         <p id="start-msg" class="status" aria-live="polite"></p>
         <div class="lobby-actions">
@@ -226,7 +252,7 @@
             <div id="card-cat" class="card">
                 <div class="flip">
                     <div class="face back-pink"><svg viewBox="0 0 140 100" aria-hidden="true"><use href="#mouth"/></svg></div>
-                    <div class="face front front-pink"><div id="cat-text" class="cat-text"></div><div class="mini-brand">SPLURT!</div></div>
+                    <div class="face front front-pink"><div id="cat-text" class="cat-text"></div><div id="se-start-letter" class="se-letter"></div><div class="mini-brand">SPLURT!</div></div>
                 </div>
             </div>
             <div id="card-rule" class="card">
@@ -399,7 +425,27 @@
         // ---------------------------------------------------------------
         let prompts = null;
         function aOrAn(letter) { return 'AEFHILMNORSX'.indexOf(letter) >= 0 ? 'an' : 'a'; }
+        // Starts With / Ends With mode: the two letters are generated in code, so no extra
+        // JSON file is needed. Classic mode (the default) still uses splurt-prompts.json.
+        const SE_START_LETTERS = 'ABCDEFGHIJKLMNOPRSTW'.split('');
+        const SE_END_LETTERS = 'DEGKLNRSTY'.split('');
+        function buildSeDeck(count) {
+            const out = [];
+            let lastKey = '';
+            for (let i = 0; i < count; i++) {
+                let start, end, key, guard = 0;
+                do {
+                    start = pick(SE_START_LETTERS);
+                    end = pick(SE_END_LETTERS);
+                    key = start + end;
+                } while ((start === end || key === lastKey) && guard++ < 50);
+                lastKey = key;
+                out.push({ se: true, start: start, end: end });
+            }
+            return out;
+        }
         function buildDeck(count) {
+            if (gameMode === 'startsEnds') return buildSeDeck(count);
             const cats = prompts.categories, rules = prompts.rules;
             const out = [], seen = new Set();
             let bag = [], lastCat = '', lastRule = '', guard = 0;
@@ -430,6 +476,7 @@
         let selected = [];          // icon indexes in tap order
         const names = {};           // icon index -> typed name
         let targetMode = '10';      // '10' | '15' | '20' | 'custom' | 'open'
+        let gameMode = 'classic';   // 'classic' | 'startsEnds' (lobby game-mode toggle)
         function toggleIcon(idx) {
             const at = selected.indexOf(idx);
             if (at >= 0) selected.splice(at, 1);
@@ -467,6 +514,19 @@
             $('custom-target').hidden = mode !== 'custom';
             setStartMsg('');
         }
+        // Latching lobby toggle. Off = classic Splurt (category card + rule card).
+        // On = Starts With / Ends With (two blue cards, one Starting and one Ending letter).
+        function setMode(next) {
+            gameMode = next === 'startsEnds' ? 'startsEnds' : 'classic';
+            const on = gameMode === 'startsEnds';
+            const btn = $('mode-toggle');
+            if (btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            document.body.classList.toggle('se-mode', on);
+            const hint = $('mode-hint');
+            if (hint) hint.textContent = on ? 'Cards show a Starting letter and an Ending letter.' : 'Classic: a category card + a rule card.';
+            setStartMsg('');
+        }
+        function toggleMode() { setMode(gameMode === 'startsEnds' ? 'classic' : 'startsEnds'); }
         // number = first to N cards, null = open play, undefined = invalid custom value
         function readTarget() {
             if (targetMode === 'open') return null;
@@ -510,6 +570,18 @@
 
         // Both cards go face-down, then the pink card flips (after REVEAL_CAT_MS) and the black one REVEAL_RULE_MS later.
         // Prompt text is only written into a card at the moment it flips.
+        // Writes a card's face text for the mode that is running. A card knows its own kind:
+        // Starts/Ends cards carry { se: true, start, end }, classic cards carry cat/type/letter/label.
+        function fillCatFace(card) {
+            if (!card) return;
+            if (card.se) { $('cat-text').textContent = 'Starts with'; $('se-start-letter').textContent = card.start; }
+            else { $('cat-text').textContent = card.cat; }
+        }
+        function fillRuleFace(card) {
+            if (!card) return;
+            if (card.se) { $('rule-label').textContent = 'Ends with'; $('rule-letter').textContent = card.end; }
+            else { $('rule-label').textContent = card.label; $('rule-letter').textContent = card.letter; }
+        }
         function showCard(card) {
             clearRevealTimers();
             const token = revealToken;
@@ -521,7 +593,7 @@
             phase = 'revealing';
             revealTimers.push(setTimeout(() => {
                 if (token !== revealToken) return;
-                $('cat-text').textContent = card.cat;
+                fillCatFace(card);
                 setCardFlipped($('card-cat'), true);
                 wakePaint();
             }, REVEAL_CAT_MS));
@@ -535,9 +607,8 @@
         function finishReveal() {
             if (!current) return;
             clearRevealTimers();
-            $('cat-text').textContent = current.cat;
-            $('rule-label').textContent = current.label;
-            $('rule-letter').textContent = current.letter;
+            fillCatFace(current);
+            fillRuleFace(current);
             setCardFlipped($('card-cat'), true);
             setCardFlipped($('card-rule'), true);
             phase = 'revealed';
@@ -744,13 +815,14 @@
             setCardFlipped($('card-cat'), false, { instant: true });
             setCardFlipped($('card-rule'), false, { instant: true });
             $('cat-text').textContent = '';
+            $('se-start-letter').textContent = '';
             $('rule-label').textContent = '';
             $('rule-letter').textContent = '';
             renderPlayers();
             refreshUi();
         }
         function startGame() {
-            if (!prompts) { setStartMsg('Cards are still loading - try again in a moment.'); return; }
+            if (gameMode !== 'startsEnds' && !prompts) { setStartMsg('Cards are still loading - try again in a moment.'); return; }
             if (selected.length < MIN_PLAYERS) { setStartMsg('Pick at least ' + MIN_PLAYERS + ' players (tap the icons in turn order).'); return; }
             const t = readTarget();
             if (t === undefined) return;
@@ -890,6 +962,7 @@
             inGame = false; phase = 'lobby';
             showScreen('lobby');
             setTargetMode('10');
+            setMode('classic');
             renderLobby();
             setRemoteStatus(false);
             initPeer().catch(err => console.error('Failed to initialise PeerJS:', err));
