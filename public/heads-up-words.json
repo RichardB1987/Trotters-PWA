@@ -1,0 +1,84 @@
+{
+  "categories": [
+    {
+      "key": "celebs",
+      "label": "Celebrities",
+      "words": [
+        "Tom Cruise",
+        "David Beckham",
+        "Taylor Swift",
+        "Dwayne Johnson",
+        "Gordon Ramsay",
+        "Ed Sheeran",
+        "Ryan Reynolds",
+        "Beyoncé",
+        "Arnold Schwarzenegger",
+        "Emma Watson",
+        "Brad Pitt",
+        "Lady Gaga",
+        "John Travolta",
+        "Michael Jackson",
+        "Elvis Presley"
+      ]
+    },
+    {
+      "key": "film",
+      "label": "Film & TV",
+      "words": [
+        "Titanic",
+        "Jurassic Park",
+        "The Matrix",
+        "Harry Potter",
+        "Star Wars",
+        "Breaking Bad",
+        "Peaky Blinders",
+        "The Dark Knight",
+        "Lord of the Rings",
+        "Sherlock",
+        "Toy Story",
+        "Gladiator",
+        "The Godfather"
+      ]
+    },
+    {
+      "key": "sports",
+      "label": "Sports",
+      "words": [
+        "Wimbledon",
+        "Premier League",
+        "World Cup",
+        "Formula 1",
+        "Six Nations",
+        "The Ashes",
+        "Super Bowl",
+        "Tour de France",
+        "Champions League",
+        "Ryder Cup",
+        "PGA Tour",
+        "Wembley",
+        "The Open",
+        "The Masters",
+        "The US Open",
+        "The Australian Open"
+      ]
+    },
+    {
+      "key": "cartoons",
+      "label": "Cartoons",
+      "words": [
+        "The Simpsons",
+        "Family Guy",
+        "Scooby-Doo",
+        "Tom and Jerry",
+        "SpongeBob",
+        "Mickey Mouse",
+        "Batman",
+        "Shrek",
+        "South Park",
+        "Pokémon",
+        "Looney Tunes",
+        "Peppa Pig"
+      ]
+    }
+  ]
+}

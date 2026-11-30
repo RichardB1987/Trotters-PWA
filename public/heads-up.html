@@ -97,6 +97,12 @@
             box-shadow: 0 0 15px rgba(99, 102, 241, 0.6);
         }
 
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
         .start-btn {
             width: 100%;
             background-color: var(--correct-color);
@@ -213,6 +219,74 @@
 
         .stat-box.correct span { color: var(--correct-color); }
         .stat-box.pass span { color: var(--pass-color); }
+
+        /* Category load error (heads-up-words.json could not be fetched) */
+        .load-error {
+            width: 100%;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid var(--pass-color);
+            color: #fecaca;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+        }
+
+        /* Summary screen: full lists of words Correct / Passed this round */
+        #summary-screen.active {
+            max-height: calc(100vh - 3rem);
+            overflow-y: auto;
+        }
+
+        .summary-lists {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            width: 100%;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .summary-list {
+            flex: 1 1 240px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            box-sizing: border-box;
+            max-height: 30vh;
+            overflow-y: auto;
+        }
+
+        .summary-list h3 {
+            margin: 0 0 0.5rem;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .summary-list.correct h3 { color: var(--correct-color); }
+        .summary-list.pass h3 { color: var(--pass-color); }
+
+        .summary-list ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .summary-list li {
+            padding: 0.35rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            font-size: 1rem;
+            word-break: break-word;
+        }
+
+        .summary-list li:last-child { border-bottom: none; }
+
+        .summary-list li.empty {
+            color: var(--text-muted);
+            font-style: italic;
+        }
     </style>
 </head>
 <body>
@@ -224,14 +298,9 @@
         <div style="margin: 1rem 0;"><button class="btn" onclick="window.location.href='game-hub.html'" style="background: var(--text-muted);">Back to Games Hub</button></div>
 
 
-        <div class="grid">
-            <button class="btn cat-btn selected" onclick="selectCategory('celebs')">Celebrities</button>
-            <button class="btn cat-btn" onclick="selectCategory('film')">Film & TV</button>
-            <button class="btn cat-btn" onclick="selectCategory('sports')">Sports</button>
-            <button class="btn cat-btn" onclick="selectCategory('cartoons')">Cartoons</button>
-            <button class="btn cat-btn" style="grid-column: span 2;" onclick="selectCategory('mixed')">Mixed Deck</button>
-        </div>
-        <button class="btn" onclick="goToTimerScreen()">Next: Select Timer</button>
+        <div id="category-error" class="load-error" style="display: none;"></div>
+        <div class="grid" id="category-grid"></div>
+        <button class="btn" id="next-btn" onclick="goToTimerScreen()" disabled>Next: Select Timer</button>
     </div>
 
     <!-- SCREEN 2: Timer Selection -->
@@ -287,53 +356,154 @@
             </div>
         </div>
 
+        <div class="summary-lists">
+            <div class="summary-list correct">
+                <h3>Correct</h3>
+                <ul id="correct-list"></ul>
+            </div>
+            <div class="summary-list pass">
+                <h3>Passed</h3>
+                <ul id="passed-list"></ul>
+            </div>
+        </div>
+
         <button class="btn start-btn" onclick="resetToMenu()">Play Again</button>
+        <button class="btn" onclick="window.location.href='game-hub.html'" style="background: var(--text-muted); margin-top: 0.75rem; width: 100%;">Back to Games Hub</button>
     </div>
     <script>
-        // Word Banks per Category
-        const wordBanks = {
-            celebs: [
-                "Tom Cruise", "David Beckham", "Taylor Swift", "Dwayne Johnson", 
-                "Gordon Ramsay", "Ed Sheeran", "Ryan Reynolds", "Beyoncé", 
-                "Arnold Schwarzenegger", "Emma Watson", "Brad Pitt", "Lady Gaga", 
-                "John Travolta", "Michael Jackson", "Elvis Presley"
-            ],
-            film: [
-                "Titanic", "Jurassic Park", "The Matrix", "Harry Potter", 
-                "Star Wars", "Breaking Bad", "Peaky Blinders", "The Dark Knight", 
-                "Lord of the Rings", "Sherlock", "Toy Story", "Gladiator", "The Godfather"
-            ],
-            sports: [
-                "Wimbledon", "Premier League", "World Cup", "Formula 1", 
-                "Six Nations", "The Ashes", "Super Bowl", "Tour de France", 
-                "Champions League", "Ryder Cup", "PGA Tour", "Wembley", 
-                "The Open", "The Masters", "The US Open", "The Australian Open"
-            ],
-            cartoons: [
-                "The Simpsons", "Family Guy", "Scooby-Doo", "Tom and Jerry", 
-                "SpongeBob", "Mickey Mouse", "Batman", "Shrek", 
-                "South Park", "Pokémon", "Looney Tunes", "Peppa Pig"
-            ]
-        };
-        wordBanks.mixed = [...wordBanks.celebs, ...wordBanks.film, ...wordBanks.sports, ...wordBanks.cartoons];
-    
-    let selectedCat = 'celebs';
-    let selectedTime = 60;
-    let currentWords = [];
-    let score = 0;
-    let passes = 0;
-    let timeLeft = 60;
-    let timerInterval = null;
-    let gameActive = false;
+        // ---- Word banks: loaded from ./heads-up-words.json so the categories and
+        //      words can be edited there without touching this page. The Mixed Deck
+        //      option is built from every category's words. ----
+        let wordBanks = {};        // key -> array of words (plus 'mixed')
+        let categoryDefs = [];     // [{ key, label }] in JSON order
+        let wordsLoaded = false;
+
+        // ---- Host sound cues: one small pool of Audio players per sound, so quick
+        //      repeated taps overlap cleanly and a sound can never throw. Files sit in
+        //      public/sounds/, reached from this page as ./sounds/. ----
+        const SOUND_FILES = { skip: './sounds/skip.mp3', correct: './sounds/correct.mp3', timesUp: './sounds/times-up-sound.mp3' };
+        const SOUND_VOLUME = { skip: 0.6, correct: 0.6, timesUp: 0.6 };
+        const SOUND_POOL_SIZE = 4;
+        const soundPools = {};
+
+        function playSound(name) {
+            try {
+                const src = SOUND_FILES[name];
+                if (!src) return;
+                let pool = soundPools[name];
+                if (!pool) {
+                    pool = { players: [], next: 0 };
+                    for (let i = 0; i < SOUND_POOL_SIZE; i++) {
+                        const audio = new Audio(src);
+                        audio.preload = 'auto';
+                        audio.volume = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.6;
+                        pool.players.push(audio);
+                    }
+                    soundPools[name] = pool;
+                }
+                const player = pool.players[pool.next];
+                pool.next = (pool.next + 1) % pool.players.length;
+                player.volume = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.6;
+                try { player.currentTime = 0; } catch (e) { /* not seekable yet - ignore */ }
+                const played = player.play();
+                if (played && typeof played.catch === 'function') played.catch(() => { /* blocked or interrupted - ignore */ });
+            } catch (e) { /* audio must never break the game */ }
+        }
+
+        // ---- Game state ----
+        let selectedCat = 'celebs';
+        let selectedTime = 60;
+        let currentWords = [];     // words left to show this session (no repeats until empty)
+        let currentWord = '';      // the word on screen right now
+        let usedWords = {};        // deckKey -> Set of words already dealt this session
+        let score = 0;
+        let passes = 0;
+        let correctWords = [];     // exact words marked Correct this round
+        let passedWords = [];      // exact words marked Passed this round
+        let timeLeft = 60;
+        let timerInterval = null;
+        let gameActive = false;
+
+        function shuffle(arr) {
+            return arr.slice().sort(() => Math.random() - 0.5);
+        }
 
         function selectCategory(cat) {
             selectedCat = cat;
-            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('selected'));
-            event.target.classList.add('selected');
+            document.querySelectorAll('.cat-btn').forEach(b => {
+                b.classList.toggle('selected', b.dataset.cat === cat);
+            });
+        }
+
+        // ---- Load the word list, then build the category buttons from it ----
+        async function loadWords() {
+            try {
+                const res = await fetch('./heads-up-words.json', { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                const cats = data && Array.isArray(data.categories) ? data.categories : [];
+                if (!cats.length) throw new Error('No categories found');
+
+                wordBanks = {};
+                categoryDefs = [];
+                const allWords = [];
+                cats.forEach(c => {
+                    const key = c.key;
+                    const words = Array.isArray(c.words) ? c.words.slice() : [];
+                    wordBanks[key] = words;
+                    categoryDefs.push({ key: key, label: c.label || key });
+                    words.forEach(w => allWords.push(w));
+                });
+                wordBanks.mixed = allWords;
+                wordsLoaded = true;
+                renderCategories();
+            } catch (err) {
+                showLoadError(err);
+            }
+        }
+
+        function renderCategories() {
+            const grid = document.getElementById('category-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            categoryDefs.forEach((c, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn cat-btn' + (idx === 0 ? ' selected' : '');
+                btn.type = 'button';
+                btn.dataset.cat = c.key;
+                btn.textContent = c.label;
+                btn.addEventListener('click', () => selectCategory(c.key));
+                grid.appendChild(btn);
+            });
+            if (categoryDefs.length) {
+                const mixed = document.createElement('button');
+                mixed.className = 'btn cat-btn';
+                mixed.type = 'button';
+                mixed.style.gridColumn = 'span 2';
+                mixed.dataset.cat = 'mixed';
+                mixed.textContent = 'Mixed Deck';
+                mixed.addEventListener('click', () => selectCategory('mixed'));
+                grid.appendChild(mixed);
+                selectedCat = categoryDefs[0].key;
+            }
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) nextBtn.disabled = false;
+        }
+
+        function showLoadError(err) {
+            const box = document.getElementById('category-error');
+            if (box) {
+                box.style.display = 'block';
+                box.textContent = "Couldn't load the word list (heads-up-words.json). Check the file is present and refresh the page.";
+            }
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) nextBtn.disabled = true;
+            console.error('Heads Up!: failed to load words', err);
         }
 </script>
 <script>
         function goToTimerScreen() {
+            if (!wordsLoaded) return;
             document.getElementById('category-screen').classList.remove('active');
             document.getElementById('timer-screen').classList.add('active');
         }
@@ -349,11 +519,29 @@
             event.target.classList.add('selected');
         }
 
+        // Build the session deck for a category: words not yet dealt this session,
+        // reshuffled; once the deck is exhausted it starts a fresh pass.
+        function buildDeck(key) {
+            const all = wordBanks[key] || [];
+            let used = usedWords[key];
+            if (!used) { used = usedWords[key] = new Set(); }
+            let remaining = all.filter(w => !used.has(w));
+            if (remaining.length === 0) {
+                used.clear();
+                remaining = all.slice();
+            }
+            return shuffle(remaining);
+        }
+
         function startGame() {
-            // Prepare deck
-            currentWords = [...wordBanks[selectedCat]].sort(() => Math.random() - 0.5);
+            if (!wordsLoaded) return;
+            // Prepare deck (no repeats until the deck is exhausted)
+            currentWords = buildDeck(selectedCat);
             score = 0;
             passes = 0;
+            correctWords = [];
+            passedWords = [];
+            currentWord = '';
             timeLeft = selectedTime;
 
             document.getElementById('timer-screen').classList.remove('active');
@@ -369,6 +557,8 @@
                 timeLeft--;
                 document.getElementById('timer-display').innerText = `Time: ${timeLeft}s`;
                 if (timeLeft <= 0) {
+                    // Host cue: only on natural time-up, never when leaving early via Menu/Hub.
+                    playSound('timesUp');
                     endGame();
                 }
             }, 1000);
@@ -376,13 +566,19 @@
 
         function nextWord() {
             if (currentWords.length === 0) {
-                currentWords = [...wordBanks[selectedCat]].sort(() => Math.random() - 0.5);
+                currentWords = buildDeck(selectedCat);
             }
-            document.getElementById('current-word').innerText = currentWords.pop();
+            if (currentWords.length === 0) { currentWord = ''; return; }
+            currentWord = currentWords.pop();
+            const used = usedWords[selectedCat] || (usedWords[selectedCat] = new Set());
+            used.add(currentWord);
+            document.getElementById('current-word').innerText = currentWord;
         }
 
         function handleGameClick(event) {
             if (!gameActive) return;
+            // Ignore the Menu / Hub buttons in the header so they never count as a tap.
+            if (event.target.closest('button, a')) return;
 
             const screenHeight = window.innerHeight;
             const clickY = event.clientY;
@@ -390,12 +586,45 @@
             // Top half = Pass, Bottom half = Correct
             if (clickY < screenHeight / 2) {
                 passes++;
+                if (currentWord) passedWords.push(currentWord);
+                playSound('skip');
             } else {
                 score++;
                 document.getElementById('score-display').innerText = `Score: ${score}`;
+                if (currentWord) correctWords.push(currentWord);
+                playSound('correct');
             }
 
             nextWord();
+        }
+
+        function renderSummaryLists() {
+            const correctList = document.getElementById('correct-list');
+            if (correctList) {
+                correctList.innerHTML = '';
+                if (correctWords.length === 0) {
+                    correctList.innerHTML = '<li class="empty">None</li>';
+                } else {
+                    correctWords.forEach(w => {
+                        const li = document.createElement('li');
+                        li.textContent = w;
+                        correctList.appendChild(li);
+                    });
+                }
+            }
+            const passedList = document.getElementById('passed-list');
+            if (passedList) {
+                passedList.innerHTML = '';
+                if (passedWords.length === 0) {
+                    passedList.innerHTML = '<li class="empty">None</li>';
+                } else {
+                    passedWords.forEach(w => {
+                        const li = document.createElement('li');
+                        li.textContent = w;
+                        passedList.appendChild(li);
+                    });
+                }
+            }
         }
 
         function endGame() {
@@ -406,12 +635,16 @@
             document.getElementById('summary-screen').classList.add('active');
             document.getElementById('final-score').innerText = score;
             document.getElementById('final-passes').innerText = passes;
+            renderSummaryLists();
         }
 
         function resetToMenu() {
             document.getElementById('summary-screen').classList.remove('active');
             document.getElementById('category-screen').classList.add('active');
         }
+
+        // Kick things off once the page is ready.
+        loadWords();
     </script>
 </body>
 </html>
