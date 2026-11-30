@@ -111,6 +111,13 @@
         .front-black { background: var(--black); padding: 13cqw 7cqw 6cqw; justify-content: flex-start; text-align: center; }
         .rule-label { font: 700 9.5cqw/1.12 var(--font-ui); color: #fff; }
         .rule-letter { flex: 1; display: flex; align-items: center; justify-content: center; font: 900 74cqw/1 var(--font-display); color: var(--yellow); text-shadow: 1.5cqw 1.5cqw 0 var(--pink-deep); }
+        /* Letterless rules (e.g. "Containing double letters") have no big yellow letter to show,
+           so the label fills the black card on its own and the empty letter element is hidden.
+           The class is only added for a classic card with no letter, so letter-based rules (and
+           Starts With / Ends With mode) render exactly as before. */
+        .card.no-letter .front-black { justify-content: center; padding: 10cqw 7cqw; }
+        .card.no-letter .rule-letter { display: none; }
+        .card.no-letter .rule-label { font: 800 12cqw/1.2 var(--font-ui); }
 
         /* Starts With / Ends With mode (lobby toggle): both cards turn blue and each shows
            one big yellow letter - left "Starts with", right "Ends with". Classic mode is
@@ -459,6 +466,11 @@
         // Prompt deck: a category (pink card) + a rule (black card)
         // ---------------------------------------------------------------
         let prompts = null;
+        // Classic mode draws its categories without replacement: catPool holds the categories not
+        // yet dealt in this pass. It lasts the whole game (not just one deck build) and only
+        // refills - starting a fresh pass - once every category has been used, which is the
+        // deck-exhaustion case. beginRound() empties it so each new game starts a fresh pass.
+        let catPool = [];
         function aOrAn(letter) { return 'AEFHILMNORSX'.indexOf(letter) >= 0 ? 'an' : 'a'; }
         // Starts With / Ends With mode: the two letters are generated in code, so no extra
         // JSON file is needed. Classic mode (the default) still uses splurt-prompts.json.
@@ -482,25 +494,42 @@
         function buildDeck(count) {
             if (gameMode === 'startsEnds') return buildSeDeck(count);
             const cats = prompts.categories, rules = prompts.rules;
+            // Classic: one card per category per pass. The pass comes from the session-wide
+            // catPool above, which is only refilled once it is empty (the deck is exhausted), so a
+            // category cannot come round again until the whole category deck has been dealt.
+            // Recycle still pushes the card on the table to the bottom of the deck buffer.
+            if (!catPool.length) catPool = shuffle(cats.slice());
             const out = [], seen = new Set();
-            let bag = [], lastCat = '', lastRule = '', guard = 0;
-            while (out.length < count && guard++ < count * 30) {
-                if (!bag.length) bag = shuffle(cats.slice());
-                const cat = bag.pop();
+            let lastCat = '', lastRule = '', guard = 0;
+            while (out.length < count && catPool.length && guard++ < count * 30) {
+                const cat = catPool.pop();
                 if (cat.text === lastCat && cats.length > 1) continue;
                 const skip = cat.skip || [];
                 const types = Object.keys(rules).filter(t => skip.indexOf(t) < 0);
                 if (!types.length) continue;
-                let r = Math.random() * types.reduce((s, t) => s + (rules[t].weight || 1), 0), type = types[0];
-                for (let k = 0; k < types.length; k++) { r -= (rules[types[k]].weight || 1); if (r <= 0) { type = types[k]; break; } }
-                const bad = (cat.avoid && cat.avoid[type]) || '';
-                const letters = rules[type].letters.split('').filter(l => bad.indexOf(l) < 0);
-                if (!letters.length) continue;
-                const letter = pick(letters);
-                const key = cat.text + '|' + type + letter;
-                if (seen.has(key) || (type + letter) === lastRule) continue;
-                seen.add(key); lastCat = cat.text; lastRule = type + letter;
-                out.push({ cat: cat.text, type: type, letter: letter, label: rules[type].label + (type === 'notContaining' ? ' ' + aOrAn(letter) : '') });
+                // Try rule/letter pairs for THIS category until one is valid, so a bad pairing
+                // never costs the category its place in the pass. A rule with no letters (e.g.
+                // "Containing double letters") is used as-is and needs no target letter.
+                let card = null, attempt = 0;
+                while (!card && attempt++ < 60) {
+                    let r = Math.random() * types.reduce((s, t) => s + (rules[t].weight || 1), 0), type = types[0];
+                    for (let k = 0; k < types.length; k++) { r -= (rules[types[k]].weight || 1); if (r <= 0) { type = types[k]; break; } }
+                    let letter = '';
+                    const lettersField = rules[type].letters || '';
+                    if (lettersField) {
+                        const bad = (cat.avoid && cat.avoid[type]) || '';
+                        const letters = lettersField.split('').filter(l => bad.indexOf(l) < 0);
+                        if (!letters.length) continue;
+                        letter = pick(letters);
+                    }
+                    const key = cat.text + '|' + type + letter;
+                    if (seen.has(key) || (type + letter) === lastRule) continue;
+                    card = { cat: cat.text, type: type, letter: letter, label: rules[type].label + (type === 'notContaining' ? ' ' + aOrAn(letter) : '') };
+                }
+                if (!card) continue;
+                seen.add(card.cat + '|' + card.type + card.letter);
+                lastCat = card.cat; lastRule = card.type + card.letter;
+                out.push(card);
             }
             return out;
         }
@@ -619,6 +648,12 @@
             if (!card) return;
             if (card.se) { $('rule-label').textContent = 'Ends with'; $('rule-letter').textContent = card.end; }
             else { $('rule-label').textContent = card.label; $('rule-letter').textContent = card.letter; }
+            // Letterless rules ("Containing double letters" and friends) have no target letter, so
+            // the label fills the black card and the empty letter element is hidden - no stray
+            // blank letter, no layout break. Letter rules keep the big yellow letter as before,
+            // and Starts With / Ends With mode never gets the class.
+            const ruleCard = $('card-rule');
+            if (ruleCard) ruleCard.classList.toggle('no-letter', !card.se && !card.letter);
         }
         function showCard(card) {
             clearRevealTimers();
@@ -861,6 +896,7 @@
         // Fresh deck, both cards face-down, scores kept as they are
         function beginRound() {
             clearRevealTimers();
+            catPool = [];                 // start a fresh category pass for this game
             deck = buildDeck(DECK_SIZE);
             recycledCount = 0;
             current = null;
@@ -871,6 +907,7 @@
             $('se-start-letter').textContent = '';
             $('rule-label').textContent = '';
             $('rule-letter').textContent = '';
+            $('card-rule').classList.remove('no-letter');
             renderPlayers();
             refreshUi();
         }
