@@ -420,6 +420,41 @@
         function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
         function setStartMsg(t) { $('start-msg').textContent = t || ''; }
 
+        // ---- Sound effects (ding.mp3 / shuffle.mp3). HOST SCREEN ONLY: the phone remote
+        //      (splurt-remote.html) holds no Audio at all, so the phone stays silent by
+        //      construction. A tiny per-sound pool of Audio players lets quick repeated
+        //      plays overlap cleanly: each play rewinds its player first and any rejected
+        //      play() promise (autoplay rules, interrupted playback) is swallowed, so audio
+        //      can never throw or stall the game. Both files sit in public/sounds/, reached
+        //      from this page as ../../sounds/. ----
+        const SOUND_FILES = { ding: '../../sounds/ding.mp3', shuffle: '../../sounds/shuffle.mp3' };
+        const SOUND_VOLUME = { ding: 0.6, shuffle: 0.55 };
+        const SOUND_POOL_SIZE = 4;
+        const soundPools = {};
+
+        function playSound(name) {
+            try {
+                const src = SOUND_FILES[name];
+                if (!src) return;
+                let pool = soundPools[name];
+                if (!pool) {
+                    pool = { players: [], next: 0 };
+                    for (let i = 0; i < SOUND_POOL_SIZE; i++) {
+                        const audio = new Audio(src);
+                        audio.preload = 'auto';
+                        pool.players.push(audio);
+                    }
+                    soundPools[name] = pool;
+                }
+                const audio = pool.players[pool.next];
+                pool.next = (pool.next + 1) % pool.players.length;
+                audio.volume = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.6;
+                try { audio.currentTime = 0; } catch (e) { /* not seekable yet - ignore */ }
+                const played = audio.play();
+                if (played && typeof played.catch === 'function') played.catch(() => { /* blocked or interrupted - ignore */ });
+            } catch (e) { /* audio must never break the game */ }
+        }
+
         // ---------------------------------------------------------------
         // Prompt deck: a category (pink card) + a rule (black card)
         // ---------------------------------------------------------------
@@ -550,13 +585,16 @@
         let phase = 'lobby';
         let revealToken = 0;        // bumped to cancel stale stagger timers
         let revealTimers = [];
+        let revealSoundTimers = []; // pending reveal sounds (cleared together with the flip timers)
         let lastTapAt = 0;
         let inGame = false;
         let standingsOpen = false, endModalOpen = false, targetOpen = false;
         let hitSet = new Set();     // players who already triggered the target pop-up (so it shows once each)
         let hitNow = new Set();     // players highlighted right now
 
-        function clearRevealTimers() { revealTimers.forEach(clearTimeout); revealTimers = []; revealToken++; }
+        // Clears the staggered flip timers AND any pending reveal sound, so a reset or a
+        // re-trigger (Next Card / Recycle / new round) can never leave a stray riffle behind.
+        function clearRevealTimers() { revealTimers.forEach(clearTimeout); revealTimers = []; revealSoundTimers.forEach(clearTimeout); revealSoundTimers = []; revealToken++; }
         function tapAllowed() {
             const now = Date.now();
             if (now - lastTapAt < TAP_GUARD_MS) return false;
@@ -597,6 +635,15 @@
                 setCardFlipped($('card-cat'), true);
                 wakePaint();
             }, REVEAL_CAT_MS));
+            // Riffle (shuffle) as the pink Category card turns face up. It rides its own
+            // tracked timer, guarded by the same reveal token as the flip it belongs to, so
+            // clearRevealTimers() clears a pending reveal sound cleanly on any reset or
+            // re-trigger. The black Rule card's riffle plays from finishReveal(), i.e. at the
+            // exact moment the Rule card is revealed (on schedule or via an early "Show Now").
+            revealSoundTimers.push(setTimeout(() => {
+                if (token !== revealToken) return;
+                playSound('shuffle');
+            }, REVEAL_CAT_MS));
             revealTimers.push(setTimeout(() => {
                 if (token !== revealToken) return;
                 finishReveal();
@@ -611,6 +658,7 @@
             fillRuleFace(current);
             setCardFlipped($('card-cat'), true);
             setCardFlipped($('card-rule'), true);
+            playSound('shuffle');   // riffle as the black Rule card (and any still-face-down card) turns up
             phase = 'revealed';
             refreshUi();
         }
@@ -642,7 +690,8 @@
             const p = players[slot];
             const before = p.score;
             p.score = Math.max(0, Math.min(999, p.score + delta));
-            if (p.score === before) return;
+            if (p.score === before) return;   // no-op tap (already at 0 / no change): stay silent
+            playSound('ding');
             if (target !== null && p.score < target) { hitSet.delete(slot); hitNow.delete(slot); }
             renderPlayers();
             sendState();
