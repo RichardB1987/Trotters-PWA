@@ -361,6 +361,40 @@
 var INK = '#5a1f0c', PINK = '#e58ad0';
 var $ = function (id) { return document.getElementById(id); };
 
+/* ---------- Score ding (host screen only: this game has no judge phone) ----------
+   A tiny pool of Audio players so quick taps on a player token overlap cleanly:
+   each play cycles to the next player, sets its volume, rewinds it (in try/catch
+   because a not-yet-seekable element throws) and any rejected play() promise
+   (autoplay rules / interrupted playback) is swallowed - all inside an outer
+   try/catch, so audio can never throw or stall the game. ./sounds/ding.mp3
+   resolves to public/sounds/ding.mp3, as this page is served from the site root. */
+var SOUND_FILES = { ding: './sounds/ding.mp3' };
+var SOUND_VOLUME = { ding: 0.6 };
+var SOUND_POOL_SIZE = 4;
+var soundPools = {};
+function playSound(name) {
+    try {
+        var src = SOUND_FILES[name];
+        if (!src) return;
+        var pool = soundPools[name];
+        if (!pool) {
+            pool = { players: [], next: 0 };
+            for (var i = 0; i < SOUND_POOL_SIZE; i++) {
+                var a = new Audio(src);
+                a.preload = 'auto';
+                pool.players.push(a);
+            }
+            soundPools[name] = pool;
+        }
+        var audio = pool.players[pool.next];
+        pool.next = (pool.next + 1) % pool.players.length;
+        audio.volume = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.7;
+        try { audio.currentTime = 0; } catch (e) { /* not seekable yet - ignore */ }
+        var played = audio.play();
+        if (played && typeof played.catch === 'function') played.catch(function () { /* blocked or interrupted - ignore */ });
+    } catch (e) { /* audio must never break the game */ }
+}
+
 /* ---------- Brain art (inline SVG, no images) ---------- */
 var LOBES = [[28,42,17],[48,28,19],[70,34,18],[78,56,15],[66,74,17],[42,76,17],[24,62,15],[50,52,24]];
 function brainBody() {
@@ -673,6 +707,7 @@ $('playerBar').addEventListener('click', function (e) {
 function changeScore(k, delta, anchor) {
     var pl = players[k], before = pl.score, f, r;
     pl.score = clamp(pl.score + delta);
+    if (pl.score !== before) playSound('ding');   /* ding only on a real change: a no-op tap (e.g. -10 at 0) stays silent */
     $('ps' + k).textContent = pl.score;
     updateLadder();
     f = document.createElement('div');
