@@ -420,15 +420,15 @@
         function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
         function setStartMsg(t) { $('start-msg').textContent = t || ''; }
 
-        // ---- Sound effects (ding.mp3 / shuffle.mp3). HOST SCREEN ONLY: the phone remote
+        // ---- Sound effects (ding.mp3 / shuffle.mp3 / winner.mp3). HOST SCREEN ONLY: the phone remote
         //      (splurt-remote.html) holds no Audio at all, so the phone stays silent by
         //      construction. A tiny per-sound pool of Audio players lets quick repeated
         //      plays overlap cleanly: each play rewinds its player first and any rejected
         //      play() promise (autoplay rules, interrupted playback) is swallowed, so audio
-        //      can never throw or stall the game. Both files sit in public/sounds/, reached
+        //      can never throw or stall the game. All three files sit in public/sounds/, reached
         //      from this page as ../../sounds/. ----
-        const SOUND_FILES = { ding: '../../sounds/ding.mp3', shuffle: '../../sounds/shuffle.mp3' };
-        const SOUND_VOLUME = { ding: 0.6, shuffle: 0.55 };
+        const SOUND_FILES = { ding: '../../sounds/ding.mp3', shuffle: '../../sounds/shuffle.mp3', winner: '../../sounds/winner.mp3' };
+        const SOUND_VOLUME = { ding: 0.6, shuffle: 0.55, winner: 0.6 };
         const SOUND_POOL_SIZE = 4;
         const soundPools = {};
 
@@ -734,6 +734,10 @@
             players.forEach((p, i) => { if (p.score >= target && !hitSet.has(i)) fresh.push(i); });
             if (!fresh.length) return;
             fresh.forEach(i => hitSet.add(i));
+            // A player has just reached the win target and the target card is about to open, so play
+            // one fanfare per target-reached event. This path is mode-agnostic, so Classic and
+            // Starts With / Ends With both get it. Host screen only - the phone remote never plays audio.
+            playSound('winner');
             hitNow = new Set(players.map((p, i) => i).filter(i => players[i].score >= target));
             renderPlayers();
             openTargetModal();
