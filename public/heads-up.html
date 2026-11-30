@@ -6,22 +6,29 @@
     <title>Heads Up! - Game Hub</title>
     <style>
         :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --primary: #6366f1;
-            --primary-hover: #4f46e5;
+            --bg-color: #0b1a3d;
+            --card-bg: rgba(15, 35, 80, 0.6);
+            --text-main: #ffffff;
+            --text-muted: #b9d4f5;
+            --primary: #2f6fd6;
+            --primary-hover: #245bb5;
             --pass-color: #ef4444;
             --correct-color: #22c55e;
+            --ink: #0d2a4f;
+            --sky-top: #7cc0ee;
+            --sky-bottom: #3a6fc0;
+            --display-font: 'Arial Narrow', 'Franklin Gothic Medium Cond', 'Franklin Gothic Condensed', Impact, 'Arial Black', sans-serif;
         }
 
         body {
             font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background-color: var(--bg-color);
+            background-image:
+                radial-gradient(ellipse 90% 60% at 50% -10%, rgba(124, 192, 238, 0.35) 0%, rgba(124, 192, 238, 0) 70%),
+                repeating-radial-gradient(circle at 50% 115%, rgba(255, 255, 255, 0.05) 0 2px, rgba(0, 0, 0, 0) 2px 26px);
             color: var(--text-main);
             margin: 0;
-            padding: 1.5rem;
+            padding: 1rem;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -36,9 +43,10 @@
             width: 100%;
             max-width: 700px;
             background-color: var(--card-bg);
-            border-radius: 1rem;
-            padding: 2.5rem;
-            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            border-radius: 1.25rem;
+            padding: 1.75rem 1.5rem;
+            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.45);
             text-align: center;
             box-sizing: border-box;
         }
@@ -49,38 +57,58 @@
             align-items: center;
         }
 
+        /* Title plate: a sky-blue card with a white edge, like the Heads Up! box art */
         h1 {
-            margin-top: 0;
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-            letter-spacing: -0.025em;
+            margin: 0 0 0.9rem;
+            display: inline-block;
+            padding: 0.25rem 1.6rem 0.4rem;
+            font-family: var(--display-font);
+            font-weight: 900;
+            font-stretch: condensed;
+            font-size: clamp(2.6rem, 8vh, 4.2rem);
+            line-height: 1;
+            letter-spacing: 0.01em;
+            color: #ffffff;
+            background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
+            border: 4px solid #ffffff;
+            border-radius: 1.1rem 1.1rem 0.5rem 0.5rem;
+            box-shadow: 0 8px 0 var(--ink), 0 14px 28px rgba(0, 0, 0, 0.45);
+            text-shadow: 0 3px 0 rgba(13, 42, 79, 0.6);
         }
 
         h2 {
+            margin: 0 0 1.1rem;
+            font-family: var(--display-font);
+            font-weight: 800;
             font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--text-muted);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #ffd23f;
+            text-shadow: 0 2px 0 var(--ink);
         }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.9rem;
             width: 100%;
-            margin-bottom: 2rem;
+            margin-bottom: 1.25rem;
         }
 
         .btn {
             background-color: var(--primary);
             color: white;
             border: none;
-            padding: 1.25rem;
-            font-size: 1.2rem;
-            font-weight: bold;
-            border-radius: 0.75rem;
+            padding: 1rem 1.25rem;
+            font-family: var(--display-font);
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            border-radius: 0.8rem;
             cursor: pointer;
-            transition: all 0.15s ease;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.2);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+            box-shadow: 0 5px 0 var(--ink), 0 8px 14px rgba(0, 0, 0, 0.35);
         }
 
         .btn:hover {
@@ -89,12 +117,13 @@
         }
 
         .btn:active {
-            transform: translateY(0);
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 var(--ink);
         }
 
         .btn.selected {
             border: 4px solid white;
-            box-shadow: 0 0 15px rgba(99, 102, 241, 0.6);
+            box-shadow: 0 0 0 4px #ffd23f, 0 5px 0 var(--ink);
         }
 
         .btn:disabled {
@@ -103,19 +132,180 @@
             transform: none;
         }
 
+        .back-btn {
+            background-color: #475569;
+            box-shadow: 0 5px 0 #1e293b, 0 8px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .back-btn:hover { background-color: #5b6b82; }
+
         .start-btn {
             width: 100%;
             background-color: var(--correct-color);
-            font-size: 1.5rem;
-            padding: 1.25rem;
-            margin-top: 1rem;
+            font-size: 1.7rem;
+            padding: 1rem;
+            margin-top: 0.75rem;
+            box-shadow: 0 6px 0 #14803c, 0 10px 18px rgba(0, 0, 0, 0.4);
         }
 
         .start-btn:hover {
             background-color: #16a34a;
         }
 
-        /* Gameplay screen taking full interactive space */
+        /* Category deck cards: tactile playing cards with an accent colour, a corner icon
+           and a thin inner frame. Accent per category is picked by data-cat. */
+        .cat-btn {
+            --accent: #2f6fd6;
+            --accent-2: #173e7d;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-start;
+            min-height: clamp(116px, 16vh, 136px);
+            padding: 0.9rem 0.95rem 0.85rem;
+            overflow: hidden;
+            text-align: left;
+            font-size: 1.55rem;
+            line-height: 1;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: linear-gradient(165deg, var(--accent) 0%, var(--accent-2) 100%);
+            border: 3px solid #ffffff;
+            border-radius: 0.9rem;
+            box-shadow: 0 6px 0 var(--accent-2), 0 10px 18px rgba(0, 0, 0, 0.45);
+            text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+        }
+
+        .cat-btn::before {
+            content: "";
+            position: absolute;
+            top: 0.5rem;
+            right: 0.55rem;
+            width: 60px;
+            height: 60px;
+            background: var(--emblem) center / contain no-repeat;
+            filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.3));
+            pointer-events: none;
+        }
+
+        .cat-btn::after {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            border-radius: 0.6rem;
+            pointer-events: none;
+        }
+
+        /* Each category is its own deck card: a distinct pattern on top of its accent gradient,
+           plus a custom SVG emblem (--emblem) in the top-right corner. */
+        .cat-btn[data-cat="celebs"] {
+            --accent: #ec4899; --accent-2: #9d174d;
+            --emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l8.2 17.1 18.8 2.4-13.8 13 3.6 18.6L32 46.2 15.2 55.1l3.6-18.6-13.8-13 18.8-2.4z' fill='%23ffffff' stroke='%230d2a4f' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background: radial-gradient(circle at 82% 16%, rgba(255, 255, 255, 0.38) 0 12px, rgba(255, 255, 255, 0) 38px), linear-gradient(165deg, var(--accent) 0%, var(--accent-2) 100%);
+        }
+        .cat-btn[data-cat="film"] {
+            --accent: #3b82f6; --accent-2: #1e3a8a;
+            --emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='22' width='52' height='36' rx='4' fill='%23ffffff' stroke='%230d2a4f' stroke-width='3'/%3E%3Cpath d='M6 22l6-14h12l-6 14zM24 22l6-14h12l-6 14zM42 22l6-14h12l-6 14z' fill='%23ffffff' stroke='%230d2a4f' stroke-width='3' stroke-linejoin='round'/%3E%3Crect x='14' y='34' width='36' height='16' rx='2' fill='%233b82f6'/%3E%3C/svg%3E");
+            background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 6px, rgba(0, 0, 0, 0) 6px 16px), linear-gradient(165deg, var(--accent) 0%, var(--accent-2) 100%);
+        }
+        .cat-btn[data-cat="sports"] {
+            --accent: #22c55e; --accent-2: #14532d;
+            --emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M18 8h28v16a14 14 0 0 1-28 0z' fill='%23ffffff' stroke='%230d2a4f' stroke-width='3'/%3E%3Cpath d='M18 14H8c0 9 3 13 11 14M46 14h10c0 9-3 13-11 14' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Crect x='28' y='36' width='8' height='9' fill='%23ffffff'/%3E%3Crect x='17' y='45' width='30' height='9' rx='2' fill='%23ffffff' stroke='%230d2a4f' stroke-width='3'/%3E%3C/svg%3E");
+            background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.12) 0 3px, rgba(255, 255, 255, 0) 3px 16px), linear-gradient(165deg, var(--accent) 0%, var(--accent-2) 100%);
+        }
+        .cat-btn[data-cat="cartoons"] {
+            --accent: #f59e0b; --accent-2: #9a3412;
+            --emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='25' fill='%23ffffff' stroke='%230d2a4f' stroke-width='3'/%3E%3Ccircle cx='23' cy='26' r='5' fill='%230d2a4f'/%3E%3Ccircle cx='41' cy='26' r='5' fill='%230d2a4f'/%3E%3Cpath d='M19 38q13 14 26 0' fill='none' stroke='%230d2a4f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.28) 0 3px, rgba(255, 255, 255, 0) 4px) 0 0 / 16px 16px, linear-gradient(165deg, var(--accent) 0%, var(--accent-2) 100%);
+        }
+        .cat-btn[data-cat="mixed"] {
+            --accent: #8b5cf6;
+            --accent-2: #0e7490;
+            --emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='%23ffffff' stroke='%230d2a4f' stroke-width='3'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23ec4899'/%3E%3Ccircle cx='44' cy='20' r='5' fill='%233b82f6'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f59e0b'/%3E%3Ccircle cx='20' cy='44' r='5' fill='%2322c55e'/%3E%3Ccircle cx='44' cy='44' r='5' fill='%238b5cf6'/%3E%3C/svg%3E");
+            min-height: 96px;
+            background: linear-gradient(100deg, #ec4899 0%, #f59e0b 30%, #22c55e 60%, #3b82f6 85%);
+        }
+
+        .cat-btn:hover {
+            filter: brightness(1.08);
+            transform: translateY(-3px);
+        }
+
+        .cat-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 var(--accent-2);
+        }
+
+        .cat-btn.selected {
+            border-color: #ffd23f;
+            box-shadow: 0 0 0 4px #ffd23f, 0 6px 0 var(--accent-2), 0 12px 22px rgba(0, 0, 0, 0.5);
+        }
+
+        .cat-btn.selected::after {
+            border-color: #ffd23f;
+        }
+
+        /* Brand lock-up: the "Heads Up!" eyes + overhead card emblem beside the title plate */
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .brand h1 { margin: 0; }
+
+        .hu-emblem {
+            flex: 0 0 auto;
+            width: clamp(48px, 9vh, 64px);
+            height: clamp(48px, 9vh, 64px);
+            filter: drop-shadow(0 4px 0 var(--ink)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.4));
+        }
+
+        /* Timer choices: big, punchy colour blocks (green / amber / red) */
+        .timer-btn {
+            min-width: 0;
+            min-height: 118px;
+            font-size: clamp(1.5rem, 4.6vw, 2.4rem);
+            letter-spacing: 0.02em;
+            overflow-wrap: anywhere;
+            line-height: 1.05;
+            font-weight: 900;
+            color: #04150a;
+            background-color: #22c55e;
+            border: 4px solid #ffffff;
+            box-shadow: 0 7px 0 #14803c, 0 12px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .timer-btn:nth-child(2) {
+            color: #2a1a00;
+            background-color: #ffd23f;
+            box-shadow: 0 7px 0 #b38600, 0 12px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .timer-btn:nth-child(3) {
+            color: #ffffff;
+            background-color: #ef4444;
+            box-shadow: 0 7px 0 #991b1b, 0 12px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .timer-wide { grid-column: span 2; }
+
+        .timer-btn:hover {
+            filter: brightness(1.08);
+        }
+
+        .timer-btn.selected {
+            transform: translateY(-2px);
+            box-shadow: 0 0 0 4px #ffd23f, 0 7px 0 rgba(0, 0, 0, 0.35), 0 12px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Gameplay screen taking full interactive space: the same navy sky and dot texture as the lobby */
         #game-screen {
             position: fixed;
             top: 0;
@@ -123,8 +313,14 @@
             width: 100vw;
             height: 100vh;
             background-color: var(--bg-color);
+            background-image:
+                radial-gradient(ellipse 90% 60% at 50% -10%, rgba(124, 192, 238, 0.35) 0%, rgba(124, 192, 238, 0) 70%),
+                radial-gradient(ellipse 70% 55% at 50% 50%, var(--clue-glow, rgba(255, 210, 63, 0.14)) 0%, rgba(0, 0, 0, 0) 75%),
+                repeating-radial-gradient(circle at 50% 115%, rgba(255, 255, 255, 0.05) 0 2px, rgba(0, 0, 0, 0) 2px 26px);
             padding: 0;
+            border: 0;
             border-radius: 0;
+            box-shadow: none;
             max-width: none;
             display: none;
             flex-direction: column;
@@ -136,17 +332,46 @@
             display: flex;
         }
 
+        /* Clue accents per category. setClueCategory() sets data-cat from each word's own category,
+           so Mixed Deck follows the word on screen. */
+        #game-screen[data-cat="celebs"] { --clue: #ec4899; --clue-2: #9d174d; --clue-glow: rgba(236, 72, 153, 0.32); }
+        #game-screen[data-cat="film"] { --clue: #3b82f6; --clue-2: #1e3a8a; --clue-glow: rgba(59, 130, 246, 0.32); }
+        #game-screen[data-cat="sports"] { --clue: #22c55e; --clue-2: #14532d; --clue-glow: rgba(34, 197, 94, 0.28); }
+        #game-screen[data-cat="cartoons"] { --clue: #f59e0b; --clue-2: #9a3412; --clue-glow: rgba(245, 158, 11, 0.30); }
+
         .game-header {
             width: 100%;
             display: flex;
             justify-content: space-between;
-            padding: 1.5rem 2rem;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.9rem 1.25rem;
             box-sizing: border-box;
-            background: rgba(0,0,0,0.2);
+            background: rgba(15, 35, 80, 0.6);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+            font-family: var(--display-font);
             font-size: 1.5rem;
-            font-weight: bold;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
         }
 
+        #timer-display,
+        #score-display {
+            padding: 0.25rem 0.9rem;
+            border: 2px solid #ffffff;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .head-btn {
+            padding: 0.45rem 0.9rem;
+            font-size: 0.95rem;
+            background-color: #334155;
+            box-shadow: 0 3px 0 #0b1224;
+        }
+
+        /* Split-tap play area: top half = Pass (red), bottom half = Correct (green) */
         .word-display-area {
             flex: 1;
             width: 100%;
@@ -156,6 +381,18 @@
             align-items: center;
             position: relative;
             cursor: pointer;
+            overflow: hidden;
+        }
+
+        /* Dashed split line between the Pass half and the Correct half */
+        .word-display-area::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            border-top: 3px dashed rgba(255, 255, 255, 0.35);
+            pointer-events: none;
         }
 
         .tap-zone {
@@ -165,127 +402,269 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: bold;
-            font-size: 1.1rem;
-            opacity: 0.15;
+            font-family: var(--display-font);
+            font-weight: 900;
+            font-size: clamp(1.2rem, 3.2vh, 2.2rem);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #ffffff;
+            text-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+            opacity: 0.16;
             transition: opacity 0.2s;
             pointer-events: none;
         }
 
-        .tap-zone.top { top: 0; background-color: var(--pass-color); }
-        .tap-zone.bottom { bottom: 0; background-color: var(--correct-color); }
-        
+        .tap-zone.top {
+            top: 0;
+            background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+            align-items: flex-start;
+            padding-top: 1.5rem;
+        }
+
+        .tap-zone.bottom {
+            bottom: 0;
+            background: linear-gradient(0deg, #16a34a 0%, #22c55e 100%);
+            align-items: flex-end;
+            padding-bottom: 1.5rem;
+        }
+
         .word-display-area:hover .tap-zone { opacity: 0.3; }
 
+        /* Tasteful tap feedback: the tapped half flashes brighter, then fades back */
+        .tap-zone.flash {
+            animation: tapFlash 0.4s ease-out;
+        }
+
+        @keyframes tapFlash {
+            0% { opacity: 0.75; }
+            100% { opacity: 0.16; }
+        }
+
+        /* The subject word: a big cream deck card (dark ink on cream for contrast), edged in its category colour */
         #current-word {
-            font-size: 4.5rem;
-            font-weight: 900;
-            letter-spacing: -0.05em;
-            padding: 0 2rem;
+            position: relative;
             z-index: 2;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            box-sizing: border-box;
+            max-width: 92vw;
+            padding: 0.7rem 1.5rem 1.1rem;
+            background: #fff8e8;
+            border: 6px solid var(--clue, #ffd23f);
+            border-radius: 1.4rem;
+            box-shadow: 0 10px 0 var(--clue-2, #0d2a4f), 0 0 44px var(--clue-glow, rgba(255, 210, 63, 0.25));
+            font-family: var(--display-font);
+            font-size: clamp(3rem, min(10vw, 15vh), 8.5rem);
+            font-weight: 900;
+            font-stretch: condensed;
+            line-height: 0.98;
+            letter-spacing: 0.005em;
+            text-align: center;
+            text-transform: uppercase;
+            color: #0d2a4f;
+            overflow-wrap: anywhere;
+        }
+
+        /* Category name tab on top of the clue card (text comes from data-cat-label) */
+        #current-word::before {
+            content: attr(data-cat-label);
+            display: table;
+            margin: 0 auto 0.45rem;
+            padding: 0.2rem 0.9rem 0.15rem;
+            font-size: 0.26em;
+            letter-spacing: 0.12em;
+            line-height: 1.2;
+            color: #ffffff;
+            background: var(--clue-2, #0d2a4f);
+            border: 3px solid var(--clue, #ffd23f);
+            border-radius: 999px;
+        }
+
+        #current-word:not([data-cat-label])::before,
+        #current-word[data-cat-label=""]::before {
+            display: none;
         }
 
         .instructions-hint {
-            font-size: 1rem;
-            color: var(--text-muted);
-            padding: 1rem;
-            background: rgba(0,0,0,0.3);
             width: 100%;
             box-sizing: border-box;
+            padding: 0.9rem 1rem;
+            background: rgba(15, 35, 80, 0.7);
+            border-top: 2px solid rgba(255, 255, 255, 0.12);
+            font-family: var(--display-font);
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #ffffff;
+            text-align: center;
         }
-
-        .summary-stats {
-            display: flex;
-            justify-content: space-around;
-            width: 100%;
-            margin: 2rem 0;
-        }
-
-        .stat-box {
-            background: rgba(0,0,0,0.2);
-            padding: 1.5rem;
-            border-radius: 0.75rem;
-            flex: 1;
-            margin: 0 0.5rem;
-        }
-
-        .stat-box span {
-            display: block;
-            font-size: 2.5rem;
-            font-weight: bold;
-            margin-top: 0.5rem;
-        }
-
-        .stat-box.correct span { color: var(--correct-color); }
-        .stat-box.pass span { color: var(--pass-color); }
 
         /* Category load error (heads-up-words.json could not be fetched) */
         .load-error {
             width: 100%;
             background: rgba(239, 68, 68, 0.15);
-            border: 1px solid var(--pass-color);
+            border: 2px solid var(--pass-color);
             color: #fecaca;
             border-radius: 0.75rem;
             padding: 1rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
             font-size: 0.95rem;
             box-sizing: border-box;
         }
 
-        /* Summary screen: full lists of words Correct / Passed this round */
+        /* Round results: count tiles, then the word lists as neat pills (no nested scroll boxes).
+           The whole card scrolls if a long list needs the room. */
         #summary-screen.active {
-            max-height: calc(100vh - 3rem);
+            max-height: calc(100vh - 2rem);
             overflow-y: auto;
         }
 
-        .summary-lists {
+        /* Wider results card: uses the full landscape width instead of a narrow column */
+        #summary-screen {
+            max-width: 1180px;
+        }
+
+        @media (min-width: 900px) {
+            .summary-stats { gap: 1.25rem; margin: 0.25rem 0 1rem; }
+            .stat-box span { font-size: 3rem; }
+            .summary-lists { gap: 1.25rem; margin-bottom: 1rem; }
+            .summary-list { padding: 0.8rem 1rem; }
+            .summary-list li { font-size: 0.95rem; }
+            .summary-actions { flex-direction: row; }
+            .summary-actions .btn { flex: 1 1 0; width: auto; }
+        }
+
+        .summary-stats {
             display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
+            gap: 0.9rem;
             width: 100%;
-            margin-bottom: 1.5rem;
+            margin: 0.5rem 0 1.25rem;
+        }
+
+        .stat-box {
+            flex: 1;
+            padding: 1rem 0.75rem;
+            border-radius: 1rem;
+            border: 3px solid #ffffff;
+            background: rgba(0, 0, 0, 0.3);
+            font-family: var(--display-font);
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #ffffff;
+            box-sizing: border-box;
+        }
+
+        .stat-box span {
+            display: block;
+            margin-top: 0.2rem;
+            font-size: 3.6rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .stat-box.correct { background: linear-gradient(180deg, #22c55e 0%, #15803d 100%); }
+        .stat-box.pass { background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%); }
+
+        .summary-lists {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.9rem;
+            width: 100%;
+            margin-bottom: 1.25rem;
             text-align: left;
         }
 
         .summary-list {
-            flex: 1 1 240px;
-            background: rgba(0,0,0,0.2);
-            border-radius: 0.75rem;
-            padding: 1rem;
+            min-width: 0;
+            padding: 0.9rem;
             box-sizing: border-box;
-            max-height: 30vh;
-            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 1rem;
         }
 
         .summary-list h3 {
-            margin: 0 0 0.5rem;
-            font-size: 1rem;
+            margin: 0 0 0.6rem;
+            font-family: var(--display-font);
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
         }
 
-        .summary-list.correct h3 { color: var(--correct-color); }
-        .summary-list.pass h3 { color: var(--pass-color); }
+        .summary-list.correct h3 { color: #4ade80; }
+        .summary-list.pass h3 { color: #f87171; }
 
         .summary-list ul {
             list-style: none;
             margin: 0;
             padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
         }
 
         .summary-list li {
-            padding: 0.35rem 0;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-            font-size: 1rem;
+            padding: 0.3rem 0.65rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.25;
             word-break: break-word;
         }
 
-        .summary-list li:last-child { border-bottom: none; }
+        .summary-list.correct li { border: 1px solid rgba(74, 222, 128, 0.6); }
+        .summary-list.pass li { border: 1px solid rgba(248, 113, 113, 0.6); }
 
         .summary-list li.empty {
+            background: transparent;
+            border: 1px dashed rgba(255, 255, 255, 0.3);
             color: var(--text-muted);
             font-style: italic;
+        }
+
+        .summary-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            width: 100%;
+        }
+
+        .summary-actions .start-btn {
+            margin-top: 0;
+        }
+
+        .timer-actions {
+            display: flex;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        /* Short desktop / touchscreen windows: tighten the lobby so the category screen fits 1280x720 */
+        @media (min-width: 600px) and (max-height: 800px) {
+            .brand { margin-bottom: 0.3rem; }
+            .hu-emblem { width: 52px; height: 52px; }
+            h1 { font-size: clamp(2.2rem, 7vh, 3.2rem); padding: 0.15rem 1.3rem 0.3rem; }
+            .screen { padding: 1.25rem 1.5rem; }
+            h2 { margin-bottom: 0.6rem; }
+            .grid { margin-bottom: 0.8rem; gap: 0.7rem; }
+            .cat-btn { min-height: 104px; }
+            .cat-btn[data-cat="mixed"] { min-height: 84px; }
+        }
+
+        /* Phones: stack the lists and tighten the deck cards and timer blocks */
+        @media (max-width: 520px) {
+            .screen { padding: 1.25rem 1rem; }
+            .summary-lists { grid-template-columns: 1fr; }
+            .grid { gap: 0.7rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+            .cat-btn { min-height: 128px; font-size: 1.35rem; }
+            .timer-btn { min-height: 96px; font-size: clamp(1.2rem, 6.2vw, 1.9rem); }
+            .game-header { font-size: 1.1rem; padding: 0.8rem 0.9rem; flex-wrap: wrap; justify-content: center; }
+            #timer-display, #score-display { padding: 0.2rem 0.6rem; }
+            .timer-actions { flex-direction: column; }
+            .timer-actions .btn { width: 100%; box-sizing: border-box; }
         }
     </style>
 </head>
@@ -293,27 +672,33 @@
 
     <!-- SCREEN 1: Category Selection -->
     <div id="category-screen" class="screen active">
-        <h1>Heads Up!</h1>
+        <div class="brand">
+            <svg class="hu-emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M2 100C2 66 22 54 50 54S98 66 98 100Z" fill="#f6cba4" stroke="#0d2a4f" stroke-width="2.5"/><path d="M6 58C10 40 26 34 50 42 74 34 90 40 94 58 84 50 66 46 50 50 34 46 16 50 6 58Z" fill="#e9bf6e" stroke="none"/><ellipse cx="32" cy="72" rx="15" ry="9" fill="#ffffff" stroke="#0d2a4f" stroke-width="2.5"/><ellipse cx="68" cy="72" rx="15" ry="9" fill="#ffffff" stroke="#0d2a4f" stroke-width="2.5"/><circle cx="32" cy="72" r="7" fill="#3f8fe0" stroke="none"/><circle cx="68" cy="72" r="7" fill="#3f8fe0" stroke="none"/><circle cx="32" cy="72" r="3.2" fill="#0d2a4f" stroke="none"/><circle cx="68" cy="72" r="3.2" fill="#0d2a4f" stroke="none"/><circle cx="34" cy="70" r="1.4" fill="#ffffff" stroke="none"/><circle cx="70" cy="70" r="1.4" fill="#ffffff" stroke="none"/><path d="M16 60Q32 52 48 60M52 60Q68 52 84 60" fill="none" stroke="#0d2a4f" stroke-width="3" stroke-linecap="round"/><rect x="0" y="34" width="14" height="26" rx="7" fill="#f6cba4" stroke="#0d2a4f" stroke-width="2.5"/><rect x="86" y="34" width="14" height="26" rx="7" fill="#f6cba4" stroke="#0d2a4f" stroke-width="2.5"/><rect x="8" y="6" width="84" height="44" rx="14" fill="#5a9ee0" stroke="#0d2a4f" stroke-width="2.5"/><path d="M12 50Q50 56 88 50" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/></svg>
+            <h1>Heads Up!</h1>
+        </div>
         <h2>Select Category</h2>
-        <div style="margin: 1rem 0;"><button class="btn" onclick="window.location.href='game-hub.html'" style="background: var(--text-muted);">Back to Games Hub</button></div>
+        <div style="margin: 1rem 0;"><button class="btn back-btn" onclick="window.location.href='game-hub.html'">Back to Games Hub</button></div>
 
 
         <div id="category-error" class="load-error" style="display: none;"></div>
         <div class="grid" id="category-grid"></div>
-        <button class="btn" id="next-btn" onclick="goToTimerScreen()" disabled>Next: Select Timer</button>
+        <button class="btn" id="next-btn" onclick="goToTimerScreen()" disabled>Select Timer</button>
     </div>
 
     <!-- SCREEN 2: Timer Selection -->
     <div id="timer-screen" class="screen">
-        <h1>Heads Up!</h1>
+        <div class="brand">
+            <svg class="hu-emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M2 100C2 66 22 54 50 54S98 66 98 100Z" fill="#f6cba4" stroke="#0d2a4f" stroke-width="2.5"/><path d="M6 58C10 40 26 34 50 42 74 34 90 40 94 58 84 50 66 46 50 50 34 46 16 50 6 58Z" fill="#e9bf6e" stroke="none"/><ellipse cx="32" cy="72" rx="15" ry="9" fill="#ffffff" stroke="#0d2a4f" stroke-width="2.5"/><ellipse cx="68" cy="72" rx="15" ry="9" fill="#ffffff" stroke="#0d2a4f" stroke-width="2.5"/><circle cx="32" cy="72" r="7" fill="#3f8fe0" stroke="none"/><circle cx="68" cy="72" r="7" fill="#3f8fe0" stroke="none"/><circle cx="32" cy="72" r="3.2" fill="#0d2a4f" stroke="none"/><circle cx="68" cy="72" r="3.2" fill="#0d2a4f" stroke="none"/><circle cx="34" cy="70" r="1.4" fill="#ffffff" stroke="none"/><circle cx="70" cy="70" r="1.4" fill="#ffffff" stroke="none"/><path d="M16 60Q32 52 48 60M52 60Q68 52 84 60" fill="none" stroke="#0d2a4f" stroke-width="3" stroke-linecap="round"/><rect x="0" y="34" width="14" height="26" rx="7" fill="#f6cba4" stroke="#0d2a4f" stroke-width="2.5"/><rect x="86" y="34" width="14" height="26" rx="7" fill="#f6cba4" stroke="#0d2a4f" stroke-width="2.5"/><rect x="8" y="6" width="84" height="44" rx="14" fill="#5a9ee0" stroke="#0d2a4f" stroke-width="2.5"/><path d="M12 50Q50 56 88 50" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/></svg>
+            <h1>Heads Up!</h1>
+        </div>
         <h2>Select Round Time</h2>
         <div class="grid">
             <button class="btn timer-btn" onclick="selectTimer(30)">30 Seconds</button>
             <button class="btn timer-btn selected" onclick="selectTimer(60)">60 Seconds</button>
-            <button class="btn timer-btn" style="grid-column: span 2;" onclick="selectTimer(90)">90 Seconds</button>
+            <button class="btn timer-btn timer-wide" onclick="selectTimer(90)">90 Seconds</button>
         </div>
-        <div style="display: flex; gap: 1rem; width: 100%;">
-            <button class="btn" style="background-color: var(--text-muted); flex: 1;" onclick="backToCategories()">Back</button>
+        <div class="timer-actions">
+            <button class="btn back-btn" style="flex: 1;" onclick="backToCategories()">Back</button>
             <button class="btn start-btn" style="flex: 2; margin-top: 0;" onclick="startGame()">Start Game!</button>
         </div>
     </div>
@@ -322,8 +707,8 @@
     <div id="game-screen" class="screen" onclick="handleGameClick(event)">
         <div class="game-header">
             <div style="display: flex; gap: 0.5rem;">
-                <button class="btn" onclick="window.location.href='index.html'" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #334155;">Menu</button>
-                <button class="btn" onclick="window.location.href='game-hub.html'" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: var(--text-muted);">Hub</button>
+                <button class="btn head-btn" onclick="window.location.href='index.html'">Menu</button>
+                <button class="btn head-btn" onclick="window.location.href='game-hub.html'">Hub</button>
             </div>
             <div id="timer-display">Time: 60s</div>
             <div id="score-display">Score: 0</div>
@@ -367,8 +752,10 @@
             </div>
         </div>
 
-        <button class="btn start-btn" onclick="resetToMenu()">Play Again</button>
-        <button class="btn" onclick="window.location.href='game-hub.html'" style="background: var(--text-muted); margin-top: 0.75rem; width: 100%;">Back to Games Hub</button>
+        <div class="summary-actions">
+            <button class="btn start-btn" onclick="resetToMenu()">Play Again</button>
+            <button class="btn back-btn" onclick="window.location.href='game-hub.html'">Back to Games Hub</button>
+        </div>
     </div>
     <script>
         // ---- Word banks: loaded from ./heads-up-words.json so the categories and
@@ -377,6 +764,7 @@
         let wordBanks = {};        // key -> array of words (plus 'mixed')
         let categoryDefs = [];     // [{ key, label }] in JSON order
         let wordsLoaded = false;
+        let wordCategory = {};         // word -> category key (visual only: tints the clue card)
 
         // ---- Host sound cues: one small pool of Audio players per sound, so quick
         //      repeated taps overlap cleanly and a sound can never throw. Files sit in
@@ -435,6 +823,16 @@
             });
         }
 
+        // Visual only: tint the game screen and the clue card for a category.
+        // Mixed Deck passes each word's own category, so the accent follows the word.
+        function setClueCategory(key) {
+            const screen = document.getElementById('game-screen');
+            const word = document.getElementById('current-word');
+            const def = categoryDefs.find(c => c.key === key);
+            if (screen) screen.dataset.cat = key || '';
+            if (word) word.dataset.catLabel = def ? def.label : '';
+        }
+
         // ---- Load the word list, then build the category buttons from it ----
         async function loadWords() {
             try {
@@ -452,7 +850,7 @@
                     const words = Array.isArray(c.words) ? c.words.slice() : [];
                     wordBanks[key] = words;
                     categoryDefs.push({ key: key, label: c.label || key });
-                    words.forEach(w => allWords.push(w));
+                    words.forEach(w => { allWords.push(w); wordCategory[w] = key; });
                 });
                 wordBanks.mixed = allWords;
                 wordsLoaded = true;
@@ -573,6 +971,7 @@
             const used = usedWords[selectedCat] || (usedWords[selectedCat] = new Set());
             used.add(currentWord);
             document.getElementById('current-word').innerText = currentWord;
+            setClueCategory(wordCategory[currentWord] || selectedCat);
         }
 
         function handleGameClick(event) {
@@ -645,6 +1044,22 @@
 
         // Kick things off once the page is ready.
         loadWords();
+    </script>
+    <script>
+        // Visual only: briefly flash the half that was tapped. The Pass / Correct logic lives in handleGameClick().
+        (function () {
+            const screen = document.getElementById('game-screen');
+            if (!screen) return;
+            screen.addEventListener('pointerdown', function (e) {
+                if (!screen.classList.contains('active')) return;
+                if (e.target.closest('button, a')) return;
+                const zone = document.querySelector(e.clientY < window.innerHeight / 2 ? '.tap-zone.top' : '.tap-zone.bottom');
+                if (!zone) return;
+                zone.classList.remove('flash');
+                void zone.offsetWidth;
+                zone.classList.add('flash');
+            });
+        })();
     </script>
 </body>
 </html>
