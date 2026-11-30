@@ -726,6 +726,40 @@
             catch (e) { console.warn('JSON stringify error:', e); return null; }
         }
 
+        // ---- Sound effects (correct.mp3 / skip.mp3 / ding.mp3). HOST SCREEN ONLY: the judge phone
+        //      (nags-head-judge.html) holds no Audio at all, so the iPhone stays silent by construction.
+        //      A tiny per-sound pool of Audio players lets quick repeated taps overlap cleanly: each play
+        //      rewinds its player first and any rejected play() promise (autoplay rules, interrupted
+        //      playback) is swallowed, so audio can never throw or stall the game. All three files sit in
+        //      public/sounds/, reached from this page as ../../sounds/. ----
+        const SOUND_FILES = { correct: '../../sounds/correct.mp3', skip: '../../sounds/skip.mp3', ding: '../../sounds/ding.mp3' };
+        const SOUND_VOLUME = { correct: 0.6, skip: 0.6, ding: 0.6 };
+        const SOUND_POOL_SIZE = 4;
+        const soundPools = {};
+
+        function playSound(name) {
+            try {
+                const src = SOUND_FILES[name];
+                if (!src) return;
+                let pool = soundPools[name];
+                if (!pool) {
+                    pool = { players: [], next: 0 };
+                    for (let i = 0; i < SOUND_POOL_SIZE; i++) {
+                        const audio = new Audio(src);
+                        audio.preload = 'auto';
+                        pool.players.push(audio);
+                    }
+                    soundPools[name] = pool;
+                }
+                const audio = pool.players[pool.next];
+                pool.next = (pool.next + 1) % pool.players.length;
+                audio.volume = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.6;
+                try { audio.currentTime = 0; } catch (e) { /* not seekable yet - ignore */ }
+                const played = audio.play();
+                if (played && typeof played.catch === 'function') played.catch(() => { /* blocked or interrupted - ignore */ });
+            } catch (e) { /* audio must never break the game */ }
+        }
+
         // ---- Category -> card colour. Same rule on host and judge, so a category always gets the same colour. ----
         const CATEGORY_COLORS = {
             'peckham life': '#b3261e',
@@ -974,7 +1008,10 @@
             if (phase !== 'question') return;
             const rect = tok.getBoundingClientRect();
             const isPlus = (ev.clientY - rect.top) < rect.height / 2;
+            const before = getScores()[playerName] || 0;
             adjustScore(playerName, isPlus ? 1 : -1);
+            // Ding only when the tap really moved the score, so a no-op tap stays silent.
+            if ((getScores()[playerName] || 0) !== before) playSound('ding');
             showTapFeedback(tok, isPlus);
         }
         function showTapFeedback(tok, isPlus) {
@@ -1113,6 +1150,10 @@
         // While a turn is over (phase 'handoff') nothing here runs, so Correct / Wrong taps are ignored.
         function judgeAction(action) {
             if (phase !== 'question') return;
+            // Host-screen sound for an accepted Correct / Wrong - whether it came from the judge phone
+            // (the connection handler below calls judgeAction) or the host's own buttons. The guard above
+            // has already returned, so a tap while a turn is over stays silent.
+            playSound(action === 'correct' ? 'correct' : 'skip');
             if (action === 'correct') {
                 const active = getActivePlayer();
                 if (active) adjustScore(active, 1);
