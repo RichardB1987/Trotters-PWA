@@ -1091,8 +1091,10 @@
                     updateScore();
                     const active = getActivePlayer();
                     if (active) adjustScore(active, 1);
+                    if (gameRunning) playSound('correct');   // judge's Correct! accepted while the round is still live
                     nextCardData();
                 } else if (data.action === 'skip') {
+                    if (gameRunning) playSound('skip');      // judge's Skip accepted while the round is still live
                     nextCardData();
                 } else if (data.action === 'RESET_GAME') {
                     advanceTurnToNextPlayer();
@@ -1328,6 +1330,38 @@
         }
         document.addEventListener('pointerdown', primeTimeUpSound, { once: true });
         document.addEventListener('keydown', primeTimeUpSound, { once: true });
+
+        // --- Correct / Skip sounds: played on the HOST screen only, never on the judge
+        //     phone. Same pooled pattern as herd-mentality.html so rapid taps and a
+        //     sound triggered right around timer expiry cannot throw. Correct! plays
+        //     correct.mp3, Skip plays skip.mp3 (both sit in public/sounds/). ---
+        var SOUND_FILES = { correct: '../sounds/correct.mp3', skip: '../sounds/skip.mp3' };
+        var SOUND_VOLUME = { correct: 0.6, skip: 0.6 };
+        var SOUND_POOL_SIZE = 4;
+        var soundPools = {};
+        function playSound(name) {
+            try {
+                var src = SOUND_FILES[name];
+                if (!src) return;
+                var pool = soundPools[name];
+                if (!pool) {
+                    pool = { players: [], next: 0 };
+                    for (var i = 0; i < SOUND_POOL_SIZE; i++) {
+                        var audio = new Audio(src);
+                        audio.preload = 'auto';
+                        audio.volume = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.6;
+                        pool.players.push(audio);
+                    }
+                    soundPools[name] = pool;
+                }
+                var player = pool.players[pool.next];
+                pool.next = (pool.next + 1) % pool.players.length;
+                player.volume = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.6;
+                try { player.currentTime = 0; } catch (e) { /* not seekable yet - ignore */ }
+                var played = player.play();
+                if (played && played.catch) played.catch(function () { /* ignore */ });
+            } catch (e) { /* ignore */ }
+        }
 
         // --- 4-second lockout on the end-of-turn button --------------------------------
         // Shown immediately when time runs out, but disabled, dimmed and untappable for 4
@@ -2046,6 +2080,9 @@
                 const active = getActivePlayer();
                 if (active) adjustScore(active, 1);
             }
+            // Host tapped Correct!/Skip: play the matching sound on the host screen only,
+            // and only while the round is still live (never after the timer has expired).
+            if (gameRunning && (action === 'correct' || action === 'skip')) playSound(action);
             updateScore();
             roundDeckIndex++;
             
