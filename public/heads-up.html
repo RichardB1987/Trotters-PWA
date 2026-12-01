@@ -892,6 +892,118 @@
             } catch (e) { /* audio must never break the game */ }
         }
 
+        // ---- Mechanical clock: a Web Audio tick/tock generated in the browser, so the
+        //      countdown needs no extra .mp3. One shared AudioContext is created lazily at
+        //      round start and kept for the session; each tick is a short burst of band-passed
+        //      white noise (the "clack") plus a subtle sine body (the "thock"), run through a
+        //      master gain and a compressor so it sits under the Correct / Pass / Time's Up cues.
+        //      Ticks alternate and sharpen slightly in the final three seconds. ----
+        let tickAudio = null;      // { ctx, master, noiseBuffer } once built
+        let tickAlternate = 0;     // even = tick, odd = tock
+        let tickRunning = false;   // true only while a round is actively counting down
+
+        // Build the shared context, noise buffer, band-pass noise voice, sine body and master
+        // chain on first use; returns null (and the countdown just stays silent) without Web Audio.
+        function ensureTickAudio() {
+            if (tickAudio) return tickAudio;
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            try {
+                const ctx = new Ctx();
+                // One short, decaying white-noise buffer reused for every tick.
+                const len = Math.max(1, Math.floor(ctx.sampleRate * 0.09));
+                const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < len; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4);
+                }
+                // Master gain -> compressor: a touch of glue and loudness so a tick is audible
+                // under a Correct / Pass cue without ever dominating it.
+                const master = ctx.createGain();
+                master.gain.value = 0.5;
+                const comp = ctx.createDynamicsCompressor();
+                comp.threshold.value = -22;
+                comp.knee.value = 12;
+                comp.ratio.value = 6;
+                comp.attack.value = 0.002;
+                comp.release.value = 0.12;
+                master.connect(comp);
+                comp.connect(ctx.destination);
+                tickAudio = { ctx: ctx, master: master, noiseBuffer: buffer };
+            } catch (e) {
+                tickAudio = null;   // no Web Audio: the countdown simply stays silent
+            }
+            return tickAudio;
+        }
+
+        // Start the clock (called from the Start Game tap, so the context can resume). The
+        // context is reused for the whole session and only resumed if the browser suspended it.
+        function startTicking() {
+            tickRunning = true;
+            tickAlternate = 0;
+            const a = ensureTickAudio();
+            if (a && a.ctx.state === 'suspended') {
+                try { a.ctx.resume(); } catch (e) { /* ignore */ }
+            }
+        }
+
+        // Silence the clock. Called on time-up (before the fanfare), when a round ends and when
+        // returning to the lobby/category screen, so a tick never leaks onto the summary or into
+        // a later round.
+        function stopTicking() {
+            tickRunning = false;
+        }
+
+        // One mechanical click. `accent` (0..1) scales sharpness/loudness: the final three
+        // seconds pass 1, so the clock feels more urgent as time runs out.
+        function playTick(accent) {
+            if (!tickRunning) return;
+            const a = ensureTickAudio();
+            if (!a) return;
+            try {
+                const ctx = a.ctx;
+                if (ctx.state === 'suspended') {
+                    try { ctx.resume(); } catch (e) { /* ignore */ }
+                }
+                const now = ctx.currentTime;
+                const isTock = (tickAlternate % 2) === 1;
+                tickAlternate++;
+
+                // 1) Noise transient through a band-pass: the mechanical "clack".
+                const src = ctx.createBufferSource();
+                src.buffer = a.noiseBuffer;
+                const bp = ctx.createBiquadFilter();
+                bp.type = 'bandpass';
+                bp.frequency.value = (isTock ? 2600 : 3600) + accent * 1300;
+                bp.Q.value = 1.2 + accent * 1.8;
+                const noiseGain = ctx.createGain();
+                const noisePeak = (isTock ? 0.5 : 0.72) * (0.85 + accent * 0.35);
+                noiseGain.gain.setValueAtTime(0.0001, now);
+                noiseGain.gain.exponentialRampToValueAtTime(noisePeak, now + 0.004);
+                noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+                src.connect(bp);
+                bp.connect(noiseGain);
+                noiseGain.connect(a.master);
+                src.start(now);
+                src.stop(now + 0.12);
+
+                // 2) Subtle sine body: a low "thock" that gives the tick its weight.
+                const osc = ctx.createOscillator();
+                osc.type = 'sine';
+                const bodyFreq = (isTock ? 190 : 260) + accent * 40;
+                osc.frequency.setValueAtTime(bodyFreq, now);
+                osc.frequency.exponentialRampToValueAtTime(bodyFreq * 0.72, now + 0.07);
+                const oscGain = ctx.createGain();
+                oscGain.gain.setValueAtTime(0.0001, now);
+                oscGain.gain.exponentialRampToValueAtTime((isTock ? 0.1 : 0.14) * (0.8 + accent * 0.4), now + 0.006);
+                oscGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+                osc.connect(oscGain);
+                oscGain.connect(a.master);
+                osc.start(now);
+                osc.stop(now + 0.13);
+            } catch (e) { /* audio must never break the game */ }
+        }
+
         // ---- Game state ----
         let selectedCat = 'celebs';
         let selectedTime = 60;
@@ -1001,6 +1113,7 @@
         }
 
         function backToCategories() {
+            stopTicking();
             document.getElementById('timer-screen').classList.remove('active');
             document.getElementById('category-screen').classList.add('active');
         }
@@ -1042,6 +1155,7 @@
             document.getElementById('timer-display').innerText = `Time: ${timeLeft}s`;
 
             gameActive = true;
+            startTicking();
             nextWord();
 
             // Start countdown clock
@@ -1049,10 +1163,15 @@
                 timeLeft--;
                 document.getElementById('timer-display').innerText = `Time: ${timeLeft}s`;
                 if (timeLeft <= 0) {
+                    // Silence the clock before the fanfare so no tick leaks onto the summary.
+                    stopTicking();
                     // Host cue: only on natural time-up, never when leaving early via Menu/Hub.
                     playSound('timesUp');
                     endGame();
+                    return;
                 }
+                // One mechanical tick per countdown second, sharper in the final three seconds.
+                playTick(timeLeft <= 3 ? 1 : 0);
             }, 1000);
         }
 
@@ -1122,6 +1241,7 @@
 
         function endGame() {
             gameActive = false;
+            stopTicking();
             clearInterval(timerInterval);
 
             document.getElementById('game-screen').classList.remove('active');
@@ -1132,6 +1252,7 @@
         }
 
         function resetToMenu() {
+            stopTicking();
             document.getElementById('summary-screen').classList.remove('active');
             document.getElementById('category-screen').classList.add('active');
         }
