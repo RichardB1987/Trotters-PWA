@@ -288,6 +288,124 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.3), 0 0 15px rgba(245, 196, 81, 0.2);
             text-shadow: 0 0 10px rgba(245, 196, 81, 0.5);
         }
+
+        /* Rules button (bottom-right) + Rules modal */
+        .rules-fab {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 900;
+            padding: 14px 22px;
+            border-radius: 14px;
+            font-size: 1rem;
+        }
+        .rules-modal {
+            position: relative;
+            max-width: 560px;
+            max-height: calc(100vh - 40px);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 26px 24px;
+        }
+        .rules-modal h2 {
+            text-align: center;
+            margin-bottom: 16px;
+            padding: 0 34px;
+        }
+        .rules-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 38px;
+            height: 38px;
+            min-height: 0;
+            padding: 0;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            line-height: 1;
+        }
+        .rules-body {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            overflow-y: auto;
+            padding-right: 6px;
+            overscroll-behavior: contain;
+        }
+        .rules-body section {
+            border-left: 3px solid transparent;
+            border-image: linear-gradient(180deg, var(--neon-cyan), var(--neon-purple)) 1;
+            padding-left: 14px;
+        }
+        .rules-body h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            text-shadow: 0 0 8px rgba(6, 182, 212, 0.5);
+        }
+        .rules-body p,
+        .rules-body li {
+            font-size: 0.95rem;
+            line-height: 1.45;
+            color: #d9dbe4;
+        }
+        .rules-body p + ul,
+        .rules-body p + ol { margin-top: 8px; }
+        .rules-body ul,
+        .rules-body ol {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .rules-body ol { counter-reset: rule; }
+        .rules-body ol > li {
+            counter-increment: rule;
+            padding-left: 28px;
+            position: relative;
+        }
+        .rules-body ol > li::before {
+            content: counter(rule);
+            position: absolute;
+            left: 0;
+            top: 1px;
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            color: #0c0d12;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .rules-body ul > li {
+            padding-left: 18px;
+            position: relative;
+        }
+        .rules-body ul > li::before {
+            content: '';
+            position: absolute;
+            left: 2px;
+            top: 0.55em;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--neon-pink);
+            box-shadow: 0 0 6px var(--neon-pink);
+        }
+        .rules-body strong { color: var(--gold); }
+        .rules-body em { color: var(--neon-cyan); font-style: normal; font-weight: 700; }
+        .rules-gotit {
+            margin-top: 18px;
+            width: 100%;
+        }
     </style>
 </head>
 <body>
@@ -315,6 +433,83 @@
                 <button class="btn-gold" onclick="openStartingYearsModal()">Deal 4 Starting Years</button>
                 <a href="/game-hub.html" class="btn-link btn-back">Back to Games Hub</a>
             </div>
+        </div>
+    </div>
+
+    <!-- Rules Button (bottom-right) -->
+    <button id="rulesBtn" class="rules-fab" onclick="toggleRulesModal()" aria-haspopup="dialog" aria-expanded="false">Rules</button>
+
+    <!-- Rules Modal -->
+    <div id="rulesModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+        <div class="modal-content rules-modal">
+            <button id="rulesClose" class="rules-close" onclick="closeRulesModal()" aria-label="Close rules">&times;</button>
+            <h2 id="rulesTitle">How to Play Hitster</h2>
+            <div class="rules-body">
+                <section>
+                    <h3>Goal</h3>
+                    <p>Be the first player to build a <strong>10-song chronological timeline</strong> (oldest to newest) using your dry-wipe cards, pens, and tokens.</p>
+                </section>
+
+                <section>
+                    <h3>Setup</h3>
+                    <ul>
+                        <li>Place the <strong>54 dry-wipe cards</strong> in a shared draw pile in the center of the table, and give each of the 4 players a dry-wipe pen and starting tokens (<strong>2</strong> in Original, <strong>5</strong> in Pro, <strong>3</strong> in Expert; 5 max held).</li>
+                        <li>Each player draws 1 card from the pile. Tap <em>Deal 4 Starting Years</em> on the app, assign one year to each player, and write that year on their first card.</li>
+                        <li>The player with the oldest starting year goes first, and turns pass clockwise.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>On Your Turn</h3>
+                    <ol>
+                        <li><strong>Listen:</strong> Tap <em>Play / Pause</em> (or <em>Replay</em>) to hear the 30-second clip.</li>
+                        <li><strong>Place Card:</strong> Draw a blank card from the pile and place it into your timeline in chronological order (same-year songs can go directly before or after). In Expert mode, also write your exact year guess on the card before reveal.</li>
+                        <li><strong>Callouts (Before Reveal):</strong>
+                            <ul>
+                                <li>In Original, you may call out the Artist and Song Title before reveal to earn +1 token (up to 5) if both are right. In Pro and Expert, you must name them to keep the card.</li>
+                                <li>Opponents may shout <strong>"Hitster!"</strong> and place 1 token on your timeline to challenge your placement.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Reveal &amp; Score:</strong> Tap <em>Reveal Card</em> to check the answer:
+                            <ul>
+                                <li><strong>If right:</strong> Write the actual release year onto your card to lock it into your timeline (provided you meet mode naming/year rules).</li>
+                                <li><strong>If wrong:</strong> Wipe the card clean and return it to the shared draw pile.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Next Turn:</strong> Tap <em>Next Song</em> and pass play clockwise.</li>
+                    </ol>
+                </section>
+
+                <section>
+                    <h3>Challenge / "Hitster!" (1 Token)</h3>
+                    <ul>
+                        <li><strong>Timing:</strong> Must be shouted before <em>Reveal Card</em> is tapped.</li>
+                        <li><strong>One token per spot:</strong> Only one token can occupy a specific gap on the active player's timeline, and the fastest player to shout gets priority (other challengers may pick a different open spot).</li>
+                        <li><strong>If you are right:</strong> Write the revealed year onto a blank card, place it in the right chronological spot on your timeline (meeting Pro/Expert naming/year rules), and take your token back.</li>
+                        <li><strong>If you are wrong:</strong> Lose your token back to the box. If both the active player and challenger(s) are wrong, the card is wiped and returned to the pile, and any spent challenger tokens go back to the box.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>Other Tokens &amp; Modes</h3>
+                    <ul>
+                        <li><strong>Skip Song (1 token):</strong> Spend 1 token on your turn, tap <em>Next Song</em>, and play the new track instead.</li>
+                        <li><strong>Draw Face-Up (3 tokens):</strong> Spend 3 tokens on your turn and tap <em>Draw Face-Up</em> to write that song's year onto a card and place it straight into your timeline without guessing.</li>
+                        <li><strong>Original Mode:</strong> Start with 2 tokens. Naming both Artist and Song Title before reveal earns +1 token (up to 5 max).</li>
+                        <li><strong>Pro Mode:</strong> Start with 5 tokens (cannot earn more). Must name Artist and Song Title to keep or steal a card.</li>
+                        <li><strong>Expert Mode:</strong> Start with 3 tokens (cannot earn more). Must name Artist, Song Title, and exact year to keep or steal a card.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>Winning</h3>
+                    <ul>
+                        <li>Once a player reaches 10 cards on their timeline, finish the current round so every player gets an equal number of turns.</li>
+                        <li>The player with 10 cards wins! If multiple players reach 10 cards in the same round, play a sudden-death tie-breaker round until one player pulls ahead.</li>
+                    </ul>
+                </section>
+            </div>
+            <button class="btn-primary rules-gotit" onclick="closeRulesModal()">Close</button>
         </div>
     </div>
 
@@ -530,6 +725,38 @@
         function closeStartingYearsModal() {
             document.getElementById('startingYearsModal').style.display = 'none';
         }
+
+        function openRulesModal() {
+            document.getElementById('rulesModal').style.display = 'flex';
+            document.getElementById('rulesBtn').setAttribute('aria-expanded', 'true');
+        }
+
+        function closeRulesModal() {
+            document.getElementById('rulesModal').style.display = 'none';
+            document.getElementById('rulesBtn').setAttribute('aria-expanded', 'false');
+            document.getElementById('rulesBtn').focus();
+        }
+
+        function toggleRulesModal() {
+            const modal = document.getElementById('rulesModal');
+            if (modal.style.display === 'flex') {
+                closeRulesModal();
+            } else {
+                openRulesModal();
+            }
+        }
+
+        // Backdrop click closes the rules modal (clicks inside the panel do not bubble to the overlay itself)
+        document.getElementById('rulesModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeRulesModal();
+        });
+
+        // Escape closes the rules modal whenever it is open
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.getElementById('rulesModal').style.display === 'flex') {
+                closeRulesModal();
+            }
+        });
 
         initGame();
     </script>
