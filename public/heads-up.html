@@ -845,14 +845,31 @@
         const SOUND_VOLUME = { skip: 0.6, correct: 0.6, timesUp: 0.6 };
         const SOUND_POOL_SIZE = 4;
         const soundPools = {};
+        const soundUrls = {};   // name -> Blob object URL once preloaded (falls back to SOUND_FILES)
+
+        // Preload each cue as an in-memory Blob so a tap never fires a mid-round HTTP
+        // range request (a 206 the service worker cannot cache, which can drop a sound).
+        // If a fetch fails the direct file path in SOUND_FILES is used instead.
+        function preloadSounds() {
+            Object.keys(SOUND_FILES).forEach((name) => {
+                const src = SOUND_FILES[name];
+                fetch(src)
+                    .then((res) => {
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        return res.blob();
+                    })
+                    .then((blob) => { soundUrls[name] = URL.createObjectURL(blob); })
+                    .catch(() => { /* keep the direct path fallback */ });
+            });
+        }
 
         function playSound(name) {
             try {
-                const src = SOUND_FILES[name];
+                const src = soundUrls[name] || SOUND_FILES[name];
                 if (!src) return;
                 let pool = soundPools[name];
                 if (!pool) {
-                    pool = { players: [], next: 0 };
+                    pool = { players: [], next: 0, src: src };
                     for (let i = 0; i < SOUND_POOL_SIZE; i++) {
                         const audio = new Audio(src);
                         audio.preload = 'auto';
@@ -860,6 +877,11 @@
                         pool.players.push(audio);
                     }
                     soundPools[name] = pool;
+                } else if (pool.src !== src) {
+                    // A preloaded Blob became ready after the pool was built - switch every
+                    // player over to it so playback never falls back to a range request.
+                    pool.src = src;
+                    pool.players.forEach((audio) => { audio.src = src; });
                 }
                 const player = pool.players[pool.next];
                 pool.next = (pool.next + 1) % pool.players.length;
@@ -1115,6 +1137,7 @@
         }
 
         // Kick things off once the page is ready.
+        preloadSounds();
         loadWords();
     </script>
     <script>
