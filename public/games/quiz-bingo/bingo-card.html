@@ -233,6 +233,65 @@
             background: var(--lamp);
         }
 
+        /* New Card confirmation popup: matches the Quiz Bingo popup look used on the
+           host page (cream card, thick ink border, hard offset shadow) and reuses the
+           theme tokens from quiz-bingo-theme.css, so it never drifts from the tiles. */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 17, 17, 0.78);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: var(--paper);
+            color: var(--ink);
+            border: 4px solid var(--ink);
+            border-radius: 20px;
+            padding: 26px 22px;
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            box-shadow: var(--shadow-hard-lg);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .modal-content h2 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 400;
+            color: var(--ink);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-content p {
+            font-size: 1.05rem;
+            font-weight: 800;
+            line-height: 1.35;
+            color: rgba(17, 17, 17, 0.85);
+        }
+
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            width: 100%;
+            margin-top: 4px;
+        }
+
+        /* The base .btn-clear is cream, which would blend into the cream modal,
+           so Cancel gets a white fill here; Confirm keeps the lamp-yellow .btn-new-card. */
+        .modal-actions .btn-clear {
+            background: #ffffff;
+        }
+
         @media (max-width: 480px) {
             body {
                 justify-content: center;
@@ -269,6 +328,17 @@
                     <button type="button" class="btn-clear" onclick="clearText()">CLEAR TEXT</button>
                     <button type="button" class="btn-new-card" onclick="newCard()">NEW CARD</button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirmModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>New Card</h2>
+            <p>Deal a new card? This clears your current marked squares.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-clear" onclick="cancelNewCard()">Cancel</button>
+                <button type="button" class="btn-new-card" onclick="confirmNewCard()">New Card</button>
             </div>
         </div>
     </div>
@@ -343,7 +413,18 @@
             checkBingo();
         }
 
+        // "New Card" asks first through the themed confirm popup so a card in progress is
+        // never wiped by accident. Cancel (or a backdrop tap / Escape) leaves it untouched.
         function newCard() {
+            document.getElementById('confirmModal').style.display = 'flex';
+        }
+
+        function cancelNewCard() {
+            document.getElementById('confirmModal').style.display = 'none';
+        }
+
+        function confirmNewCard() {
+            document.getElementById('confirmModal').style.display = 'none';
             generateNewCard();
         }
 
@@ -426,6 +507,19 @@
 
         document.getElementById('guessInput').addEventListener('input', () => {
             saveState();
+        });
+
+        // New Card confirmation: Cancel (or a backdrop tap / Escape) leaves the card untouched.
+        document.getElementById('confirmModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                cancelNewCard();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                cancelNewCard();
+            }
         });
 
         loadState();

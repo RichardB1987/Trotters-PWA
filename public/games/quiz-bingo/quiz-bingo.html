@@ -1177,6 +1177,36 @@
             }
         }
 
+// ---- Session persistence --------------------------------------------
+        // Used question ids are mirrored into localStorage so that a page refresh
+        // (or the host tab being reloaded mid-game) continues the SAME session deck
+        // instead of dealing questions that have already been shown. "Fresh Deck"
+        // clears it. Storage is best-effort: a blocked or full localStorage is
+        // simply treated as "no persistence", and the game plays on as before.
+        const USED_IDS_KEY = 'quizBingoUsedQuestionIds';
+
+        function loadUsedIds() {
+            try {
+                const raw = window.localStorage.getItem(USED_IDS_KEY);
+                const parsed = raw ? JSON.parse(raw) : null;
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (err) {
+                return [];
+            }
+        }
+
+        function saveUsedIds() {
+            try {
+                window.localStorage.setItem(USED_IDS_KEY, JSON.stringify([...usedQuestionIds]));
+            } catch (err) { /* storage unavailable - carry on without persistence */ }
+        }
+
+        function clearUsedIds() {
+            try {
+                window.localStorage.removeItem(USED_IDS_KEY);
+            } catch (err) { /* ignore */ }
+        }
+
 // ---- Unused-question tracking ---------------------------------------
         function totalQuestions() {
             return categories.reduce((sum, category) => sum + questionBank[category].length, 0);
@@ -1255,7 +1285,7 @@
                 categories = [];
                 Object.keys(data).forEach((category) => {
                     const questions = Array.isArray(data[category])
-                        ? data[category].filter((item) => item && item.question && item.answer)
+                        ? data[category].filter((item) => item && item.id != null && item.question && item.answer)
                         : [];
                     if (!questions.length) return;
                     questionBank[category] = questions;
@@ -1264,9 +1294,19 @@
 
                 if (!categories.length) throw new Error('No question categories found');
 
+                // Restore a session in progress. Ids that are no longer in the deck
+                // (e.g. questions.json was edited) are dropped, so the counts below
+                // can never be inflated by a stale saved key.
+                const allIds = new Set();
+                categories.forEach((category) => questionBank[category].forEach((q) => allIds.add(q.id)));
+                usedQuestionIds = new Set(loadUsedIds().filter((id) => allIds.has(id)));
+
                 buildWheel();
                 resetBoard();
                 setStage(STAGE.IDLE);
+                if (usedQuestionIds.size) {
+                    setStatus('Continuing your session — tap Fresh Deck for a brand-new deck');
+                }
             } catch (error) {
                 console.error('Could not load questions.json:', error);
                 document.getElementById('bannerTitle').textContent = '⚠️ Wheel unavailable';
@@ -1296,6 +1336,7 @@
 
             const picked = available[Math.floor(Math.random() * available.length)];
             usedQuestionIds.add(picked.id);
+            saveUsedIds();
             return picked;
         }
 
@@ -1312,6 +1353,7 @@
             if (drawSnapshot) {
                 usedQuestionIds = new Set(drawSnapshot);
                 drawSnapshot = null;
+                saveUsedIds();
             }
             startSpin(true);
         }
@@ -1418,6 +1460,7 @@
             if (stage === STAGE.SPINNING) return;
             usedQuestionIds = new Set();
             drawSnapshot = null;
+            clearUsedIds();
             clearActiveModifier();
             resetModifierCountdown();
             resetBoard();
