@@ -497,50 +497,6 @@
             text-shadow: 0 0 10px rgba(6, 182, 212, 0.8), 0 0 20px rgba(255, 255, 255, 0.6);
         }
         .btn-full { grid-column: span 2; }
-        .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(12, 13, 18, 0.85);
-            backdrop-filter: blur(8px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            z-index: 1000;
-        }
-        .modal-content {
-            background: var(--panel);
-            border: 2px solid var(--gold);
-            border-radius: 20px;
-            padding: 28px;
-            width: 100%;
-            max-width: 420px;
-            text-align: center;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.8), 0 0 25px rgba(245, 196, 81, 0.25);
-        }
-        .modal-content h2 { 
-            font-family: 'Orbitron', sans-serif;
-            color: var(--gold); 
-            margin-bottom: 20px; 
-            text-shadow: 0 0 10px rgba(245, 196, 81, 0.4);
-        }
-        .years-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            margin-bottom: 24px;
-        }
-        .year-badge {
-            background: rgba(245, 196, 81, 0.08);
-            border: 1px solid var(--gold);
-            border-radius: 12px;
-            padding: 18px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.6rem;
-            font-weight: 900;
-            color: var(--gold);
-            box-shadow: inset 0 0 10px rgba(245, 196, 81, 0.15), 0 0 10px rgba(245, 196, 81, 0.1);
-        }
         .phone-cards-btn {
             position: fixed;
             bottom: 20px;
@@ -638,11 +594,55 @@
             text-transform: uppercase;
             margin-top: 5px;
         }
+        /* Bottom-left Rules button mirrors the bottom-right Phone Cards pill */
+        .rules-btn {
+            right: auto;
+            left: 20px;
+        }
+        /* Rules modal reuses the QR modal shell, left-aligned and scrollable for reading */
+        .rules-modal-content {
+            max-width: 560px;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+            text-align: left;
+            align-items: stretch;
+        }
+        .rules-modal-content h3 {
+            text-align: center;
+        }
+        .rules-body {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.98rem;
+            line-height: 1.45;
+            color: var(--text);
+        }
+        .rules-body h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(245, 196, 81, 0.4);
+            margin-top: 4px;
+        }
+        .rules-body p { margin: 0; }
+        .rules-body ol {
+            margin: 0;
+            padding-left: 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .rules-body strong { color: #ffffff; }
+        .rules-body .rules-goal { color: var(--neon-cyan); text-transform: uppercase; letter-spacing: 1px; }
     </style>
 </head>
 <body>
 
     <button class="phone-cards-btn" onclick="openPhoneCardsModal()">📱 Phone Cards</button>
+    <button class="phone-cards-btn rules-btn" onclick="toggleRulesModal()">📖 Rules</button>
 
     <div class="qr-modal" id="phoneCardsModal">
         <div class="qr-modal-content">
@@ -650,6 +650,35 @@
             <div class="qr-container-box" id="bingoQrContainer"></div>
             <div class="qr-url-text" id="bingoCardUrlText"></div>
             <button class="qr-close-btn" onclick="closePhoneCardsModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Rules modal -->
+    <div class="qr-modal" id="rulesModal">
+        <div class="qr-modal-content rules-modal-content">
+            <h3>How to Play Hitster Bingo</h3>
+            <div class="rules-body">
+                <p><strong class="rules-goal">Goal:</strong> All players play together on each track &mdash; be the first player to complete a 5-in-a-row line (horizontal, vertical or diagonal) for a standard game, or play on to fill the entire 5&times;5 Full Card (Full House) for a longer game.</p>
+
+                <h4>Setup</h4>
+                <p>Tap <strong>Phone Cards</strong> (bottom right) and scan the QR code on each player's phone to load a 5&times;5 coloured vinyl bingo card. Choose Beginner or Expert wheel mode.</p>
+
+                <h4>Each Track &mdash; Simultaneous Play</h4>
+                <ol>
+                    <li>Tap <strong>Spin Category Wheel</strong> to pick the colour and music challenge for the round.</li>
+                    <li>Tap <strong>Play / Pause</strong> (or <strong>Replay 25s</strong>) so everyone listens to the track.</li>
+                    <li>Everyone types their answer into "Your guess..." on their phone before the reveal.</li>
+                    <li>Tap <strong>Reveal Card</strong>. Every player who gets it right taps one matching coloured disc on their phone grid to mark it off, then hits <strong>Clear Text</strong> before the next song.</li>
+                </ol>
+
+                <h4>Categories (Beginner &amp; Expert)</h4>
+                <p><strong>Beginner Mode:</strong> Group or Solo Artist (duets/features count as a group), Before 2000? (Yes/No), 4 Years Up or Down (&plusmn;4 years), Decade, and 2 Years Up or Down (&plusmn;2 years).</p>
+                <p><strong>Expert Mode:</strong> Song Title, Exact Year, Name of the Group or Singer, Decade, and 3 Years Up or Down (&plusmn;3 years).</p>
+
+                <h4>Winning</h4>
+                <p>First player to hit <strong>Bingo</strong> (5 in a row &mdash; across, down or diagonal) wins, or keep playing until someone fills their <strong>Full Card (Full House)</strong>! Tap <strong>New Card</strong> on your phone for the next game.</p>
+            </div>
+            <button class="qr-close-btn" onclick="closeRulesModal()">Close</button>
         </div>
     </div>
     <div class="container">
@@ -687,20 +716,8 @@
                 <button class="btn-primary" onclick="replayTrack()">Replay 25s</button>
                 <button class="btn-primary" onclick="revealCard()">Reveal Card</button>
                 <button class="btn-primary" onclick="loadNextTrack()">Next Song</button>
-                <button class="btn-primary btn-full" onclick="drawFaceUp()">Draw Face-Up</button>
-
-                <button class="btn-gold" onclick="openStartingYearsModal()">Deal 4 Starting Years</button>
                 <a href="/game-hub.html" class="btn-link btn-back">Back to Games Hub</a>
             </div>
-        </div>
-    </div>
-
-    <!-- Starting Years Modal -->
-    <div id="startingYearsModal" class="modal-overlay">
-        <div class="modal-content">
-            <h2>Starting Years</h2>
-            <div id="yearsGrid" class="years-grid"></div>
-            <button class="btn-primary" style="width:100%;" onclick="closeStartingYearsModal()">Close</button>
         </div>
     </div>
 
@@ -964,41 +981,6 @@
             loadTrack(currentIndex + 1);
         }
 
-        function openStartingYearsModal() {
-            const grid = document.getElementById('yearsGrid');
-            grid.innerHTML = '';
-            
-            const years = [];
-            while(years.length < 4) {
-                const randomYear = Math.floor(Math.random() * (2025 - 1970 + 1)) + 1970;
-                if(!years.includes(randomYear)) years.push(randomYear);
-            }
-            years.sort((a, b) => a - b);
-
-            years.forEach(year => {
-                const badge = document.createElement('div');
-                badge.className = 'year-badge';
-                badge.textContent = year;
-                grid.appendChild(badge);
-            });
-
-            document.getElementById('startingYearsModal').style.display = 'flex';
-        }
-
-        function closeStartingYearsModal() {
-            document.getElementById('startingYearsModal').style.display = 'none';
-        }
-
-        function drawFaceUp() {
-            if (deck.length === 0) return;
-            const randomCard = deck[Math.floor(Math.random() * deck.length)];
-            currentTrack = randomCard;
-            currentIndex = deck.indexOf(randomCard);
-            audio.src = currentTrack.previewUrl || '';
-            revealCard();
-        }
-
-
         function openPhoneCardsModal() {
             const container = document.getElementById('bingoQrContainer');
             container.innerHTML = '';
@@ -1024,6 +1006,30 @@
         document.getElementById('phoneCardsModal').addEventListener('click', function(e) {
             if (e.target === this) {
                 closePhoneCardsModal();
+            }
+        });
+
+        // Rules modal: the bottom-left Rules button toggles it (click again to close); the Close
+        // button, a backdrop tap or Escape also close it. It never touches the wheel, the current
+        // song or playback, so it is safe to open at any point mid-game.
+        function toggleRulesModal() {
+            const modal = document.getElementById('rulesModal');
+            modal.style.display = (modal.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function closeRulesModal() {
+            document.getElementById('rulesModal').style.display = 'none';
+        }
+
+        document.getElementById('rulesModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeRulesModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeRulesModal();
             }
         });
 

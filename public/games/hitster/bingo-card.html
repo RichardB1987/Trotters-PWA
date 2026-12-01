@@ -113,7 +113,7 @@
             text-shadow: 0 0 10px rgba(245, 196, 81, 0.6), 0 0 22px rgba(236, 72, 153, 0.35);
         }
 
-        #bingoBanner {
+        #bingoBanner, #winnerBanner {
             display: none;
             background: linear-gradient(135deg, var(--gold), var(--neon-pink));
             color: #0c0d12;
@@ -126,6 +126,20 @@
             text-transform: uppercase;
             letter-spacing: 2px;
             box-shadow: 0 0 20px rgba(245, 196, 81, 0.55), 0 0 30px rgba(236, 72, 153, 0.45);
+            cursor: pointer;
+        }
+
+        #winnerBanner {
+            animation: winnerPulse 0.9s ease-in-out infinite alternate;
+        }
+
+        @keyframes winnerPulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.04); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #winnerBanner { animation: none; }
         }
 
         .bingo-grid {
@@ -306,6 +320,57 @@
             transform: translateY(0) scale(0.98);
         }
 
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(12, 13, 18, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: rgba(22, 24, 32, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 2px solid transparent;
+            background-image: linear-gradient(rgba(22, 24, 32, 0.95), rgba(22, 24, 32, 0.95)), linear-gradient(135deg, var(--neon-pink), var(--neon-cyan), var(--neon-purple), var(--gold));
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            border-radius: 20px;
+            padding: 24px 22px;
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(236, 72, 153, 0.3), 0 0 35px rgba(6, 182, 212, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .modal-content h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(245, 196, 81, 0.5);
+        }
+        .modal-content p {
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.35;
+            color: var(--text);
+        }
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            width: 100%;
+        }
+
         @media (max-width: 480px) {
             body {
                 justify-content: center;
@@ -335,6 +400,7 @@
         <div class="card-panel">
             <h1 class="game-title">Hitster Bingo</h1>
             <div id="bingoBanner">BINGO!</div>
+            <div id="winnerBanner">WINNER!</div>
             <div id="bingoGrid" class="bingo-grid"></div>
             <div class="controls">
                 <input type="text" id="answerInput" class="answer-input" placeholder="Your guess..." autocomplete="off">
@@ -342,6 +408,17 @@
                     <button type="button" class="btn-clear" onclick="clearText()">CLEAR TEXT</button>
                     <button type="button" class="btn-new-card" onclick="newCard()">NEW CARD</button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirmModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>New Card</h2>
+            <p>Deal a new card? This clears your current marked discs.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-clear" onclick="cancelNewCard()">Cancel</button>
+                <button type="button" class="btn-new-card" onclick="confirmNewCard()">New Card</button>
             </div>
         </div>
     </div>
@@ -355,6 +432,11 @@
             marked: Array(25).fill(false),
             text: ''
         };
+
+        // Win-tracking flags. fullCardShown stops the WINNER! popup firing again for the same
+        // full card; bingoDismissed lets a player close the BINGO! banner and keep marking discs.
+        let fullCardShown = false;
+        let bingoDismissed = false;
 
         function loadState() {
             try {
@@ -371,6 +453,7 @@
                         };
                         document.getElementById('answerInput').value = cardState.text;
                         renderGrid();
+                        fullCardShown = cardState.marked.every(Boolean);
                         checkBingo();
                         return;
                     }
@@ -411,12 +494,25 @@
             };
 
             document.getElementById('answerInput').value = '';
+            fullCardShown = false;
+            bingoDismissed = false;
+            document.getElementById('bingoBanner').style.display = 'none';
+            document.getElementById('winnerBanner').style.display = 'none';
             saveState();
             renderGrid();
             checkBingo();
         }
 
         function newCard() {
+            document.getElementById('confirmModal').style.display = 'flex';
+        }
+
+        function cancelNewCard() {
+            document.getElementById('confirmModal').style.display = 'none';
+        }
+
+        function confirmNewCard() {
+            document.getElementById('confirmModal').style.display = 'none';
             generateNewCard();
         }
 
@@ -486,12 +582,50 @@
 
         function checkBingo() {
             const winningIndices = getWinningIndices();
+            if (winningIndices.size === 0) {
+                bingoDismissed = false;
+            }
             const banner = document.getElementById('bingoBanner');
-            banner.style.display = winningIndices.size > 0 ? 'block' : 'none';
+            banner.style.display = (winningIndices.size > 0 && !bingoDismissed) ? 'block' : 'none';
+
+            const allMarked = cardState.marked.every(Boolean);
+            const winner = document.getElementById('winnerBanner');
+            if (allMarked) {
+                if (!fullCardShown) {
+                    fullCardShown = true;
+                    winner.style.display = 'block';
+                }
+            } else {
+                winner.style.display = 'none';
+            }
         }
 
         document.getElementById('answerInput').addEventListener('input', () => {
             saveState();
+        });
+
+        // Tap the BINGO! banner to dismiss it and keep marking discs; the WINNER! banner can be
+        // dismissed the same way. Neither blocks the grid.
+        document.getElementById('bingoBanner').addEventListener('click', function() {
+            bingoDismissed = true;
+            this.style.display = 'none';
+        });
+
+        document.getElementById('winnerBanner').addEventListener('click', function() {
+            this.style.display = 'none';
+        });
+
+        // New Card confirmation: Cancel (or a backdrop tap / Escape) leaves the card untouched.
+        document.getElementById('confirmModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                cancelNewCard();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                cancelNewCard();
+            }
         });
 
         loadState();
