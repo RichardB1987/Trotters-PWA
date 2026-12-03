@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b3fa0">
+<title>Colour Brain - My Colours</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./cb-theme.css">
+<link rel="stylesheet" href="./hand.css">
+</head>
+<body class="cb">
+  <header class="top">
+    <div id="logo"></div>
+    <div class="status" id="status" aria-live="polite"></div>
+  </header>
+
+  <div class="actions" role="group" aria-label="Action cards">
+    <button type="button" class="cb-btn pink" id="btnCapture" aria-pressed="false">Colour Capture<small>keep just 3</small></button>
+    <button type="button" class="cb-btn sky" id="btnBlind" aria-pressed="false">Colour Blind<small>cards face down</small></button>
+    <button type="button" class="cb-btn sun" id="btnSteal" aria-pressed="false">Colour Steal<small>remove 1</small></button>
+  </div>
+  <div class="banner" id="banner" hidden>Colour Steal: tap a colour to remove it</div>
+
+  <main id="grid" aria-label="Your colour cards"></main>
+
+  <div class="bottom">
+    <button type="button" class="cb-btn go" id="btnLock">Lock In / Reveal</button>
+    <button type="button" class="cb-btn dark" id="btnClear">Clear / Next Round</button>
+  </div>
+
+  <section id="reveal" hidden aria-label="My locked-in colours"></section>
+
+  <script src="./cb-common.js"></script>
+  <script src="./cb-art.js"></script>
+  <script src="./hand.js"></script>
+</body>
+</html>

@@ -1017,6 +1017,91 @@
             .gibberish-card .icon-box { width: 50px; height: 50px; }
         }
 
+        /* Colour Brain tile only: rainbow paint wash, white paint drips along the top, bold graffiti wordmark. */
+        .colourbrain-card {
+            --cb-ink: #1b1630;
+            position: relative;
+            overflow: hidden;
+            padding: 1.7rem 1.8rem 1.9rem;
+            color: var(--cb-ink);
+            border: 3px solid var(--cb-ink);
+            background:
+                radial-gradient(circle at 88% 82%, rgba(255, 255, 255, 0.4) 0 26px, transparent 28px),
+                radial-gradient(circle at 12% 70%, rgba(255, 255, 255, 0.28) 0 14px, transparent 16px),
+                linear-gradient(135deg, #ffe83a 0%, #8bd86a 24%, #35b6c9 46%, #6a7de0 66%, #e8508f 86%, #ee3b4b 100%);
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35), 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+        /* White dripping paint along the top edge */
+        .colourbrain-card::before {
+            content: "";
+            position: absolute;
+            left: 0; right: 0; top: 0;
+            height: 22px;
+            background:
+                radial-gradient(circle at 7% 100%, #fff 0 9px, transparent 10px),
+                radial-gradient(circle at 24% 100%, #fff 0 6px, transparent 7px),
+                radial-gradient(circle at 46% 100%, #fff 0 11px, transparent 12px),
+                radial-gradient(circle at 68% 100%, #fff 0 7px, transparent 8px),
+                radial-gradient(circle at 90% 100%, #fff 0 10px, transparent 11px),
+                linear-gradient(#fff, #fff) top / 100% 8px no-repeat;
+            pointer-events: none;
+        }
+        .colourbrain-card > * { position: relative; z-index: 1; }
+        .colourbrain-card .card-header { margin-top: 0.5rem; }
+        .colourbrain-card .icon-box {
+            flex: 0 0 auto;
+            width: 56px;
+            height: 56px;
+            padding: 0;
+            background: transparent;
+            border-radius: 0;
+        }
+        .colourbrain-card .icon-box svg { width: 100%; height: 100%; stroke: none; overflow: visible; }
+        .colourbrain-card h2 {
+            font-family: "Arial Rounded MT Bold", "Arial Black", Impact, system-ui, sans-serif;
+            font-weight: 900;
+            font-size: 1.7rem;
+            line-height: 0.95;
+            text-transform: uppercase;
+            letter-spacing: 0.01em;
+            color: #fff;
+            -webkit-text-stroke: 1.5px var(--cb-ink);
+            paint-order: stroke fill;
+            text-shadow: 0 3px 0 var(--cb-ink);
+        }
+        .colourbrain-card p {
+            color: var(--cb-ink);
+            font-weight: 800;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+        .colourbrain-card .card-footer {
+            align-self: flex-start;
+            padding: 0.25rem 0.9rem 0.3rem;
+            color: #fff;
+            background: var(--cb-ink);
+            border: 3px solid #fff;
+            border-radius: 999px;
+            box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+            font-family: "Arial Rounded MT Bold", "Arial Black", Impact, system-ui, sans-serif;
+            font-weight: 900;
+            font-size: 0.95rem;
+            line-height: 1.2;
+        }
+        .colourbrain-card:hover {
+            background-color: transparent;
+            border-color: var(--cb-ink);
+            filter: saturate(1.15) brightness(1.04);
+            box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.4), 0 15px 30px -5px rgba(0, 0, 0, 0.45);
+        }
+        .colourbrain-card:hover .card-footer { background: #f7d417; color: var(--cb-ink); border-color: var(--cb-ink); }
+        /* Keep the tile legible on a 390px phone */
+        @media (max-width: 420px) {
+            .colourbrain-card { padding: 1.6rem 1.2rem 1.9rem; }
+            .colourbrain-card h2 { font-size: 1.35rem; }
+            .colourbrain-card .icon-box { width: 50px; height: 50px; }
+        }
+
+
     </style>
 </head>
 <body>
@@ -1291,6 +1376,30 @@
             </div>
             <div class="card-footer">Play Splurt &rarr;</div>
         </a>
+        <!-- Colour Brain -->
+        <a href="games/colour-brain/colour-brain.html" class="hub-card colourbrain-card">
+            <div>
+                <div class="card-header">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 80 80" aria-hidden="true">
+                            <g stroke="#1b1630" stroke-width="3" stroke-linejoin="round">
+                                <rect x="20" y="8" width="40" height="64" rx="7" fill="#fff"></rect>
+                                <path d="M20 15a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v7q-6 6-10 0t-10 0t-10 0t-10 0z" fill="#1a1a1f"></path>
+                            </g>
+                            <rect x="25" y="32" width="9" height="15" rx="2" fill="#e5232b" stroke="#1b1630" stroke-width="2"></rect>
+                            <rect x="35.5" y="32" width="9" height="15" rx="2" fill="#f7d417" stroke="#1b1630" stroke-width="2"></rect>
+                            <rect x="46" y="32" width="9" height="15" rx="2" fill="#1e96e0" stroke="#1b1630" stroke-width="2"></rect>
+                            <path d="M26 57h28M29 63h22" stroke="#1b1630" stroke-width="3" stroke-linecap="round" fill="none"></path>
+                        </svg>
+                    </div>
+                    <h2>Colour Brain</h2>
+                </div>
+                <p>Crafty questions, colourful answers. Pick your colours on your phone!</p>
+            </div>
+            <div class="card-footer">Play Colour Brain &rarr;</div>
+        </a>
+
+
 
 
 

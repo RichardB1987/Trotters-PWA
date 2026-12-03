@@ -1,0 +1,92 @@
+/* Colour Brain shared theme (host lobby, host deck screen, phone hand, hub tile look).
+   Self-contained: nothing else in the project links this file. */
+:root {
+  --ink: #1b1630;
+  --paper: #fffdf7;
+  --c-red: #e5232b; --c-orange: #f58a1f; --c-yellow: #f7d417; --c-green: #3fb54a;
+  --c-blue: #1e96e0; --c-purple: #7b3fa0; --c-pink: #f06ab0; --c-brown: #8a5a34;
+  --c-black: #1a1a1f; --c-white: #fbfbfb; --c-grey: #8d9199;
+  --font-display: "Arial Rounded MT Bold", "Arial Black", "Segoe UI Black", Impact, system-ui, sans-serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --band: linear-gradient(180deg, #e5232b 0 17%, #f58a1f 17% 33%, #f7d417 33% 50%, #3fb54a 50% 67%, #1e96e0 67% 83%, #7b3fa0 83% 100%);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body.cb {
+  font-family: var(--font-ui);
+  color: var(--ink);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(255,255,255,0.35) 0 34px, transparent 36px),
+    radial-gradient(circle at 92% 20%, rgba(255,255,255,0.28) 0 22px, transparent 24px),
+    radial-gradient(circle at 80% 88%, rgba(255,255,255,0.3) 0 40px, transparent 42px),
+    radial-gradient(circle at 18% 82%, rgba(255,255,255,0.22) 0 18px, transparent 20px),
+    linear-gradient(135deg, #ffe83a 0%, #8bd86a 22%, #35b6c9 44%, #6a7de0 62%, #e8508f 84%, #ee3b4b 100%);
+  background-attachment: fixed;
+}
+[hidden] { display: none !important; }
+
+/* ---------- Wordmark ---------- */
+.cb-logo { display: inline-flex; flex-direction: column; align-items: center; line-height: 0.86; text-align: center; position: relative; }
+.cb-logo .w {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background: var(--band);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 5px 0 rgba(27,22,48,0.35));
+}
+.cb-logo .drip {
+  position: absolute; width: 0.13em; border-radius: 0.1em; opacity: 0.95;
+  animation: cbDrip 5s ease-in-out infinite;
+}
+@keyframes cbDrip { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.35); } }
+@media (prefers-reduced-motion: reduce) { .cb-logo .drip { animation: none; } }
+
+/* ---------- Chunky buttons ---------- */
+.cb-btn {
+  font: 900 1.05rem/1.1 var(--font-display);
+  text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--ink); background: #fff;
+  border: 3px solid var(--ink); border-radius: 16px;
+  padding: 0.8rem 1.3rem; min-height: 52px;
+  box-shadow: 0 5px 0 var(--ink);
+  cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.cb-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+.cb-btn:focus-visible { outline: 4px solid #fff; outline-offset: 2px; }
+.cb-btn:disabled, .cb-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; box-shadow: 0 2px 0 var(--ink); }
+.cb-btn.go { background: #3fb54a; color: #fff; }
+.cb-btn.sun { background: #f7d417; }
+.cb-btn.sky { background: #7fd3ff; }
+.cb-btn.pink { background: #f06ab0; color: #fff; }
+.cb-btn.dark { background: var(--ink); color: #fff; border-color: #fff; box-shadow: 0 5px 0 rgba(0,0,0,0.5); }
+
+/* ---------- Modal + toast ---------- */
+.cb-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(27,22,48,0.72); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; padding: 1rem; overflow-y: auto;
+}
+.cb-panel {
+  background: var(--paper); color: var(--ink);
+  border: 5px solid var(--ink); border-radius: 22px;
+  box-shadow: 0 8px 0 rgba(0,0,0,0.45);
+  padding: 1.2rem 1.4rem 1.4rem; width: 100%; max-width: 460px; text-align: center;
+}
+.cb-panel h2 { margin: 0 0 0.6rem; font: 900 1.6rem/1.1 var(--font-display); text-transform: uppercase; }
+.cb-toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px);
+  background: var(--ink); color: #fff; font-weight: 800; font-size: 1rem;
+  padding: 0.7rem 1.1rem; border-radius: 999px; border: 3px solid #fff;
+  opacity: 0; pointer-events: none; z-index: 3000; max-width: 92vw; text-align: center;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.cb-toast.show { opacity: 1; transform: translate(-50%, 0); }

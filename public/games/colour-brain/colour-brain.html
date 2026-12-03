@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7b3fa0">
+<title>Colour Brain</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./cb-theme.css">
+<link rel="stylesheet" href="./colour-brain.css">
+</head>
+<body class="cb">
+
+  <!-- LOBBY -->
+  <main id="lobby" class="screen">
+    <div class="lobby-logo"><div id="lobbyLogo"></div><div class="tag">Crafty questions. Colourful answers.</div></div>
+    <div class="slots" id="slots" role="group" aria-label="Players"></div>
+    <div id="slotHint" class="slot-hint" role="status" aria-live="polite"></div>
+    <div id="resumeNote" class="resume-note" hidden></div>
+    <div class="lobby-actions">
+      <button type="button" class="cb-btn sky" id="btnQr">Show QR Code</button>
+      <button type="button" class="cb-btn go" id="btnStart">Start Game</button>
+    </div>
+    <a href="../../game-hub.html" class="cb-btn hub-link">&larr; Back to Games Hub</a>
+  </main>
+
+  <!-- DECK + SCOREBOARD -->
+  <main id="deck-screen" class="screen" hidden>
+    <div class="topbar">
+      <button type="button" class="cb-btn" id="btnLobby">&larr; Lobby</button>
+      <a href="../../game-hub.html" class="cb-btn">Back to Games Hub</a>
+      <button type="button" class="cb-btn sky" id="btnQr2">QR Code</button>
+      <span class="count" id="deckCount"></span>
+    </div>
+    <div class="stage" id="stage">
+      <div class="deck-wrap" id="deckWrap">
+        <div class="answer-slip" id="answerSlip" aria-hidden="true">
+          <div class="aslip-notch"><span class="aslip-lbl">Colours</span><span class="aslip-num" id="slipNum">?</span></div>
+          <div class="ans" id="deckAns" aria-live="polite"></div>
+        </div>
+        <section class="deck" id="deck" aria-label="Question card">
+          <div class="notch"><span class="num-lbl">Colours</span><span class="num" id="deckNum">?</span></div>
+          <div class="band"><span id="deckLogo"></span></div>
+          <div class="window">
+            <div class="q" id="deckQ"><span>Tap Next Question</span></div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="actionbar">
+      <button type="button" class="cb-btn sun" id="btnReveal">Reveal Answer</button>
+      <button type="button" class="cb-btn go" id="btnNext">Next Question</button>
+    </div>
+  </main>
+
+  <!-- QR MODAL -->
+  <div id="qrModal" class="cb-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="cb-panel">
+      <h2 id="qrTitle">Player Hand QR</h2>
+      <div id="qrBox" class="qrBox"></div>
+      <div id="qrWarn" class="qrWarn" hidden>
+        <label for="qrHost">This page is open on localhost, which phones cannot reach. Enter this computer's address (e.g. 192.168.0.242:3000):</label>
+        <input id="qrHost" type="text" inputmode="url" autocomplete="off" spellcheck="false">
+      </div>
+      <div id="qrUrl" class="qrUrl"></div>
+      <p style="margin:0.2rem 0 0;font-weight:700;font-size:0.9rem">Scan with a phone camera. The phone runs the colour cards by itself, no connection back to this screen.</p>
+      <div class="qrRow">
+        <button type="button" class="cb-btn sun" id="qrCopy">Copy link</button>
+        <button type="button" class="cb-btn" id="qrClose">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./cb-common.js"></script>
+  <script src="./cb-art.js"></script>
+  <script src="./qr.js"></script>
+  <script src="./colour-brain.js"></script>
+</body>
+</html>

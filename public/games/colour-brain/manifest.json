@@ -1,0 +1,16 @@
+{
+  "id": "./colour-brain.html",
+  "name": "Colour Brain",
+  "short_name": "Colour Brain",
+  "description": "Colourful party trivia: host screen and phone colour cards.",
+  "start_url": "./colour-brain.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffe83a",
+  "theme_color": "#7b3fa0",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
