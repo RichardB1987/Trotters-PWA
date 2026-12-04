@@ -137,3 +137,25 @@ body.cb { overflow-x: hidden; }
   .stage.count-2 .pslot, .stage.count-3 .pslot, .stage.count-4 .pslot { grid-row: auto; grid-column: auto; justify-self: stretch; align-self: stretch; width: 100%; }
   .pslot { grid-template-columns: auto minmax(0, 1fr); }
 }
+
+/* ============ RULES MODAL (host game screen only) ============
+   Opened from the RULES pill in the top bar (not on the lobby). Reuses the shared .cb-overlay / .cb-panel
+   shell, so it matches the QR modal. The body scrolls (max-height + overflow) so all five sections stay
+   readable on a short or portable screen, and the card is centred inside the scrolled overlay so it never
+   adds document scroll. */
+.rules-panel { position: relative; max-width: 640px; text-align: left; padding: 0.95rem 1.15rem 1.15rem; }
+.rules-band { height: 12px; border-radius: 999px; background: var(--band); margin: 0 0 0.7rem; }
+.rules-panel h2 { margin: 0 2.5rem 0.65rem; text-align: center; }
+.rules-close { position: absolute; top: 0.5rem; right: 0.55rem; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 3px solid var(--ink); background: #fff; color: var(--ink); font: 900 1.4rem/1 var(--font-display); cursor: pointer; box-shadow: 0 3px 0 var(--ink); display: flex; align-items: center; justify-content: center; touch-action: manipulation; transition: transform 0.08s, box-shadow 0.08s; }
+.rules-close:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
+.rules-close:focus-visible { outline: 4px solid #7fd3ff; outline-offset: 2px; }
+.rules-body { max-height: min(66dvh, 560px); overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 0.7rem; padding: 0.2rem 0.15rem 0.2rem 0; }
+.rule-sec { background: #fff; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 4px 0 rgba(27,22,48,0.4); padding: 0.7rem 0.85rem; }
+.rule-sec h3 { margin: 0 0 0.45rem; font: 900 1.12rem/1.1 var(--font-display); text-transform: uppercase; letter-spacing: 0.02em; }
+.rule-sec ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.rule-sec ul ul { margin-top: 0.45rem; }
+.rule-sec li { font: 700 0.95rem/1.35 var(--font-ui); color: var(--ink); }
+.rule-sec li strong { font-weight: 900; }
+.rules-actions { display: flex; justify-content: center; margin-top: 0.9rem; }
+.rules-actions .cb-btn { min-width: 180px; }
+@media (max-width: 560px) { .rules-body { max-height: 62dvh; } .rules-panel h2 { margin-right: 2.2rem; } }

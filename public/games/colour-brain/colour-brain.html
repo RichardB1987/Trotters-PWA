@@ -31,6 +31,7 @@
       <button type="button" class="cb-btn" id="btnLobby">&larr; Lobby</button>
       <a href="../../game-hub.html" class="cb-btn">Back to Games Hub</a>
       <button type="button" class="cb-btn sky" id="btnQr2">QR Code</button>
+      <button type="button" class="cb-btn" id="btnRules">Rules</button>
       <span class="count" id="deckCount"></span>
     </div>
     <div class="stage" id="stage">
@@ -79,6 +80,72 @@
       <div class="qrRow">
         <button type="button" class="cb-btn sun" id="qrCopy">Copy link</button>
         <button type="button" class="cb-btn" id="qrClose">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RULES MODAL (host game screen only; opens from the RULES pill in the top bar) -->
+  <div id="rulesModal" class="cb-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="cb-panel rules-panel">
+      <button type="button" class="rules-close" id="rulesCloseX" aria-label="Close rules">&times;</button>
+      <div class="rules-band" aria-hidden="true"></div>
+      <h2 id="rulesTitle">How to Play</h2>
+      <div class="rules-body" tabindex="0">
+        <section class="rule-sec">
+          <h3>1. Aim</h3>
+          <ul>
+            <li>Reach <strong>10 points</strong> first to win (with the option to tap <strong>Keep Playing</strong> on the winner banner to continue past 10 points).</li>
+            <li>Win points by answering questions accurately using your colour cards and scoring points when opponents slip up.</li>
+          </ul>
+        </section>
+        <section class="rule-sec">
+          <h3>2. Setup &amp; Lobby</h3>
+          <ul>
+            <li>Enter <strong>at least 2 named players or teams</strong> (up to 4) on the host screen; any number of people can play together as a team.</li>
+            <li><strong>Physical Action Cards (3 per player/team):</strong> Every active player or team starts with one of each physical action card:
+              <ul>
+                <li>Colour Capture</li>
+                <li>Colour Blind</li>
+                <li>Colour Steal</li>
+              </ul>
+            </li>
+            <li><strong>Rollover Tracker Cards:</strong> Keep a stack of <strong>blank physical cards</strong> ready by the table to track rollover points.</li>
+          </ul>
+        </section>
+        <section class="rule-sec">
+          <h3>3. Physical Action Cards</h3>
+          <ul>
+            <li><strong>Colour Capture:</strong> Can <strong>only</strong> be played by a player or team <strong>not currently in the lead</strong>, and <strong>only against the current leader(s)</strong>. It takes <strong>8 random cards</strong> from the target leader's hand, leaving them with <strong>3 colours</strong> to choose from.</li>
+            <li><strong>Colour Blind:</strong> Can be played by <strong>any player or team at any time</strong> during the game (following the end-of-round timing window below). It flips all 11 cards so the targeted player/team still gets to pick any of the 11 cards, but cannot see the colours they are picking.</li>
+            <li><strong>Colour Steal:</strong> Can be played by <strong>any player or team at any time</strong> during the game (following the end-of-round timing window below). The player/team who plays the <strong>Colour Steal</strong> card chooses <strong>1 colour card</strong> from the target's hand of 11 that the target cannot use for the next question.</li>
+          </ul>
+        </section>
+        <section class="rule-sec">
+          <h3>4. Playing a Round</h3>
+          <ul>
+            <li><strong>Ask &amp; Lock In:</strong> Read out the question on the host screen while keeping the answer hidden until reveal. The <strong>first</strong> player or team to select their colour card(s) shouts <strong>"Colourbrain!"</strong>, taps <strong>Lock In / Reveal</strong> on their phone hand, and places their phone <strong>screen-side down</strong> on the table.</li>
+            <li><strong>10-Second Countdown &amp; Simultaneous Reveal:</strong> Remaining players/teams have <strong>10 seconds</strong> to lock in their selection and place their phones screen-side down. Any player or team that does not lock in before the 10 seconds expire <strong>misses out and sits out that round</strong>. Once everyone else has locked in or the 10 seconds run out, everyone picks up their hand/phone screen together to show their answer.</li>
+            <li><strong>Reveal &amp; Score:</strong> Flip/reveal the answer on the host screen and update scores using the host <strong>+</strong> / <strong>&minus;</strong> controls.</li>
+            <li><strong>Action Cards (End of Round / Before Next Question):</strong> Play any allowed physical action cards at the end of the round&mdash;<strong>after</strong> scores are updated and <strong>before</strong> the next question is read out/revealed&mdash;so their effects apply cleanly to the upcoming question.</li>
+          </ul>
+        </section>
+        <section class="rule-sec">
+          <h3>5. Scoring &amp; Rollovers</h3>
+          <ul>
+            <li><strong>Standard Scoring:</strong> Wrong answers score <strong>0</strong> (even if partially right). Right answers earn <strong>1 point for each active player/team that gets the question wrong</strong>.</li>
+            <li><strong>Rollover Tracking (Blank Cards):</strong>
+              <ul>
+                <li>If <strong>every</strong> active player/team gets the question right, place <strong>1 blank card</strong> in the rollover pile for the next question&mdash;whoever scores on the next question claims that <strong>+1 bonus point</strong> on the host screen and clears the blank card.</li>
+                <li>If <strong>everyone gets it right again</strong>, add another <strong>blank card</strong> (stacking <strong>2</strong> rollover points, and so on) until someone wins or loses them.</li>
+                <li>If <strong>everyone gets the question wrong</strong>, nobody scores&mdash;and if there are blank rollover cards on the table, remove/sweep them away so all rollover points are lost.</li>
+              </ul>
+            </li>
+            <li><strong>Winning:</strong> Once a player or team reaches <strong>10+ points</strong> during a round, the winner banner appears (finish entering any remaining points for that round first; if multiple players/teams are tied at the highest score of 10+, all current leaders are shown). Tap <strong>Keep Playing</strong> to continue past 10 without the banner re-popping on later points, or <strong>New Game</strong> to reset and start fresh.</li>
+          </ul>
+        </section>
+      </div>
+      <div class="rules-actions">
+        <button type="button" class="cb-btn" id="rulesClose">Close</button>
       </div>
     </div>
   </div>

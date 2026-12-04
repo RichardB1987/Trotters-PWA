@@ -479,6 +479,19 @@
     else fallback();
   });
 
+  /* ---------- Rules modal (host game screen only) ----------
+     The RULES pill lives on the deck screen's top bar (never the lobby). Opening or closing this modal only
+     toggles a hidden attribute, so scores, the current card, the revealed state and the winner banner are
+     never touched. It closes from the x button, the Close button, a backdrop tap or Escape. */
+  function openRules() { $('rulesModal').hidden = false; $('rulesCloseX').focus(); }
+  function closeRules() { $('rulesModal').hidden = true; $('btnRules').focus(); }
+
+  $('btnRules').addEventListener('click', openRules);
+  $('rulesCloseX').addEventListener('click', closeRules);
+  $('rulesClose').addEventListener('click', closeRules);
+  $('rulesModal').addEventListener('click', function (e) { if (e.target === $('rulesModal')) closeRules(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('rulesModal').hidden) closeRules(); });
+
   /* ---------- Start-up ---------- */
   $('lobbyLogo').innerHTML = CB.logoHtml(5.6);
   $('deckLogo').innerHTML = CB.logoHtml(1);
