@@ -66,14 +66,13 @@
 
   function loadPlayers() {
     var saved = CB.load('players', null);
-    var hasSaved = Array.isArray(saved) && saved.length === 4; // no saved state yet -> everyone starts playing
+    var hasSaved = Array.isArray(saved) && saved.length === 4;
     var out = [];
     for (var i = 0; i < 4; i++) {
       var s = hasSaved && saved[i] ? saved[i] : {};
+      /* Only the name is stored; whether a slot is playing is derived from whether that name is blank. */
       out.push({
-        name: typeof s.name === 'string' && s.name.trim() ? s.name.slice(0, 16) : '',
-        /* Every slot behaves the same: follow the saved state, defaulting to playing when nothing is saved. */
-        active: hasSaved ? s.active !== false : true
+        name: typeof s.name === 'string' && s.name.trim() ? s.name.slice(0, 16) : ''
       });
     }
     return out;
@@ -82,26 +81,27 @@
 
   function loadSession() {
     var s = CB.load('session', null);
-    var d = { started: false, scores: [0, 0, 0, 0], order: [], pos: -1, revealed: false, ackScore: 0 };
+    var d = { started: false, scores: [0, 0, 0, 0], order: [], pos: -1, revealed: false, keepPlaying: false };
     if (!s || typeof s !== 'object' || !s.started) return d;
     d.started = true;
     d.scores = [0, 1, 2, 3].map(function (i) { var n = Number(s.scores && s.scores[i]); return isFinite(n) ? Math.max(0, Math.min(MAX_SCORE, Math.floor(n))) : 0; });
     d.order = Array.isArray(s.order) ? s.order.filter(function (n) { return typeof n === 'number'; }) : [];
     d.pos = typeof s.pos === 'number' ? s.pos : -1;
     d.revealed = !!s.revealed;
-    /* ackScore = the top score the winner banner has been acknowledged at ("Keep Playing"), so the
-       banner only returns once somebody beats it. */
-    d.ackScore = isFinite(Number(s.ackScore)) ? Math.max(0, Math.min(MAX_SCORE, Math.floor(Number(s.ackScore)))) : 0;
+    /* keepPlaying = true once "Keep Playing" has dismissed the winner banner for this game, so the banner
+       does not pop up again (even at 11, 12, ...) until a New Game resets the flag. */
+    d.keepPlaying = !!s.keepPlaying;
     return d;
   }
   function saveSession() { CB.save('session', session); }
 
   /* ---------- Who is playing ----------
-     A slot is carried onto the game screen only when it is set to "Playing" AND a name has been typed
-     into it. Untouched slots (still showing the "Player/Team N" placeholder) are ignored, so setting up
-     two teams gives a two-team game screen with no leftover PLAYER 3 / PLAYER 4 panels. */
+     Participation is driven entirely by the name field: a slot is "playing" (active) when its trimmed name
+     is non-empty and "sitting out" (inactive) when the name is blank. Untouched slots (still showing the
+     "Player/Team N" placeholder) are ignored, so naming two teams gives a two-team game screen with no
+     leftover PLAYER 3 / PLAYER 4 panels. */
   function slotNamed(i) { var n = players[i] && players[i].name; return !!(n && String(n).trim()); }
-  function inPlay() { var out = []; for (var i = 0; i < players.length; i++) { if (players[i].active && slotNamed(i)) out.push(i); } return out; }
+  function inPlay() { var out = []; for (var i = 0; i < players.length; i++) { if (slotNamed(i)) out.push(i); } return out; }
   /* Name shown for a slot: the typed name, or the "Player/Team N" fallback when it is blank. */
   function displayName(i) { var n = players[i] && players[i].name; return n && String(n).trim() ? String(n).trim() : defaultLabel(i); }
   function refreshStartButton() { $('btnStart').disabled = !cardsReady || inPlay().length < 2; }
@@ -109,18 +109,24 @@
     var hint = $('slotHint');
     if (!hint) return;
     var n = inPlay().length;
-    hint.textContent = n >= 2 ? n + ' players/teams ready' : 'Add at least 2 players/teams to start (' + n + ' ready)';
+    hint.textContent = n >= 2 ? n + ' players/teams ready' : 'Type a name in at least 2 slots to start (' + n + ' ready)';
     hint.classList.toggle('warn', n < 2);
+  }
+  /* As a name is typed or cleared the card's active look updates in place (no re-render, so the caret never jumps). */
+  function syncSlotActive(input) {
+    var card = input.closest ? input.closest('.lslot') : null;
+    if (card) card.classList.toggle('off', !slotNamed(+input.dataset.i));
   }
 
   /* ---------- Lobby ---------- */
   function renderLobby() {
     $('slots').innerHTML = players.map(function (p, i) {
-      var toggle = '<button type="button" class="tog" data-i="' + i + '" aria-pressed="' + p.active + '">' + (p.active ? 'Playing' : 'Sitting out') + '</button>';
-      return '<div class="lslot' + (p.active ? '' : ' off') + '">' +
+      /* No manual Playing / Sitting out pill: a slot is active simply when it has a name. */
+      var active = slotNamed(i);
+      return '<div class="lslot' + (active ? '' : ' off') + '">' +
         '<span class="lbadge">' + CB.playerBadge(i) + '</span>' +
         '<input type="text" maxlength="16" value="' + escapeAttr(p.name) + '" placeholder="' + defaultLabel(i) + '" data-i="' + i + '" aria-label="Name for ' + defaultLabel(i) + '" autocomplete="off">' +
-        toggle + '</div>';
+        '</div>';
     }).join('');
     var note = $('resumeNote');
     if (session.started) {
@@ -142,6 +148,7 @@
     if (i == null || e.target.tagName !== 'INPUT') return;
     players[+i].name = e.target.value.slice(0, 16);
     savePlayers();
+    syncSlotActive(e.target);
     refreshStartButton();
     updateHint();
   });
@@ -153,6 +160,7 @@
     players[i].name = v.trim() ? v : '';
     e.target.value = players[i].name;
     savePlayers();
+    syncSlotActive(e.target);
     refreshStartButton();
     updateHint();
   });
@@ -164,16 +172,6 @@
     var inp = e.target;
     setTimeout(function () { try { inp.select(); } catch (err) { /* ignore */ } }, 0);
   });
-  $('slots').addEventListener('click', function (e) {
-    var b = e.target.closest('.tog');
-    if (!b || b.disabled) return;
-    var i = +b.dataset.i;
-    players[i].active = !players[i].active;
-    savePlayers();
-    renderLobby();
-    var again = document.querySelector('.tog[data-i="' + i + '"]'); if (again) again.focus();
-  });
-
   /* ---------- Deck helpers ---------- */
   function shuffleIds(lastId) {
     var ids = cards.map(function (c) { return c.id; });
@@ -186,12 +184,12 @@
 
   function startGame() {
     if (!cards.length) { CB.toast('Questions are still loading'); return; }
-    if (inPlay().length < 2) { CB.toast('Add at least 2 players/teams to start'); return; }
+    if (inPlay().length < 2) { CB.toast('Type a name for at least 2 players/teams to start'); return; }
     /* New game: a fresh Fisher-Yates shuffle of the whole deck every time (and never the previous game's
        opening card), so the order does not repeat the last game. Within a session each card is dealt once
        before any repeat, then the deck is reshuffled. */
     var prevFirst = session.order.length ? session.order[0] : null;
-    session = { started: true, scores: [0, 0, 0, 0], order: shuffleIds(prevFirst), pos: -1, revealed: false, ackScore: 0 };
+    session = { started: true, scores: [0, 0, 0, 0], order: shuffleIds(prevFirst), pos: -1, revealed: false, keepPlaying: false };
     saveSession();
     showDeck();
   }
@@ -214,7 +212,7 @@
   }
 
   function changeScore(i, delta) {
-    if (!players[i].active) return;
+    if (!slotNamed(i)) return;
     var before = session.scores[i];
     session.scores[i] = Math.max(0, Math.min(MAX_SCORE, before + delta));
     if (session.scores[i] === before) return;
@@ -271,11 +269,10 @@
 
   /* ---------- Winner banner ----------
      When an active player's score reaches the win target (10) the celebratory banner pops up, listing
-     EVERY tied winner at the top score. "Keep Playing" acknowledges the current top score (stored on the
-     session as ackScore), so the banner stays hidden afterwards and only returns once somebody's score
-     goes strictly higher than that acknowledged mark - a clear, predictable rule that lets a game run
-     past 10 without the banner nagging on the very next point. "New Game" resets scores and deals a
-     fresh deck; a new game clears ackScore back to 0. */
+     EVERY tied winner at the top score. "Keep Playing" sets session.keepPlaying = true, which dismisses
+     the banner for the rest of this game: it never pops up again on later score changes (11, 12, ...)
+     until a New Game clears the flag. "New Game" resets scores and deals a fresh deck, and a new game
+     always starts with keepPlaying = false so the 10-point banner works normally again. */
   function topScore() {
     var ids = inPlay(), best = 0;
     ids.forEach(function (i) { if (session.scores[i] > best) best = session.scores[i]; });
@@ -290,7 +287,7 @@
     var el = $('winnerBanner');
     if (!el) return;
     var winners = winnerSlots();
-    if (!winners.length || topScore() <= (session.ackScore || 0)) { el.hidden = true; return; }
+    if (!winners.length || session.keepPlaying) { el.hidden = true; return; }
     $('winnerTitle').textContent = winners.length > 1 ? 'Tied Winners!' : 'Winner!';
     $('winnerSub').textContent = 'Reached ' + topScore() + ' points';
     $('winnerList').innerHTML = winners.map(function (i) {
@@ -302,7 +299,7 @@
     el.hidden = false;
   }
   function keepPlaying() {
-    session.ackScore = topScore();
+    session.keepPlaying = true;
     saveSession();
     updateWinnerBanner();
   }
@@ -417,7 +414,7 @@
      Next Question while a question is still face down), so a click here is always a real action. */
   $('btnNext').addEventListener('click', function () { playSound('shuffle'); nextQuestion(); });
   $('btnReveal').addEventListener('click', function () { playSound('shuffle'); revealAnswer(); });
-  /* Winner banner: Keep Playing acknowledges the current top score; New Game resets scores and re-deals. */
+  /* Winner banner: Keep Playing dismisses it for the rest of the game; New Game resets scores and re-deals. */
   $('btnKeepPlaying').addEventListener('click', keepPlaying);
   $('btnNewGame').addEventListener('click', function () { $('winnerBanner').hidden = true; startGame(); });
 
@@ -496,7 +493,7 @@
       // Drop saved ids that no longer exist so an old session can never point at a missing card.
       if (session.started) {
         session.order = session.order.filter(function (id) { return !!cardById(id); });
-        if (!session.order.length) session = { started: false, scores: [0, 0, 0, 0], order: [], pos: -1, revealed: false, ackScore: 0 };
+        if (!session.order.length) session = { started: false, scores: [0, 0, 0, 0], order: [], pos: -1, revealed: false, keepPlaying: false };
         else if (session.pos >= session.order.length) session.pos = session.order.length - 1;
         saveSession();
       }
