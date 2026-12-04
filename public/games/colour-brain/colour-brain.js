@@ -8,7 +8,43 @@
   function defaultLabel(i) { return 'Player/Team ' + (i + 1); }
   function isDefaultLabel(v) { return /^Player(\/Team)? [1-4]$/.test(String(v || '').trim()); }
   var MAX_SCORE = 999;
+  var WIN_TARGET = 10; // an active player reaching this score pops the winner banner
   var FALLBACK_HOST = '192.168.0.242:3000'; // same LAN fallback the other games use
+
+  /* ---------- Host sound cues ----------
+     The host screen plays its own feedback: a points ding on any + / - score tap and a card riffle on
+     the Reveal Answer / Next Question buttons. The files live in public/sounds/, reached from this page
+     as ../../sounds/ (a relative path so hosting from a subpath, e.g. GitHub Pages, keeps working). A
+     small pool of Audio players per sound lets quick repeated taps overlap cleanly; each play rewinds
+     its own player first and any rejected play() promise (autoplay rules, interrupted playback) is
+     swallowed, so audio can never throw or stall the game. */
+  var SOUND_FILES = { points: '../../sounds/points-ding.mp3', shuffle: '../../sounds/shuffle.mp3' };
+  var SOUND_VOLUME = { points: 0.6, shuffle: 0.55 };
+  var SOUND_POOL_SIZE = 4;
+  var soundPools = {};
+
+  function playSound(name) {
+    try {
+      var src = SOUND_FILES[name];
+      if (!src) return;
+      var pool = soundPools[name];
+      if (!pool) {
+        pool = { players: [], next: 0 };
+        for (var i = 0; i < SOUND_POOL_SIZE; i++) {
+          var audio = new Audio(src);
+          audio.preload = 'auto';
+          pool.players.push(audio);
+        }
+        soundPools[name] = pool;
+      }
+      var player = pool.players[pool.next];
+      pool.next = (pool.next + 1) % pool.players.length;
+      player.volume = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.6;
+      try { player.currentTime = 0; } catch (e) { /* not seekable yet - ignore */ }
+      var played = player.play();
+      if (played && typeof played.catch === 'function') played.catch(function () { /* blocked or interrupted - ignore */ });
+    } catch (e) { /* audio must never break the game */ }
+  }
 
   var cards = [];
   var cardsReady = false; // true once cards.json has loaded (Start also waits for 2 named players)
@@ -46,13 +82,16 @@
 
   function loadSession() {
     var s = CB.load('session', null);
-    var d = { started: false, scores: [0, 0, 0, 0], order: [], pos: -1, revealed: false };
+    var d = { started: false, scores: [0, 0, 0, 0], order: [], pos: -1, revealed: false, ackScore: 0 };
     if (!s || typeof s !== 'object' || !s.started) return d;
     d.started = true;
     d.scores = [0, 1, 2, 3].map(function (i) { var n = Number(s.scores && s.scores[i]); return isFinite(n) ? Math.max(0, Math.min(MAX_SCORE, Math.floor(n))) : 0; });
     d.order = Array.isArray(s.order) ? s.order.filter(function (n) { return typeof n === 'number'; }) : [];
     d.pos = typeof s.pos === 'number' ? s.pos : -1;
     d.revealed = !!s.revealed;
+    /* ackScore = the top score the winner banner has been acknowledged at ("Keep Playing"), so the
+       banner only returns once somebody beats it. */
+    d.ackScore = isFinite(Number(s.ackScore)) ? Math.max(0, Math.min(MAX_SCORE, Math.floor(Number(s.ackScore)))) : 0;
     return d;
   }
   function saveSession() { CB.save('session', session); }
@@ -152,7 +191,7 @@
        opening card), so the order does not repeat the last game. Within a session each card is dealt once
        before any repeat, then the deck is reshuffled. */
     var prevFirst = session.order.length ? session.order[0] : null;
-    session = { started: true, scores: [0, 0, 0, 0], order: shuffleIds(prevFirst), pos: -1, revealed: false };
+    session = { started: true, scores: [0, 0, 0, 0], order: shuffleIds(prevFirst), pos: -1, revealed: false, ackScore: 0 };
     saveSession();
     showDeck();
   }
@@ -180,6 +219,7 @@
     session.scores[i] = Math.max(0, Math.min(MAX_SCORE, before + delta));
     if (session.scores[i] === before) return;
     saveSession();
+    playSound('points');
     renderScores(i);
   }
 
@@ -206,6 +246,65 @@
         '<button type="button" class="cb-btn go" data-d="1" aria-label="Plus one for ' + escapeAttr(name) + '">+</button></span>';
       stage.appendChild(el);
     });
+    renderLeaders();
+    updateWinnerBanner();
+  }
+
+  /* ---------- Leader highlight ----------
+     The score panel box(es) of the current leader glow with a gold ring (see .pslot.is-leader in the CSS).
+     A player only counts as a leader once the top score is above 0, so a fresh 0-0 game lights nobody.
+     When one player is out in front only their box lights; when two or more are tied on the top score
+     every tied box lights, until someone takes an outright lead. Only players on the screen are counted. */
+  function leaderSlots() {
+    var ids = inPlay();
+    var best = 0;
+    ids.forEach(function (i) { if (session.scores[i] > best) best = session.scores[i]; });
+    if (best <= 0) return [];
+    return ids.filter(function (i) { return session.scores[i] === best; });
+  }
+  function renderLeaders() {
+    var leaders = leaderSlots();
+    Array.prototype.forEach.call(document.querySelectorAll('.pslot'), function (el) {
+      el.classList.toggle('is-leader', leaders.indexOf(+el.dataset.i) > -1);
+    });
+  }
+
+  /* ---------- Winner banner ----------
+     When an active player's score reaches the win target (10) the celebratory banner pops up, listing
+     EVERY tied winner at the top score. "Keep Playing" acknowledges the current top score (stored on the
+     session as ackScore), so the banner stays hidden afterwards and only returns once somebody's score
+     goes strictly higher than that acknowledged mark - a clear, predictable rule that lets a game run
+     past 10 without the banner nagging on the very next point. "New Game" resets scores and deals a
+     fresh deck; a new game clears ackScore back to 0. */
+  function topScore() {
+    var ids = inPlay(), best = 0;
+    ids.forEach(function (i) { if (session.scores[i] > best) best = session.scores[i]; });
+    return best;
+  }
+  function winnerSlots() {
+    var best = topScore();
+    if (best < WIN_TARGET) return [];
+    return inPlay().filter(function (i) { return session.scores[i] === best; });
+  }
+  function updateWinnerBanner() {
+    var el = $('winnerBanner');
+    if (!el) return;
+    var winners = winnerSlots();
+    if (!winners.length || topScore() <= (session.ackScore || 0)) { el.hidden = true; return; }
+    $('winnerTitle').textContent = winners.length > 1 ? 'Tied Winners!' : 'Winner!';
+    $('winnerSub').textContent = 'Reached ' + topScore() + ' points';
+    $('winnerList').innerHTML = winners.map(function (i) {
+      return '<div class="winner-row">' +
+        '<span class="wbadge">' + CB.playerBadge(i) + '</span>' +
+        '<span class="wname">' + escapeHtml(displayName(i)) + '</span>' +
+        '<span class="wscore">' + session.scores[i] + '</span></div>';
+    }).join('');
+    el.hidden = false;
+  }
+  function keepPlaying() {
+    session.ackScore = topScore();
+    saveSession();
+    updateWinnerBanner();
   }
 
   function renderScores(bumped) {
@@ -214,6 +313,8 @@
       el.querySelector('.sscore').textContent = session.scores[i];
       if (i === bumped) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
     });
+    renderLeaders();
+    updateWinnerBanner();
   }
 
   function swatchHtml(c) {
@@ -301,6 +402,7 @@
   }
   function showLobby() {
     $('deck-screen').hidden = true; $('lobby').hidden = false;
+    $('winnerBanner').hidden = true;
     renderLobby();
   }
 
@@ -311,8 +413,13 @@
   });
   $('btnStart').addEventListener('click', startGame);
   $('btnLobby').addEventListener('click', showLobby);
-  $('btnNext').addEventListener('click', nextQuestion);
-  $('btnReveal').addEventListener('click', revealAnswer);
+  /* Both deck buttons are disabled unless the action is valid (Reveal Answer once the answer is shown,
+     Next Question while a question is still face down), so a click here is always a real action. */
+  $('btnNext').addEventListener('click', function () { playSound('shuffle'); nextQuestion(); });
+  $('btnReveal').addEventListener('click', function () { playSound('shuffle'); revealAnswer(); });
+  /* Winner banner: Keep Playing acknowledges the current top score; New Game resets scores and re-deals. */
+  $('btnKeepPlaying').addEventListener('click', keepPlaying);
+  $('btnNewGame').addEventListener('click', function () { $('winnerBanner').hidden = true; startGame(); });
 
   /* Tap or drag upward on the deck / top slot to reveal the answer (touchscreen friendly). */
   var slipDrag = null;
@@ -389,7 +496,7 @@
       // Drop saved ids that no longer exist so an old session can never point at a missing card.
       if (session.started) {
         session.order = session.order.filter(function (id) { return !!cardById(id); });
-        if (!session.order.length) session = { started: false, scores: [0, 0, 0, 0], order: [], pos: -1, revealed: false };
+        if (!session.order.length) session = { started: false, scores: [0, 0, 0, 0], order: [], pos: -1, revealed: false, ackScore: 0 };
         else if (session.pos >= session.order.length) session.pos = session.order.length - 1;
         saveSession();
       }

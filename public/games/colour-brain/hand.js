@@ -15,6 +15,115 @@
   var COLOURS = CB.COLOURS;
   var KEEP_AFTER_CAPTURE = 3;
 
+  /* Display-only aliases: the internal keys stay "Yellow"/"Grey" so picking,
+     stealing, capture and reveal matching all keep working; only the phone
+     label shown to the player changes. */
+  var ALIAS = { Yellow: 'Gold', Grey: 'Silver' };
+  function labelHtml(colour) {
+    return colour + (ALIAS[colour] ? '<small class="sub">' + ALIAS[colour] + '</small>' : '');
+  }
+
+  /* ---------- Phone-local sounds (Web Audio) ----------
+     The phone plays its own feedback: a ding on any colour card and the action-card sound on the three
+     action buttons. The files live in public/sounds/, reached from this page as ../../sounds/ (a relative
+     path so hosting from a subpath, e.g. GitHub Pages, keeps working).
+
+     iOS Safari is fussy about <audio>: a pool of Audio elements can silently drop or miss quick repeat
+     taps, and playback stays locked until a real user gesture. So instead of an Audio pool we fetch and
+     decode each clip ONCE into an in-memory AudioBuffer, then spawn a lightweight AudioBufferSourceNode
+     on every tap. The AudioContext is created lazily, resumed on the first pointerdown / touchstart /
+     click (iOS only unlocks audio from a real gesture), and because each tap makes a brand-new one-shot
+     source, rapid taps overlap cleanly and are never missed. If AudioContext is unavailable we fall back
+     to the old pooled <audio> approach so the hand still makes its sounds. */
+  var SOUND_FILES = { ding: '../../sounds/ding.mp3', action: '../../sounds/action-card.mp3' };
+  var SOUND_VOLUME = { ding: 0.6, action: 0.6 };
+  var audioCtx = null;
+  var audioBuffers = {};   // name -> decoded AudioBuffer (loaded once)
+  var audioLoading = {};   // name -> Promise while a clip is being fetched/decoded
+  var audioUnlocked = false;
+
+  function getAudioCtx() {
+    if (audioCtx) return audioCtx;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { audioCtx = new AC(); } catch (e) { audioCtx = null; }
+    return audioCtx;
+  }
+
+  function loadBuffer(name) {
+    var ctx = getAudioCtx();
+    var src = SOUND_FILES[name];
+    if (!ctx || !src) return null;
+    if (audioBuffers[name]) return Promise.resolve(audioBuffers[name]);
+    if (audioLoading[name]) return audioLoading[name];
+    var p = fetch(src)
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+      .then(function (arr) {
+        return new Promise(function (resolve, reject) {
+          var settled = false;
+          var ok = function (buf) { if (!settled) { settled = true; resolve(buf); } };
+          var bad = function (err) { if (!settled) { settled = true; reject(err); } };
+          try { ctx.decodeAudioData(arr, ok, bad); } catch (e) { bad(e); }
+        });
+      })
+      .then(function (buf) { audioBuffers[name] = buf; return buf; })
+      .catch(function () { audioLoading[name] = null; return null; });
+    audioLoading[name] = p;
+    return p;
+  }
+
+  function preloadSounds() { loadBuffer('ding'); loadBuffer('action'); }
+
+  /* Fallback used only when Web Audio is unavailable: the old pooled <audio> players. */
+  var FALLBACK_POOL_SIZE = 4;
+  var fallbackPools = {};
+  function playFallback(name) {
+    try {
+      var src = SOUND_FILES[name];
+      if (!src) return;
+      var pool = fallbackPools[name];
+      if (!pool) {
+        pool = { players: [], next: 0 };
+        for (var i = 0; i < FALLBACK_POOL_SIZE; i++) { var a = new Audio(src); a.preload = 'auto'; pool.players.push(a); }
+        fallbackPools[name] = pool;
+      }
+      var player = pool.players[pool.next];
+      pool.next = (pool.next + 1) % pool.players.length;
+      player.volume = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.6;
+      try { player.currentTime = 0; } catch (e) { /* not seekable yet - ignore */ }
+      var played = player.play();
+      if (played && typeof played.catch === 'function') played.catch(function () { /* blocked or interrupted - ignore */ });
+    } catch (e) { /* audio must never break the hand */ }
+  }
+
+  function playSound(name) {
+    try {
+      var ctx = getAudioCtx();
+      if (!ctx) { playFallback(name); return; }
+      if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) { /* ignore */ } }
+      var buf = audioBuffers[name];
+      if (!buf) { loadBuffer(name); return; } // not decoded yet: start loading, nothing to play this tap
+      var source = ctx.createBufferSource();
+      source.buffer = buf;
+      var gain = ctx.createGain();
+      gain.gain.value = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.6;
+      source.connect(gain); gain.connect(ctx.destination);
+      source.start(0);
+    } catch (e) { /* audio must never break the hand */ }
+  }
+
+  /* Resume/unlock the AudioContext on the first real user gesture (required by iOS Safari), then warm
+     the clip cache so the very first tap already has its buffer. */
+  function unlockAudio() {
+    var ctx = getAudioCtx();
+    if (ctx && ctx.state === 'suspended') { try { ctx.resume(); } catch (e) { /* ignore */ } }
+    if (!audioUnlocked) { audioUnlocked = true; preloadSounds(); }
+  }
+  ['pointerdown', 'touchstart', 'click'].forEach(function (evt) {
+    document.addEventListener(evt, unlockAudio, { passive: true });
+  });
+  preloadSounds();
+
   function fresh() {
     return { selected: [], removed: [], blind: false, captured: false, stealArmed: false, locked: false, order: COLOURS.slice() };
   }
@@ -116,7 +225,7 @@
     var gone = state.removed.indexOf(colour) > -1;
     var sel = state.selected.indexOf(colour) > -1;
     var cls = 'card';
-    var label = colour;
+    var label = labelHtml(colour);
     var style = '';
     if (gone) { cls += ' gone'; if (state.blind) label = '\u2715'; }
     else if (state.blind) { cls += ' back'; label = '?'; if (sel) cls += ' sel'; }
@@ -156,7 +265,7 @@
     if (state.locked) {
       var chosen = COLOURS.filter(function (c) { return state.selected.indexOf(c) > -1; });
       rv.innerHTML = chosen.map(function (c) {
-        return '<div class="rv' + (isLight(c) ? ' lightface' : '') + '" style="' + CB.faceStyle(c) + '">' + c + '</div>';
+        return '<div class="rv' + (isLight(c) ? ' lightface' : '') + '" style="' + CB.faceStyle(c) + '">' + labelHtml(c) + '</div>';
       }).join('') + '<div class="rvbar"><button type="button" class="cb-btn dark" id="btnClear2">Clear / Next Round</button></div>';
       rv.hidden = false;
       $('btnClear2').addEventListener('click', clearRound);
@@ -169,11 +278,11 @@
   $('logo').innerHTML = CB.logoHtml(2.6);
   $('grid').addEventListener('click', function (e) {
     var b = e.target.closest('.card');
-    if (b && b.dataset.colour) tapCard(b.dataset.colour);
+    if (b && b.dataset.colour) { playSound('ding'); tapCard(b.dataset.colour); }
   });
-  $('btnCapture').addEventListener('click', doCapture);
-  $('btnBlind').addEventListener('click', doBlind);
-  $('btnSteal').addEventListener('click', doSteal);
+  $('btnCapture').addEventListener('click', function () { playSound('action'); doCapture(); });
+  $('btnBlind').addEventListener('click', function () { playSound('action'); doBlind(); });
+  $('btnSteal').addEventListener('click', function () { playSound('action'); doSteal(); });
   $('btnLock').addEventListener('click', lockIn);
   $('btnClear').addEventListener('click', clearRound);
   document.addEventListener('keydown', function (e) {

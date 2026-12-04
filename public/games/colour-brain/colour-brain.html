@@ -54,6 +54,17 @@
     </div>
   </main>
 
+  <!-- WINNER BANNER (pops up when an active player reaches 10+ points; all tied winners show) -->
+  <div id="winnerBanner" class="winner-banner" hidden role="alertdialog" aria-labelledby="winnerTitle">
+    <div class="wb-ribbon"><span class="wb-star" aria-hidden="true">&#9733;</span><span id="winnerTitle">Winner!</span><span class="wb-star" aria-hidden="true">&#9733;</span></div>
+    <div class="wb-sub" id="winnerSub">Reached 10 points</div>
+    <div class="wb-list" id="winnerList"></div>
+    <div class="wb-actions">
+      <button type="button" class="cb-btn go" id="btnKeepPlaying">Keep Playing</button>
+      <button type="button" class="cb-btn pink" id="btnNewGame">New Game</button>
+    </div>
+  </div>
+
   <!-- QR MODAL -->
   <div id="qrModal" class="cb-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="qrTitle">
     <div class="cb-panel">
