@@ -58,5 +58,4805 @@
         "question": "Which tower block do the Trotters live in?",
         "answer": "Nelson Mandela House",
         "hint": "Named after a famous South African leader"
+    },
+    {
+        "category": "Theatre",
+        "type": "mcq",
+        "question": "The RSC theatre company is named after which playwright?",
+        "options": ["Christopher Marlowe", "Ben Jonson", "William Shakespeare"],
+        "answer": "William Shakespeare",
+        "hint": "The playwright from Stratford-upon-Avon"
+    },
+    {
+        "category": "Technology",
+        "type": "mcq",
+        "question": "In which decade of the 20th century was the first colour television programme broadcast to the public in the UK?",
+        "options": ["1950s", "1960s", "1970s"],
+        "answer": "1960s",
+        "hint": "The decade of the moon landing and Beatlemania"
+    },
+    {
+        "category": "Hobbies",
+        "type": "mcq",
+        "question": "Which popular general knowledge board game was launched in Canada in 1982 by Chris Haney and Scott Abbott?",
+        "options": ["Balderdash", "Articulate", "Trivial Pursuit"],
+        "answer": "Trivial Pursuit",
+        "hint": "A quiz game with coloured wedges and pies"
+    },
+    {
+        "category": "Film",
+        "type": "mcq",
+        "question": "Which area of London is also the title of a 1999 film starring Hugh Grant and Julia Roberts?",
+        "options": ["Winchmore Hill", "Notting Hill", "Strawberry Hill"],
+        "answer": "Notting Hill",
+        "hint": "Home to Portobello Road market"
+    },
+    {
+        "category": "Politics",
+        "type": "mcq",
+        "question": "In 2010, who was appointed Chancellor of the Exchequer?",
+        "options": ["George Osborne", "Kenneth Clarke", "Liam Fox"],
+        "answer": "George Osborne",
+        "hint": "He later edited the Evening Standard"
+    },
+    {
+        "category": "History",
+        "type": "mcq",
+        "question": "Which empire did Hernán Cortés overthrow and bring to an end in the 16th century?",
+        "options": ["Aztec", "Inca", "Mayan"],
+        "answer": "Aztec",
+        "hint": "Their capital was Tenochtitlan, in Mexico"
+    },
+    {
+        "category": "Geography",
+        "type": "mcq",
+        "question": "What is the capital of Poland?",
+        "options": ["Gdansk", "Krakow", "Warsaw"],
+        "answer": "Warsaw",
+        "hint": "Home to the Palace of Culture and Science"
+    },
+    {
+        "category": "Music",
+        "type": "mcq",
+        "question": "The hymn 'Jerusalem' is famously associated with which of these organisations?",
+        "options": ["Boys' Brigade", "Girl Guides", "Women's Institute"],
+        "answer": "Women's Institute",
+        "hint": "Members sing it at meetings and make jam"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "mcq",
+        "question": "The name of which Indian dish comes from the Hindi for 'two onions', as onions are added twice during cooking?",
+        "options": ["Jalfrezi", "Bhuna", "Dopiaza"],
+        "answer": "Dopiaza",
+        "hint": "A North Indian curry starting with the letter D"
+    },
+    {
+        "category": "Literature",
+        "type": "mcq",
+        "question": "Which of these is a series of books written by Enid Blyton?",
+        "options": ["The Famous Five", "The Magnificent Seven", "The Dirty Dozen"],
+        "answer": "The Famous Five",
+        "hint": "Enid Blyton's group of children and a dog"
+    },
+    {
+        "category": "History",
+        "type": "mcq",
+        "question": "The Battle of Edgehill was the first major battle in which war?",
+        "options": ["English Civil War", "World War One", "American Revolution"],
+        "answer": "English Civil War",
+        "hint": "Cavaliers versus Roundheads"
+    },
+    {
+        "category": "Fashion",
+        "type": "mcq",
+        "question": "With which area of fashion would you most associate designer Patrick Cox?",
+        "options": ["Hats", "Dresses", "Shoes"],
+        "answer": "Shoes",
+        "hint": "A British footwear designer"
+    },
+    {
+        "category": "Sport",
+        "type": "mcq",
+        "question": "Which piece of sports equipment contains a point, a barrel, a shaft and a flight?",
+        "options": ["A tennis racket", "A snooker cue", "A dart"],
+        "answer": "A dart",
+        "hint": "You throw it at a board"
+    },
+    {
+        "category": "Fashion",
+        "type": "mcq",
+        "question": "The 'Haymarket check' is a black, tan and red pattern famously associated with which fashion house?",
+        "options": ["Armani", "Burberry", "Mulberry"],
+        "answer": "Burberry",
+        "hint": "Famed for its beige check pattern"
+    },
+    {
+        "category": "Politics",
+        "type": "mcq",
+        "question": "Jomo Kenyatta was the first President of which African country, following its independence from British rule?",
+        "options": ["Botswana", "Swaziland", "Kenya"],
+        "answer": "Kenya",
+        "hint": "Its capital is Nairobi"
+    },
+    {
+        "category": "Geography",
+        "type": "mcq",
+        "question": "What is Britain's largest and most northerly National Park?",
+        "options": ["Cairngorms", "Exmoor", "New Forest"],
+        "answer": "Cairngorms",
+        "hint": "Mountains in the Scottish Highlands"
+    },
+    {
+        "category": "Music",
+        "type": "mcq",
+        "question": "Which female singer joined UB40 on their 1985 cover version of 'I Got You Babe'?",
+        "options": ["Chrissie Hynde", "Debbie Harry", "Cyndi Lauper"],
+        "answer": "Chrissie Hynde",
+        "hint": "She fronts The Pretenders"
+    },
+    {
+        "category": "Fashion",
+        "type": "mcq",
+        "question": "What type of hat do Americans call a 'derby'?",
+        "options": ["Bowler hat", "Top hat", "Beret"],
+        "answer": "Bowler hat",
+        "hint": "A hard, rounded felt hat"
+    },
+    {
+        "category": "Transport",
+        "type": "mcq",
+        "question": "Which of the following is a real London Underground station?",
+        "options": ["Elephant & Castle", "Tiger & Castle", "Meerkat & Castle"],
+        "answer": "Elephant & Castle",
+        "hint": "Named after an animal and a fortress"
+    },
+    {
+        "category": "Science",
+        "type": "mcq",
+        "question": "Which alloy is essentially composed of copper and tin?",
+        "options": ["Brass", "Bronze", "Steel"],
+        "answer": "Bronze",
+        "hint": "The medal colour below gold"
+    },
+    {
+        "category": "Art",
+        "type": "mcq",
+        "question": "Which French Impressionist famously created a series of paintings featuring ballerinas?",
+        "options": ["Pierre-Auguste Renoir", "Edgar Degas", "Paul Cézanne"],
+        "answer": "Edgar Degas",
+        "hint": "He also painted racehorses"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "mcq",
+        "question": "What is the name of the popular pub snack made from the rind of a pig?",
+        "options": ["Pork pinchings", "Pork scratchings", "Pork itchings"],
+        "answer": "Pork scratchings",
+        "hint": "Crunchy bits of pig skin"
+    },
+    {
+        "category": "Nature",
+        "type": "mcq",
+        "question": "The Red Admiral and the Cabbage White are types of which insect?",
+        "options": ["Beetle", "Butterfly", "Grasshopper"],
+        "answer": "Butterfly",
+        "hint": "An insect with colourful wings"
+    },
+    {
+        "category": "Geography",
+        "type": "mcq",
+        "question": "In which London building would you find Poets' Corner?",
+        "options": ["St Paul's Cathedral", "Westminster Abbey", "British Museum"],
+        "answer": "Westminster Abbey",
+        "hint": "Where monarchs are crowned"
+    },
+    {
+        "category": "History",
+        "type": "mcq",
+        "question": "In the 14th century the Black Death was a pandemic of which disease?",
+        "options": ["Plague", "Cholera", "Swine flu"],
+        "answer": "Plague",
+        "hint": "Spread by fleas on rats"
+    },
+    {
+        "category": "Literature",
+        "type": "mcq",
+        "question": "The fictional intelligence agent George Smiley features in a number of books by which author?",
+        "options": ["John Grisham", "John le Carré", "John Steinbeck"],
+        "answer": "John le Carré",
+        "hint": "A spy novelist with a French pen name"
+    },
+    {
+        "category": "Film",
+        "type": "mcq",
+        "question": "William Henry Pratt was the real name of which horror film actor?",
+        "options": ["Bela Lugosi", "Boris Karloff", "Christopher Lee"],
+        "answer": "Boris Karloff",
+        "hint": "He played Frankenstein's monster"
+    },
+    {
+        "category": "Music",
+        "type": "mcq",
+        "question": "Who was the lead singer of Culture Club?",
+        "options": ["Boy George", "George Michael", "Morrissey"],
+        "answer": "Boy George",
+        "hint": "A singer known for hats and bold style"
+    },
+    {
+        "category": "Geography",
+        "type": "mcq",
+        "question": "In which European capital might you see the famous statue 'The Little Mermaid'?",
+        "options": ["Amsterdam", "Copenhagen", "Stockholm"],
+        "answer": "Copenhagen",
+        "hint": "Denmark's capital"
+    },
+    {
+        "category": "Celebrities",
+        "type": "mcq",
+        "question": "Which supermodel is famously credited with saying, \"We don't wake up for less than $10,000 a day\"?",
+        "options": ["Linda Evangelista", "Kate Moss", "Gisele Bündchen"],
+        "answer": "Linda Evangelista",
+        "hint": "A Canadian supermodel of the 1990s"
+    },
+    {
+        "category": "TV",
+        "type": "mcq",
+        "question": "Where in London did The Wombles live?",
+        "options": ["Epping Forest", "Regent's Park", "Wimbledon Common"],
+        "answer": "Wimbledon Common",
+        "hint": "Named after the tennis championships' area"
+    },
+    {
+        "category": "Celebrities",
+        "type": "mcq",
+        "question": "In March 2012, which celebrity became the first Twitter user to reach 20 million followers?",
+        "options": ["Tom Jones", "Lulu", "Lady Gaga"],
+        "answer": "Lady Gaga",
+        "hint": "Known for Bad Romance and meat dresses"
+    },
+    {
+        "category": "Nature",
+        "type": "mcq",
+        "question": "The name of which African mammal comes from the Greek for 'river horse'?",
+        "options": ["Wildebeest", "Hippopotamus", "Rhinoceros"],
+        "answer": "Hippopotamus",
+        "hint": "A large semi-aquatic African mammal"
+    },
+    {
+        "category": "History",
+        "type": "mcq",
+        "question": "Commemorating the Gunpowder Plot of 1605, Guy Fawkes Night is also known by what name?",
+        "options": ["Summer Solstice", "Halloween", "Bonfire Night"],
+        "answer": "Bonfire Night",
+        "hint": "November 5 fireworks and a guy"
+    },
+    {
+        "category": "Literature",
+        "type": "mcq",
+        "question": "Which horse is the subject of Anna Sewell's only published novel?",
+        "options": ["Black Beauty", "Silver", "Shadowfax"],
+        "answer": "Black Beauty",
+        "hint": "A horse novel told from the horse's view"
+    },
+    {
+        "category": "Celebrities",
+        "type": "mcq",
+        "question": "Which Hollywood star is the mother of actress and writer Carrie Fisher?",
+        "options": ["Debbie Reynolds", "Shirley MacLaine", "Janet Leigh"],
+        "answer": "Debbie Reynolds",
+        "hint": "The Singin' in the Rain star"
+    },
+    {
+        "category": "Literature",
+        "type": "mcq",
+        "question": "Sherlock Holmes is often depicted wearing which style of hat?",
+        "options": ["Deerstalker", "Trilby", "Bowler"],
+        "answer": "Deerstalker",
+        "hint": "A double-brimmed tweed cap"
+    },
+    {
+        "category": "History",
+        "type": "mcq",
+        "question": "Louise Joy Brown is famous for being the world's first what?",
+        "options": ["Test tube baby", "Woman in space", "Heart transplant patient"],
+        "answer": "Test tube baby",
+        "hint": "An IVF first, born in 1978"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "mcq",
+        "question": "What fish is traditionally mixed with hard-boiled eggs, rice and curry powder to make the breakfast dish kedgeree?",
+        "options": ["Tuna", "Haddock", "Salmon"],
+        "answer": "Haddock",
+        "hint": "A white fish, often smoked for breakfast"
+    },
+    {
+        "category": "Nature",
+        "type": "mcq",
+        "question": "Which of these breeds of dog is the smallest?",
+        "options": ["Labrador", "Beagle", "Chihuahua"],
+        "answer": "Chihuahua",
+        "hint": "A tiny Mexican dog breed"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "mcq",
+        "question": "What flavour is the Greek liqueur, ouzo?",
+        "options": ["Aniseed", "Mint", "Cinnamon"],
+        "answer": "Aniseed",
+        "hint": "The flavour of liquorice"
+    },
+    {
+        "category": "History",
+        "type": "mcq",
+        "question": "Which of these islands was occupied by Nazi Germany during the Second World War?",
+        "options": ["Anglesey", "Guernsey", "Skye"],
+        "answer": "Guernsey",
+        "hint": "A Channel Island"
+    },
+    {
+        "category": "Sport",
+        "type": "mcq",
+        "question": "Which city hosted the Olympic Games in the year 2000?",
+        "options": ["Barcelona", "Beijing", "Sydney"],
+        "answer": "Sydney",
+        "hint": "Home to the Opera House"
+    },
+    {
+        "category": "Fashion",
+        "type": "mcq",
+        "question": "Who designed the Team GB kit for the London 2012 Olympics?",
+        "options": ["Stella McCartney", "Paul Smith", "Vivienne Westwood"],
+        "answer": "Stella McCartney",
+        "hint": "A British designer, daughter of a Beatle"
+    },
+    {
+        "category": "Music",
+        "type": "mcq",
+        "question": "What is the name of the 2012 album released by US singer, Taylor Swift?",
+        "options": ["Red", "White", "Blue"],
+        "answer": "Red",
+        "hint": "The colour of a stop sign"
+    },
+    {
+        "category": "Celebrities",
+        "type": "mcq",
+        "question": "Which playwright did Marilyn Monroe marry in 1956?",
+        "options": ["Alan Bennett", "Arthur Miller", "Tennessee Williams"],
+        "answer": "Arthur Miller",
+        "hint": "An American playwright who wrote The Crucible"
+    },
+    {
+        "category": "TV",
+        "type": "mcq",
+        "question": "William McKinley High School is the setting for which US TV show?",
+        "options": ["Glee", "Saved by the Bell", "90210"],
+        "answer": "Glee",
+        "hint": "A US show set in a high school choir club"
+    },
+    {
+        "category": "Politics",
+        "type": "mcq",
+        "question": "Which Prime Minister was defeated by Margaret Thatcher in the 1979 General Election?",
+        "options": ["Edward Heath", "Harold Wilson", "James Callaghan"],
+        "answer": "James Callaghan",
+        "hint": "The PM during the Winter of Discontent"
+    },
+    {
+        "category": "Theatre",
+        "type": "mcq",
+        "question": "Which of these titles is the name of an Irish dance-based show devised by and starring Michael Flatley?",
+        "options": ["King of the Dance", "Prince of the Dance", "Lord of the Dance"],
+        "answer": "Lord of the Dance",
+        "hint": "A title above a prince"
+    },
+    {
+        "category": "Technology",
+        "type": "mcq",
+        "question": "What does it mean if you see an 'Error 404' message when you are using the internet?",
+        "options": ["Forbidden", "Request timed-out", "Page not found"],
+        "answer": "Page not found",
+        "hint": "The server cannot find what you asked for"
+    },
+    {
+        "category": "Hobbies",
+        "type": "mcq",
+        "question": "On a PlayStation handheld controller, which of these symbols appears furthest to the right?",
+        "options": ["Circle", "Triangle", "Square"],
+        "answer": "Circle",
+        "hint": "The round PlayStation face button"
+    },
+    {
+        "category": "Technology",
+        "type": "mcq",
+        "question": "Which of these terms refers to wireless technology?",
+        "options": ["Hard-Fi", "Hi-Fi", "Wi-Fi"],
+        "answer": "Wi-Fi",
+        "hint": "It connects devices without cables"
+    },
+    {
+        "category": "Royalty",
+        "type": "mcq",
+        "question": "Which of the Queen's children got married at Westminster Abbey in November 1973?",
+        "options": ["Princess Anne", "Prince Andrew", "Prince Charles"],
+        "answer": "Princess Anne",
+        "hint": "The Queen's only daughter"
+    },
+    {
+        "category": "Astronomy",
+        "type": "mcq",
+        "question": "Which planet in our solar system is known as 'the sideways planet' due to its near horizontal rotation?",
+        "options": ["Venus", "Mars", "Uranus"],
+        "answer": "Uranus",
+        "hint": "The ice giant that rolls on its side"
+    },
+    {
+        "category": "Music",
+        "type": "mcq",
+        "question": "Gary Barlow's 2012 No. 1 album 'Sing' was released in celebration of which occasion?",
+        "options": ["Euro 2012", "London Olympics", "Queen's Diamond Jubilee"],
+        "answer": "Queen's Diamond Jubilee",
+        "hint": "Sixty years on the throne, in 2012"
+    },
+    {
+        "category": "Geography",
+        "type": "mcq",
+        "question": "The towns of Cowes, Ryde and Shanklin can all be found on which island?",
+        "options": ["Isle of Man", "Isle of Wight", "Jersey"],
+        "answer": "Isle of Wight",
+        "hint": "An island off the south coast"
+    },
+    {
+        "category": "Film",
+        "type": "mcq",
+        "question": "Which British actor played the role of Withnail in the classic British film, 'Withnail & I'?",
+        "options": ["Richard E. Grant", "Hugh Grant", "Hugh Bonneville"],
+        "answer": "Richard E. Grant",
+        "hint": "A British actor with a middle initial"
+    },
+    {
+        "category": "Politics",
+        "type": "mcq",
+        "question": "Which actor was the Governor of California between 2003 and 2011?",
+        "options": ["Tom Cruise", "Jack Nicholson", "Arnold Schwarzenegger"],
+        "answer": "Arnold Schwarzenegger",
+        "hint": "The Terminator turned politician"
+    },
+    {
+        "category": "Film",
+        "type": "mcq",
+        "question": "Which courtroom drama features the famous line, \"You can't handle the truth!\"?",
+        "options": ["The Accused", "Presumed Innocent", "A Few Good Men"],
+        "answer": "A Few Good Men",
+        "hint": "A Tom Cruise military courtroom drama"
+    },
+    {
+        "category": "Geography",
+        "type": "mcq",
+        "question": "Kemal Atatürk was the founder of which modern day country?",
+        "options": ["Albania", "Turkey", "Morocco"],
+        "answer": "Turkey",
+        "hint": "A country whose largest city is Istanbul"
+    },
+    {
+        "category": "TV",
+        "type": "mcq",
+        "question": "What is the term used for the genre of television show that includes 'The Only Way is Essex' and 'Made in Chelsea'?",
+        "options": ["Structured Reality", "Period Drama", "Science Fiction"],
+        "answer": "Structured Reality",
+        "hint": "Unscripted shows billed as real life"
+    },
+    {
+        "category": "Celebrities",
+        "type": "mcq",
+        "question": "Model Abbey Clancy married which Premiership footballer in 2011?",
+        "options": ["Jermain Defoe", "Michael Owen", "Peter Crouch"],
+        "answer": "Peter Crouch",
+        "hint": "A very tall former England striker"
+    },
+    {
+        "category": "Literature",
+        "type": "mcq",
+        "question": "Which Daphne du Maurier novel opens with the famous line, \"Last night I dreamt I went to Manderley again.\"? ",
+        "options": ["Jamaica Inn", "Rebecca", "Frenchman's Creek"],
+        "answer": "Rebecca",
+        "hint": "A novel with a famous opening line about Manderley"
+    },
+    {
+        "category": "Fashion",
+        "type": "mcq",
+        "question": "In 1988 Anna Wintour became editor-in-chief of which American fashion magazine?",
+        "options": ["Cosmopolitan", "Elle", "Vogue"],
+        "answer": "Vogue",
+        "hint": "A glossy fashion bible"
+    },
+    {
+        "category": "Sport",
+        "type": "mcq",
+        "question": "In Olympic-style boxing, which of these weight divisions holds the lightest boxers?",
+        "options": ["Bantam", "Fly", "Welter"],
+        "answer": "Fly",
+        "hint": "The lightest boxing weight class"
+    },
+    {
+        "category": "Nature",
+        "type": "mcq",
+        "question": "In which part of an animal's body is the hock located?",
+        "options": ["Leg", "Back", "Stomach"],
+        "answer": "Leg",
+        "hint": "The joint above a horse's hoof"
+    },
+    {
+        "category": "Transport",
+        "type": "mcq",
+        "question": "What type of military vehicle is a Boeing Chinook?",
+        "options": ["Tank", "Helicopter", "Submarine"],
+        "answer": "Helicopter",
+        "hint": "It has rotor blades"
+    },
+    {
+        "category": "Science",
+        "type": "mcq",
+        "question": "Which physicist came up with the famous equation 'E=MC squared'?",
+        "options": ["Albert Einstein", "Stephen Hawking", "Isaac Newton"],
+        "answer": "Albert Einstein",
+        "hint": "A wild-haired physicist"
+    },
+    {
+        "category": "Art",
+        "type": "mcq",
+        "question": "What melting objects can be seen in Salvador Dalí's painting, 'The Persistence of Memory'?",
+        "options": ["Candies", "Watches", "Trees"],
+        "answer": "Watches",
+        "hint": "The timepieces drooping in that painting"
+    },
+    {
+        "category": "Science",
+        "type": "mcq",
+        "question": "The scientific study of extinct animals and plants is known by what name?",
+        "options": ["Psychology", "Paleontology", "Pathology"],
+        "answer": "Paleontology",
+        "hint": "It involves the study of fossils"
+    },
+    {
+        "category": "Transport",
+        "type": "mcq",
+        "question": "Which central London station is the terminus for Eurostar trains?",
+        "options": ["Euston", "Liverpool Street", "St Pancras International"],
+        "answer": "St Pancras International",
+        "hint": "The London station with a gothic hotel"
+    },
+    {
+        "category": "Media",
+        "type": "mcq",
+        "question": "Which northern city was the birthplace of the national newspaper we now know as The Guardian?",
+        "options": ["Carlisle", "Manchester", "Newcastle"],
+        "answer": "Manchester",
+        "hint": "A northern city with two big football clubs"
+    },
+    {
+        "category": "Technology",
+        "type": "mcq",
+        "question": "The name of which sweet treat can also describe a small piece of data that is passed between computers?",
+        "options": ["Cookie", "Doughnut", "Cupcake"],
+        "answer": "Cookie",
+        "hint": "A small file a website leaves on your computer"
+    },
+    {
+        "category": "Royalty",
+        "type": "mcq",
+        "question": "Who is the son of the late Princess Margaret?",
+        "options": ["Viscount Eccles", "Viscount Severn", "Viscount Linley"],
+        "answer": "Viscount Linley",
+        "hint": "The son of a princess, also a furniture maker"
+    },
+    {
+        "category": "Astronomy",
+        "type": "mcq",
+        "question": "What is the real first name of the American astronaut more famously known as 'Buzz' Aldrin?",
+        "options": ["Eric", "Earl", "Edwin"],
+        "answer": "Edwin",
+        "hint": "A first name beginning with E, not Eric"
+    },
+    {
+        "category": "Technology",
+        "type": "mcq",
+        "question": "Which entrepreneur is associated with the company Amstrad?",
+        "options": ["Alan Sugar", "James Dyson", "Richard Branson"],
+        "answer": "Alan Sugar",
+        "hint": "The boss on The Apprentice"
+    },
+    {
+        "category": "Royalty",
+        "type": "mcq",
+        "question": "Which King of England was also known as William the Conqueror?",
+        "options": ["William the First", "William the Second", "William the Third"],
+        "answer": "William the First",
+        "hint": "The Conqueror of 1066"
+    },
+    {
+        "category": "Astronomy",
+        "type": "mcq",
+        "question": "Halley's Comet was last observed during which decade of the 20th century?",
+        "options": ["1940s", "1960s", "1980s"],
+        "answer": "1980s",
+        "hint": "The decade of Live Aid and 1986"
+    },
+    {
+        "category": "Media",
+        "type": "mcq",
+        "question": "Which of these is the name of one of the UK's largest publishing companies?",
+        "options": ["Random House", "Chance House", "Haphazard House"],
+        "answer": "Random House",
+        "hint": "A major publishing house"
+    },
+    {
+        "category": "Hobbies",
+        "type": "mcq",
+        "question": "What would a philatelist collect?",
+        "options": ["Beer mats", "Match box lids", "Postage stamps"],
+        "answer": "Postage stamps",
+        "hint": "Small sticky squares for letters"
+    },
+    {
+        "category": "Theatre",
+        "type": "mcq",
+        "question": "Which West End hit starring James Corden transferred to Broadway in April 2012?",
+        "options": ["Noises Off", "One Man, Two Guvnors", "The Ladykillers"],
+        "answer": "One Man, Two Guvnors",
+        "hint": "A comedy with Two in its title"
+    },
+    {
+        "category": "Media",
+        "type": "mcq",
+        "question": "Which of these tabloid newspapers does NOT have a red nameplate?",
+        "options": ["Daily Mail", "Daily Mirror", "Daily Star"],
+        "answer": "Daily Mail",
+        "hint": "A mid-market paper, not a red-top"
+    },
+    {
+        "category": "Hobbies",
+        "type": "mcq",
+        "question": "Which board game shares its name with the West End's longest running play?",
+        "options": ["Mouse Trap", "Scrabble", "Game of Life"],
+        "answer": "Mouse Trap",
+        "hint": "A board game with a Rube Goldberg device"
+    },
+    {
+        "category": "Theatre",
+        "type": "mcq",
+        "question": "The musical 'Kiss Me Kate' is based on which Shakespeare play?",
+        "options": ["The Taming of the Shrew", "Much Ado About Nothing", "As You Like It"],
+        "answer": "The Taming of the Shrew",
+        "hint": "A Shakespeare comedy about a sharp-tongued woman"
+    },
+    {
+        "category": "Media",
+        "type": "mcq",
+        "question": "BBC Radio 3 is noted for which of these genres of music?",
+        "options": ["Pop", "Classical", "Rock"],
+        "answer": "Classical",
+        "hint": "Orchestral and opera music"
+    },
+    {
+        "category": "Hobbies",
+        "type": "mcq",
+        "question": "What is the maximum score attainable in a game of tenpin bowling?",
+        "options": ["100", "200", "300"],
+        "answer": "300",
+        "hint": "A perfect game, three centuries"
+    },
+    {
+        "category": "Theatre",
+        "type": "mcq",
+        "question": "'Gasping', 'Silly Cow' and 'Popcorn' are all plays by which comedian?",
+        "options": ["Ben Elton", "Simon Pegg", "Stewart Lee"],
+        "answer": "Ben Elton",
+        "hint": "A comedian who wrote The Young Ones"
+    },
+    {
+        "category": "Hobbies",
+        "type": "mcq",
+        "question": "Which children's playground game involves jumping along a grid of different numbered squares?",
+        "options": ["British Bulldog", "Hopscotch", "Chopsticks"],
+        "answer": "Hopscotch",
+        "hint": "A chalked playground game of numbered squares"
+    },
+    {
+        "category": "Media",
+        "type": "mcq",
+        "question": "Which high street bank has a black horse as part of its logo?",
+        "options": ["Barclays", "Lloyds", "NatWest"],
+        "answer": "Lloyds",
+        "hint": "A bank with a black horse logo"
+    },
+    {
+        "category": "Religion",
+        "type": "mcq",
+        "question": "Which biblical character, said to have died at the age of 969, gave his name to a large wine bottle?",
+        "options": ["Solomon", "Methuselah", "Nebuchadnezzar"],
+        "answer": "Methuselah",
+        "hint": "A long-lived biblical figure"
+    },
+    {
+        "category": "Science",
+        "type": "mcq",
+        "question": "Which of these units of time is the shortest?",
+        "options": ["Second", "Millisecond", "Nanosecond"],
+        "answer": "Nanosecond",
+        "hint": "A billionth of a second"
+    },
+    {
+        "category": "Transport",
+        "type": "mcq",
+        "question": "What mode of transport was the Brighton Belle?",
+        "options": ["Aeroplane", "Ship", "Train"],
+        "answer": "Train",
+        "hint": "It ran on rails to the seaside"
+    },
+    {
+        "category": "Media",
+        "type": "mcq",
+        "question": "In 2005 which newspaper became the first in the UK to change its print size from broadsheet to the mid-sized Berliner format?",
+        "options": ["The Guardian", "The Independent", "The Times"],
+        "answer": "The Guardian",
+        "hint": "A left-leaning paper once based in Manchester"
+    },
+    {
+        "category": "Science",
+        "type": "mcq",
+        "question": "In food, a calorie is a unit that measures what?",
+        "options": ["Length", "Energy", "Speed"],
+        "answer": "Energy",
+        "hint": "Measured in joules and kilojoules"
+    },
+    {
+        "category": "Transport",
+        "type": "mcq",
+        "question": "Stansted airport is in which English county?",
+        "options": ["Essex", "Hampshire", "West Yorkshire"],
+        "answer": "Essex",
+        "hint": "A county north-east of London"
+    },
+    {
+        "category": "Media",
+        "type": "mcq",
+        "question": "How many pieces of music do 'Castaways' choose on Radio 4's 'Desert Island Discs'?",
+        "options": ["Five", "Eight", "Ten"],
+        "answer": "Eight",
+        "hint": "More than five, fewer than ten"
+    },
+    {
+        "category": "Human Body",
+        "type": "mcq",
+        "question": "Puffy or dark circles beneath your eyes are known as what?",
+        "options": ["Purses", "Bags", "Sacks"],
+        "answer": "Bags",
+        "hint": "What luggage is also called"
+    },
+    {
+        "category": "Art",
+        "type": "mcq",
+        "question": "Which Turner Prize-winning artist created the Angel of the North sculpture?",
+        "options": ["Antony Gormley", "Damien Hirst", "Grayson Perry"],
+        "answer": "Antony Gormley",
+        "hint": "He made the Angel of the North"
+    },
+    {
+        "category": "Technology",
+        "type": "mcq",
+        "question": "Englishman Tim Berners-Lee is credited with inventing what?",
+        "options": ["Digital Camera", "Mobile Phone", "World Wide Web"],
+        "answer": "World Wide Web",
+        "hint": "Invented at CERN in 1989"
+    },
+    {
+        "category": "Human Body",
+        "type": "mcq",
+        "question": "Which of these is NOT a human blood group?",
+        "options": ["A Positive", "F Positive", "O Positive"],
+        "answer": "F Positive",
+        "hint": "A made-up blood type starting with F"
+    },
+    {
+        "category": "Art",
+        "type": "mcq",
+        "question": "Which British artist painted 'The Hay Wain'?",
+        "options": ["John Constable", "Joshua Reynolds", "Thomas Gainsborough"],
+        "answer": "John Constable",
+        "hint": "A Suffolk-born landscape painter"
+    },
+    {
+        "category": "Technology",
+        "type": "mcq",
+        "question": "In which year did the first CD go on sale?",
+        "options": ["1972", "1982", "1992"],
+        "answer": "1982",
+        "hint": "Early 1980s, the year E.T. came out"
+    },
+    {
+        "category": "Human Body",
+        "type": "mcq",
+        "question": "Asthma primarily affects which organ of the human body?",
+        "options": ["Brain", "Liver", "Lungs"],
+        "answer": "Lungs",
+        "hint": "The organs you breathe with"
+    },
+    {
+        "category": "Art",
+        "type": "mcq",
+        "question": "Which 20th century pop artist called his New York studio 'The Factory'?",
+        "options": ["Andy Warhol", "Mark Rothko", "David Hockney"],
+        "answer": "Andy Warhol",
+        "hint": "A pop artist famous for soup cans"
+    },
+    {
+        "category": "Technology",
+        "type": "mcq",
+        "question": "What is the name of the machine that selects Premium Bond winners?",
+        "options": ["Ernie", "Bertie", "Alfie"],
+        "answer": "Ernie",
+        "hint": "A friendly acronym-like name"
+    },
+    {
+        "category": "Art",
+        "type": "mcq",
+        "question": "Which of these is NOT a secondary colour on the colour wheel?",
+        "options": ["Green", "Pink", "Orange"],
+        "answer": "Pink",
+        "hint": "A tint, not a true secondary colour"
+    },
+    {
+        "category": "Human Body",
+        "type": "mcq",
+        "question": "In the human skeleton, the clavicle is another name for what?",
+        "options": ["Breast bone", "Collar bone", "Jaw bone"],
+        "answer": "Collar bone",
+        "hint": "The bone that can break near the shoulder"
+    },
+    {
+        "category": "Science",
+        "type": "mcq",
+        "question": "In the periodic table Helium, Neon and Krypton are three of which type of chemical element?",
+        "options": ["Halogens", "Noble Gases", "Alkali Metals"],
+        "answer": "Noble Gases",
+        "hint": "The far-right column of the periodic table"
+    },
+    {
+        "category": "Nature",
+        "type": "mcq",
+        "question": "Which of these animals is famous for its black and white stripes?",
+        "options": ["Goat", "Zebra", "Giraffe"],
+        "answer": "Zebra",
+        "hint": "An African animal that looks horse-like"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "mcq",
+        "question": "What type of pastry is used to make the dessert profiteroles?",
+        "options": ["Choux", "Filo", "Shortcrust"],
+        "answer": "Choux",
+        "hint": "The light pastry used for eclairs too"
+    },
+    {
+        "category": "TV",
+        "type": "mcq",
+        "question": "Which British actor stars as Rick Grimes in the US TV series 'The Walking Dead'?",
+        "options": ["Andrew Lincoln", "Paddy Considine", "Sean Bean"],
+        "answer": "Andrew Lincoln",
+        "hint": "A British actor, also in Love Actually"
+    },
+    {
+        "category": "Hobbies",
+        "type": "mcq",
+        "question": "In which board game might you ask the opposing player if they have a moustache or wear glasses?",
+        "options": ["Snakes & Ladders", "Cluedo", "Guess Who?"],
+        "answer": "Guess Who?",
+        "hint": "A two-player game of elimination questions"
+    },
+    {
+        "category": "Media",
+        "type": "mcq",
+        "question": "In 1935 which bird made its début advertising the Irish stout Guinness?",
+        "options": ["Toucan", "Puffin", "Pelican"],
+        "answer": "Toucan",
+        "hint": "A bird with a huge colourful bill"
+    },
+    {
+        "category": "Religion",
+        "type": "mcq",
+        "question": "In the Bible, which Disciple denied knowing Jesus three times?",
+        "options": ["Peter", "Andrew", "James"],
+        "answer": "Peter",
+        "hint": "The disciple who denied Christ three times"
+    },
+    {
+        "category": "Hobbies",
+        "type": "mcq",
+        "question": "What is the name of the line of children's dolls first created in the 1970s?",
+        "options": ["Parsnip Patch kids", "Cabbage Patch Kids", "Swede Patch Kids"],
+        "answer": "Cabbage Patch Kids",
+        "hint": "Dolls with a vegetable in their name"
+    },
+    {
+        "category": "Media",
+        "type": "mcq",
+        "question": "In 1999, Boris Johnson became the editor of which publication?",
+        "options": ["Private Eye", "The Ecologist", "The Spectator"],
+        "answer": "The Spectator",
+        "hint": "A weekly political magazine"
+    },
+    {
+        "category": "Religion",
+        "type": "mcq",
+        "question": "In which religion do couples traditionally get married under a special canopy called a chuppah?",
+        "options": ["Hinduism", "Islam", "Judaism"],
+        "answer": "Judaism",
+        "hint": "The faith of the Star of David"
+    },
+    {
+        "category": "Celebrities",
+        "type": "mcq",
+        "question": "Played by Leigh Francis, what is the surname of the 'Celebrity Juice' host, Keith?",
+        "options": ["Orange", "Lemon", "Lime"],
+        "answer": "Lemon",
+        "hint": "A sour yellow citrus fruit"
+    },
+    {
+        "category": "Sport",
+        "type": "mcq",
+        "question": "What kind of animal was the 1966 World Cup mascot, World Cup Willie?",
+        "options": ["Lion", "Bulldog", "Eagle"],
+        "answer": "Lion",
+        "hint": "The beast on England's football crest"
+    },
+    {
+        "category": "TV",
+        "type": "mcq",
+        "question": "The first commercial screened on ITV in 1955 advertised which product?",
+        "options": ["Baked beans", "Dog food", "Toothpaste"],
+        "answer": "Toothpaste",
+        "hint": "Used with a brush each morning"
+    },
+    {
+        "category": "Film",
+        "type": "mcq",
+        "question": "Which singer won a Best Actress Oscar for her role in the 1987 film 'Moonstruck'?",
+        "options": ["Dolly Parton", "Cher", "Liza Minnelli"],
+        "answer": "Cher",
+        "hint": "One half of the duo Sonny and..."
+    },
+    {
+        "category": "Nature",
+        "type": "mcq",
+        "question": "Which feature is commonly missing from a Manx cat?",
+        "options": ["Whiskers", "Tail", "Fur"],
+        "answer": "Tail",
+        "hint": "What a bobtail cat lacks"
+    },
+    {
+        "category": "Politics",
+        "type": "mcq",
+        "question": "Which 'House' in the UK is the British Sovereign traditionally not allowed to enter?",
+        "options": ["House of Commons", "House of Lords", "House of Keys"],
+        "answer": "House of Commons",
+        "hint": "The green-benched parliamentary chamber"
+    },
+    {
+        "category": "Celebrities",
+        "type": "mcq",
+        "question": "What is the surname of the Jedward twins?",
+        "options": ["Twist", "Grimes", "Pratt"],
+        "answer": "Grimes",
+        "hint": "A surname shared with actor Rick"
+    },
+    {
+        "category": "TV",
+        "type": "mcq",
+        "question": "Before becoming TV presenters, Ant and Dec starred in which children's TV show?",
+        "options": ["Byker Grove", "Children's Ward", "Grange Hill"],
+        "answer": "Byker Grove",
+        "hint": "A Geordie children's drama set in a youth club"
+    },
+    {
+        "category": "Music",
+        "type": "mcq",
+        "question": "In which year was the Band Aid single, 'Do They Know It's Christmas?', released for the first time?",
+        "options": ["1980", "1984", "1988"],
+        "answer": "1984",
+        "hint": "The year Band Aid first released the single"
+    },
+    {
+        "category": "Politics",
+        "type": "mcq",
+        "question": "Which of these stateswomen was born in Argentina?",
+        "options": ["Indira Gandhi", "Angela Merkel", "Eva Perón"],
+        "answer": "Eva Perón",
+        "hint": "A famous Argentine first lady"
+    },
+    {
+        "category": "Film",
+        "type": "mcq",
+        "question": "Which classic 1960s film ends with Michael Caine saying, \"Hang on a minute, lads, I've got a great idea\"?",
+        "options": ["The Italian Job", "Zulu", "Alfie"],
+        "answer": "The Italian Job",
+        "hint": "A heist film with Mini Coopers"
+    },
+    {
+        "category": "Sport",
+        "type": "mcq",
+        "question": "Which of these sports is also known as 'toxophily'?",
+        "options": ["Boxing", "Archery", "Polo"],
+        "answer": "Archery",
+        "hint": "The sport of bows and arrows"
+    },
+    {
+        "category": "Art",
+        "type": "mcq",
+        "question": "What nationality was the artist Salvador Dalí?",
+        "options": ["French", "Italian", "Spanish"],
+        "answer": "Spanish",
+        "hint": "From the land of flamenco"
+    },
+    {
+        "category": "Human Body",
+        "type": "mcq",
+        "question": "In degrees Celsius, which of these is closest to normal human body temperature?",
+        "options": ["32", "37", "42"],
+        "answer": "37",
+        "hint": "A little below forty"
+    },
+    {
+        "category": "Science",
+        "type": "mcq",
+        "question": "'Cl' is the chemical symbol for which element?",
+        "options": ["Cobalt", "Chlorine", "Calcium"],
+        "answer": "Chlorine",
+        "hint": "The element in bleach and swimming pools"
+    },
+    {
+        "category": "Art",
+        "type": "mcq",
+        "question": "What nationality were the painters Thomas Gainsborough and John Constable?",
+        "options": ["British", "Canadian", "American"],
+        "answer": "British",
+        "hint": "Both were English painters"
+    },
+    {
+        "category": "Human Body",
+        "type": "mcq",
+        "question": "A trichologist specialises in treating which part of the body?",
+        "options": ["Hair", "Skin", "Teeth"],
+        "answer": "Hair",
+        "hint": "What a hair specialist treats"
+    },
+    {
+        "category": "Science",
+        "type": "mcq",
+        "question": "What colour does litmus paper turn when dipped in acid?",
+        "options": ["Red", "Blue", "Green"],
+        "answer": "Red",
+        "hint": "The colour of danger and stop signs"
+    },
+    {
+        "category": "Fashion",
+        "type": "mcq",
+        "question": "Wayfarer and Aviator are popular styles of which summer accessory?",
+        "options": ["Bikini", "Hat", "Sunglasses"],
+        "answer": "Sunglasses",
+        "hint": "Tinted eyewear for sunny days"
+    },
+    {
+        "category": "TV",
+        "type": "mcq",
+        "question": "Who starred as detective Jane Tennison in 'Prime Suspect'?",
+        "options": ["Helen Mirren", "Amanda Burton", "Pauline Quirke"],
+        "answer": "Helen Mirren",
+        "hint": "A dame who also played the Queen"
+    },
+    {
+        "category": "Sport",
+        "type": "mcq",
+        "question": "In 1977, Charlotte Brew became the first female jockey to ride in which famous horse race?",
+        "options": ["The Derby", "The Grand National", "The Cheltenham Gold Cup"],
+        "answer": "The Grand National",
+        "hint": "A famous steeplechase at Aintree"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "mcq",
+        "question": "In the name of the fast food restaurant chain 'KFC', what does the 'F' stand for?",
+        "options": ["Fried", "Flambéed", "Frozen"],
+        "answer": "Fried",
+        "hint": "Cooked in hot oil"
+    },
+    {
+        "category": "Politics",
+        "type": "mcq",
+        "question": "In 2009 who became the first Commons Speaker in 300 years to be forced to resign?",
+        "options": ["Betty Boothroyd", "John Bercow", "Michael Martin"],
+        "answer": "Michael Martin",
+        "hint": "A Labour MP, the first Speaker to step down in centuries"
+    },
+    {
+        "category": "Nature",
+        "type": "mcq",
+        "question": "A lepidopterist is a person who collects or studies what insects?",
+        "options": ["Bees", "Beetles", "Butterflies"],
+        "answer": "Butterflies",
+        "hint": "Insects with big colourful wings"
+    },
+    {
+        "category": "Fashion",
+        "type": "mcq",
+        "question": "Which of the following is the name of a German luxury fashion and style brand, founded in 1924?",
+        "options": ["Hugo Chief", "Hugo Master", "Hugo Boss"],
+        "answer": "Hugo Boss",
+        "hint": "A German label known for suits and fragrance"
+    },
+    {
+        "category": "Sport",
+        "type": "mcq",
+        "question": "Who famously rode all seven winners in one day's racing at Ascot in 1996?",
+        "options": ["AP McCoy", "Frankie Dettori", "Richard Dunwoody"],
+        "answer": "Frankie Dettori",
+        "hint": "An Italian-born jockey with a flying dismount"
+    },
+    {
+        "category": "Literature",
+        "type": "mcq",
+        "question": "What is the surname of sisters Meg, Jo, Beth and Amy in Louisa M. Alcott's novel, 'Little Women'?",
+        "options": ["Bennet", "Ingalls", "March"],
+        "answer": "March",
+        "hint": "A month, and the sisters' surname"
+    },
+    {
+        "category": "Film",
+        "type": "mcq",
+        "question": "Which villain did Jack Nicholson play in the 1989 film 'Batman'?",
+        "options": ["Joker", "Penguin", "Riddler"],
+        "answer": "Joker",
+        "hint": "Batman's clown-faced foe"
+    },
+    {
+        "category": "Politics",
+        "type": "mcq",
+        "question": "Between 1983 and 1997, Edwina Currie was an MP for which party?",
+        "options": ["Conservative", "Labour", "Liberal Democrat"],
+        "answer": "Conservative",
+        "hint": "The party of Margaret Thatcher"
+    },
+    {
+        "category": "TV",
+        "type": "mcq",
+        "question": "Former Miss Great Britain, Leila Williams, was the first female host of which TV programme?",
+        "options": ["Blue Peter", "Play School", "Top of the Pops"],
+        "answer": "Play School",
+        "hint": "A pre-school show with a clock and windows"
+    },
+    {
+        "category": "Geography",
+        "type": "mcq",
+        "question": "What is the capital city of New Zealand?",
+        "options": ["Auckland", "Christchurch", "Wellington"],
+        "answer": "Wellington",
+        "hint": "The other main city besides Auckland"
+    },
+    {
+        "category": "Music",
+        "type": "mcq",
+        "question": "In 1995, Mike Flowers Pops reached the UK Top Ten with an easy listening cover version of which Oasis hit?",
+        "options": ["Roll With It", "Some Might Say", "Wonderwall"],
+        "answer": "Wonderwall",
+        "hint": "An Oasis hit given a cheesy easy-listening cover"
+    },
+    {
+        "category": "Fashion",
+        "type": "mcq",
+        "question": "Which of the 'Big Four' established Fashion Weeks is scheduled first in each season?",
+        "options": ["New York", "London", "Paris"],
+        "answer": "New York",
+        "hint": "The US fashion-week city"
+    },
+    {
+        "category": "Literature",
+        "type": "mcq",
+        "question": "In 'Alice's Adventures in Wonderland', what animal is used in place of a mallet in the game of croquet?",
+        "options": ["Duck", "Flamingo", "Giraffe"],
+        "answer": "Flamingo",
+        "hint": "A pink wading bird"
+    },
+    {
+        "category": "Literature",
+        "type": "mcq",
+        "question": "The novels of Thomas Hardy are set predominantly in which area of England?",
+        "options": ["East Anglia", "Merseyside", "Wessex"],
+        "answer": "Wessex",
+        "hint": "A fictional region of south-west England"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "mcq",
+        "question": "Which of these is another name for red Bordeaux wine?",
+        "options": ["Shiraz", "Claret", "Merlot"],
+        "answer": "Claret",
+        "hint": "The colour of a red burgundy wine"
+    },
+    {
+        "category": "Nature",
+        "type": "mcq",
+        "question": "What kind of animal is a flying fox?",
+        "options": ["Bat", "Eagle", "Frog"],
+        "answer": "Bat",
+        "hint": "A winged mammal"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "mcq",
+        "question": "In a restaurant, a 'sommelier' is a waiter specialising in what?",
+        "options": ["Pastry", "Wine", "Cheese"],
+        "answer": "Wine",
+        "hint": "The drink a sommelier serves"
+    },
+    {
+        "category": "History",
+        "type": "mcq",
+        "question": "What name was given to the organised bands of 19th century English craftsmen who rioted against the Industrial Revolution?",
+        "options": ["Luddites", "Calvinists", "Jacobites"],
+        "answer": "Luddites",
+        "hint": "Named after a mythical figure, they smashed machines"
+    },
+    {
+        "category": "Sport",
+        "type": "mcq",
+        "question": "Gunnersaurus Rex is the mascot for which football team?",
+        "options": ["Manchester United", "Arsenal", "Chelsea"],
+        "answer": "Arsenal",
+        "hint": "A North London club, the Gunners"
+    },
+    {
+        "category": "Fashion",
+        "type": "mcq",
+        "question": "With which fashion items would you associate Manolo Blahnik?",
+        "options": ["Hats", "Dresses", "Shoes"],
+        "answer": "Shoes",
+        "hint": "A footwear design house"
+    },
+    {
+        "category": "Music",
+        "type": "mcq",
+        "question": "Which rock band had hits with 'London Calling' and 'Rock the Casbah'?",
+        "options": ["The Clash", "The Cure", "The Sex Pistols"],
+        "answer": "The Clash",
+        "hint": "A punk band fronted by Joe Strummer"
+    },
+    {
+        "category": "Theatre",
+        "type": "mcq",
+        "question": "The jukebox musical based on popular songs from the 50s and early 60s is called 'Dreamboats and...' what?",
+        "options": ["Petticoats", "Blouses", "Stockings"],
+        "answer": "Petticoats",
+        "hint": "Under-skirts worn by women"
+    },
+    {
+        "category": "Technology",
+        "type": "mcq",
+        "question": "In the name of the synthetic material known as 'PVC', what does the letter 'P' stand for?",
+        "options": ["Plastic", "Poly", "Pyrolised"],
+        "answer": "Poly",
+        "hint": "A prefix meaning many"
+    },
+    {
+        "category": "Hobbies",
+        "type": "mcq",
+        "question": "In 2004, which newspaper became the first in the UK to publish sudoku puzzles?",
+        "options": ["The Times", "The Guardian", "The Independent"],
+        "answer": "The Times",
+        "hint": "A broadsheet, once of Fleet Street"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "mcq",
+        "question": "The name of which Italian pasta dish translates into English as 'large tubes'?",
+        "options": ["Cannelloni", "Gnocchi", "Ravioli"],
+        "answer": "Cannelloni",
+        "hint": "A pasta shaped like tubes"
+    },
+    {
+        "category": "Nature",
+        "type": "mcq",
+        "question": "The offspring of a rabbit is commonly known by which of these names?",
+        "options": ["Kitten", "Puppy", "Duckling"],
+        "answer": "Kitten",
+        "hint": "A baby cat, also a pet name"
+    },
+    {
+        "category": "Sport",
+        "type": "mcq",
+        "question": "In athletics, which part of the body counts when crossing the finishing line?",
+        "options": ["Foot", "Torso", "Head"],
+        "answer": "Torso",
+        "hint": "The trunk of the body"
+    },
+    {
+        "category": "History",
+        "type": "mcq",
+        "question": "At 11am on September 3, 1939, Great Britain declared war on which country?",
+        "options": ["Germany", "Japan", "Italy"],
+        "answer": "Germany",
+        "hint": "The country of the Third Reich"
+    },
+    {
+        "category": "History",
+        "type": "mcq",
+        "question": "In February 2013, experts confirmed that the bones of which king had been excavated from beneath a Leicester car park?",
+        "options": ["Henry the Eighth", "Richard the Third", "Charles the First"],
+        "answer": "Richard the Third",
+        "hint": "A king whose bones were found under a car park"
+    },
+    {
+        "category": "Celebrities",
+        "type": "mcq",
+        "question": "Which of TV's 'Loose Women' used to be married to Chris Evans?",
+        "options": ["Andrea McLean", "Carol McGiffin", "Lisa Maxwell"],
+        "answer": "Carol McGiffin",
+        "hint": "A Loose Women panellist once married to a ginger TV host"
+    },
+    {
+        "category": "Music",
+        "type": "mcq",
+        "question": "What is the name of the main stage at the Glastonbury Festival?",
+        "options": ["The Diamond Stage", "The Hexagon Stage", "The Pyramid Stage"],
+        "answer": "The Pyramid Stage",
+        "hint": "A triangular main stage"
+    },
+    {
+        "category": "Geography",
+        "type": "mcq",
+        "question": "The national flag of which of these European countries does NOT consist of a white cross on a red background?",
+        "options": ["Switzerland", "Denmark", "Sweden"],
+        "answer": "Sweden",
+        "hint": "A Nordic country with a yellow-cross flag"
+    },
+    {
+        "category": "Film",
+        "type": "mcq",
+        "question": "In which film did Barbara Windsor make her 'Carry On...' debut?",
+        "options": ["Carry On Girls", "Carry On Spying", "Carry On Camping"],
+        "answer": "Carry On Spying",
+        "hint": "A 1960s spy-spoof in the Carry On series"
+    },
+    {
+        "category": "Politics",
+        "type": "mcq",
+        "question": "In which year was David Cameron born?",
+        "options": ["1959", "1966", "1971"],
+        "answer": "1966",
+        "hint": "The year of the World Cup win"
+    },
+    {
+        "category": "Film",
+        "type": "mcq",
+        "question": "In the 1966 film, 'The Good, the Bad and the Ugly', which character does Clint Eastwood play?",
+        "options": ["The Good", "The Bad", "The Ugly"],
+        "answer": "The Good",
+        "hint": "The first-named of the film's trio"
+    },
+    {
+        "category": "Geography",
+        "type": "mcq",
+        "question": "Lake Constance borders Switzerland, Austria and which other European country?",
+        "options": ["Italy", "France", "Germany"],
+        "answer": "Germany",
+        "hint": "A country whose capital is Berlin"
+    },
+    {
+        "category": "TV",
+        "type": "mcq",
+        "question": "What is the name of Inspector Morse's sidekick, played on television by Kevin Whately?",
+        "options": ["Hopkins", "Lewis", "Spencer"],
+        "answer": "Lewis",
+        "hint": "A detective's sergeant, later given his own show"
+    },
+    {
+        "category": "Celebrities",
+        "type": "mcq",
+        "question": "Actor Matthew Broderick married which Hollywood actress in 1997?",
+        "options": ["Sarah Jessica Parker", "Drew Barrymore", "Courteney Cox"],
+        "answer": "Sarah Jessica Parker",
+        "hint": "An actress known for Sex and the City"
+    },
+    {
+        "category": "Literature",
+        "type": "mcq",
+        "question": "The nineteenth-century poets, Samuel Taylor Coleridge, William Wordsworth and Robert Southey were collectively known as what?",
+        "options": ["The Lake Poets", "The Mountain Poets", "The Valley Poets"],
+        "answer": "The Lake Poets",
+        "hint": "Named after a picturesque northern region"
+    },
+    {
+        "category": "Transport",
+        "type": "mcq",
+        "question": "In the UK, which of these birds does NOT give its name to a type of pedestrian crossing?",
+        "options": ["Pelican", "Toucan", "Ostrich"],
+        "answer": "Ostrich",
+        "hint": "A large flightless bird"
+    },
+    {
+        "category": "Science",
+        "type": "mcq",
+        "question": "What is the most abundant gas in the earth's atmosphere?",
+        "options": ["Carbon dioxide", "Oxygen", "Nitrogen"],
+        "answer": "Nitrogen",
+        "hint": "It makes up most of the air we breathe"
+    },
+    {
+        "category": "Art",
+        "type": "mcq",
+        "question": "Who painted the work known as 'The Laughing Cavalier'?",
+        "options": ["Frans Hals", "Hans Holbein", "Peter Paul Rubens"],
+        "answer": "Frans Hals",
+        "hint": "A Dutch Golden Age portrait painter"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "'LHR' is the three-letter code for which UK airport?",
+        "answer": "(London) Heathrow",
+        "hint": "The UK's biggest airport"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Which author wrote the novel 'Robinson Crusoe'?",
+        "answer": "Daniel Defoe",
+        "hint": "The author of a famous castaway tale"
+    },
+    {
+        "category": "Mythology",
+        "type": "straight",
+        "question": "According to Christopher Marlowe, which Greek mythological beauty had a face that launched a thousand ships?",
+        "answer": "Helen",
+        "hint": "The face that launched a thousand ships"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "The Qashqai and Micra are models made by which car manufacturer?",
+        "answer": "Nissan",
+        "hint": "A Japanese car maker"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Which American author wrote 'The Great Gatsby'?",
+        "answer": "F. Scott Fitzgerald",
+        "hint": "The author of a Jazz Age novel"
+    },
+    {
+        "category": "Mythology",
+        "type": "straight",
+        "question": "Who is the Greek counterpart of the Roman God of the sea, Neptune?",
+        "answer": "Poseidon",
+        "hint": "The sea god with a trident"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "In what year did the Battle of Hastings take place?",
+        "answer": "1066",
+        "hint": "The year of the Norman Conquest"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "In the human body, which teeth are situated between the incisors and the premolars?",
+        "answer": "Canines",
+        "hint": "Pointed teeth, also called eye teeth"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "In the early 16th century, which Italian artist painted the ceiling of the Sistine Chapel?",
+        "answer": "Michelangelo",
+        "hint": "The artist who also sculpted David"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Which 1974 novel by Peter Benchley is about a great white shark that preys on people in the sea around the town of Amity?",
+        "answer": "Jaws",
+        "hint": "A shark thriller with a famous theme tune"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "What name is given to the blocks of wood or concrete on to which railway lines are laid?",
+        "answer": "Sleepers",
+        "hint": "The blocks under railway lines"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "What nationality is tennis player Grigor Dimitrov?",
+        "answer": "Bulgarian",
+        "hint": "From a Balkan country"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "The National Gallery is situated in which famous London square?",
+        "answer": "Trafalgar (Square)",
+        "hint": "Home to Nelson's Column"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "What colour beret is worn by the elite United States Army Special Forces?",
+        "answer": "Green",
+        "hint": "The colour of the US Army Special Forces"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "Which French actress starred as Hana in 'The English Patient' and as Vianne Rocher in 'Chocolat'?",
+        "answer": "Juliette Binoche",
+        "hint": "A French film actress"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "In the name of the London museum, the letters 'V&A' stand for 'Victoria and...' what?",
+        "answer": "Albert",
+        "hint": "The name of Victoria's consort"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "What carbohydrate substance is sometimes used to stiffen fabrics and clothing?",
+        "answer": "Starch",
+        "hint": "A carbohydrate used to stiffen shirts"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "Released in 2013, which DreamWorks animated film follows the adventures of a prehistoric family?",
+        "answer": "The Croods",
+        "hint": "A DreamWorks film about a caveman family"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "Roman general Mark Antony was the husband of which Egyptian queen?",
+        "answer": "Cleopatra",
+        "hint": "The last pharaoh of Egypt"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "In the human body which organ maintains our body's water balance?",
+        "answer": "Kidney",
+        "hint": "The bean-shaped organ that filters blood"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "'Anime' is a particular style of animation from which country?",
+        "answer": "Japan",
+        "hint": "The land of the rising sun"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "Parker and Barrow were the surnames of which notorious criminal couple?",
+        "answer": "Bonnie and Clyde",
+        "hint": "Depression-era American outlaws"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "In the human body, the hormone insulin regulates the level of what in the blood?",
+        "answer": "Glucose",
+        "hint": "A sugar found in the blood"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "Which Turner Prize-winning potter is famous for appearing in public dressed as his alter ego 'Claire'?",
+        "answer": "Grayson Perry",
+        "hint": "A potter who dresses as a woman in public"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "In the UK, what is the minimum age at which you can learn to drive a car?",
+        "answer": "Seventeen (years)",
+        "hint": "The age just before adulthood"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Which author wrote 'Tess of the D'Urbervilles'?",
+        "answer": "Thomas Hardy",
+        "hint": "The author of a novel set in Wessex"
+    },
+    {
+        "category": "Mythology",
+        "type": "straight",
+        "question": "Which nymph in Greek mythology was punished by being deprived of speech, only being able to repeat the words of others?",
+        "answer": "Echo",
+        "hint": "A repeated sound, and a nymph"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "The adjective 'canine' refers to members of which family of animals?",
+        "answer": "Dogs",
+        "hint": "The family from the Latin canis"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "American actor Jeremy Piven stars as the title character in which 2013 TV drama series about a department store tycoon?",
+        "answer": "Mr Selfridge",
+        "hint": "A period drama about a department store"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "In the abbreviation 'SMS', used to describe text messaging, what does the first letter 'S' stand for?",
+        "answer": "Short",
+        "hint": "The opposite of long"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "Which fruit has varieties known as Muscat, Syrah and Grenache?",
+        "answer": "Grape",
+        "hint": "The fruit used to make wine"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "Which classic 1941 film famously features an unknown character or object called 'Rosebud'?",
+        "answer": "Citizen Kane",
+        "hint": "An Orson Welles classic with a mysterious word"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "In which American state is Cape Canaveral situated?",
+        "answer": "Florida",
+        "hint": "The Sunshine State"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "What French name is given to the crescent-shaped flaky pastry that is often eaten for breakfast?",
+        "answer": "Croissant",
+        "hint": "A buttery French breakfast pastry"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "In which film franchise does Tom Cruise play the character, Ethan Hunt?",
+        "answer": "Mission: Impossible",
+        "hint": "A spy film franchise with Tom Cruise"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "Little Rock is the capital of which US state?",
+        "answer": "Arkansas",
+        "hint": "A US state whose capital is Little Rock"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "Navy is a dark shade of what primary colour?",
+        "answer": "Blue",
+        "hint": "The colour of the sky"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "Which famous American footwear brand features a Basset Hound in its logo?",
+        "answer": "Hush Puppies",
+        "hint": "A shoe brand with a dog in its name"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "Which British actor played the role of Ben Obi-Wan Kenobi in the original 1977 'Star Wars' film?",
+        "answer": "Alec Guinness",
+        "hint": "A British actor knighted for the role"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "The famous Greek statue known as the Venus de Milo is missing what part of her body?",
+        "answer": "Arms",
+        "hint": "What the Venus de Milo is missing"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "Which item of clothing can be described as 'cocktail', 'empire line' or 'maxi'?",
+        "answer": "Dress",
+        "hint": "A one-piece garment worn by women"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "Which 2006 film features both father and son actors, Will and Jaden Smith?",
+        "answer": "The Pursuit of Happyness",
+        "hint": "A film about a struggling single father"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "What nationality was artist Paul Cézanne?",
+        "answer": "French",
+        "hint": "From the land of the Eiffel Tower"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "What does the 'S' stand for in the name of the French cosmetics company, 'YSL'?",
+        "answer": "Saint",
+        "hint": "A holy person, or part of the name"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "Which Hollywood actress plays the character of Lily in the 2010 film 'Black Swan'?",
+        "answer": "Mila Kunis",
+        "hint": "An actress also in That 70s Show"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "Emerald is a bright shade of what colour?",
+        "answer": "Green",
+        "hint": "The colour of emeralds"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "By what name is American fashion designer Ralph Lifshitz best known?",
+        "answer": "Ralph Lauren",
+        "hint": "A designer with a polo-player logo"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "Who directed the cult films 'The Elephant Man' and 'Blue Velvet', and the TV series 'Twin Peaks'?",
+        "answer": "David Lynch",
+        "hint": "A surreal director with a distinctive style"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "Painted onto a wall of a monastery in Milan, which Italian artist created 'The Last Supper'?",
+        "answer": "Leonardo da Vinci",
+        "hint": "The artist of the Mona Lisa"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "Which French fashion house makes the fragrances 'Poison' and 'J'Adore'?",
+        "answer": "Dior",
+        "hint": "A French luxury fashion house"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "In the 2013 film, who plays the title character of 'Oz, The Great and Powerful'?",
+        "answer": "James Franco",
+        "hint": "An American actor in 127 Hours"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "Which secondary colour is produced by mixing red and yellow?",
+        "answer": "Orange",
+        "hint": "The colour between red and yellow"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "In 1981, David and Elizabeth Emanuel designed which Royal bride's wedding dress?",
+        "answer": "Princess Diana",
+        "hint": "The royal whose 1981 wedding dress the Emanuels designed"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "What is the name of the artist played by Daniel Day-Lewis in the film, 'My Left Foot'?",
+        "answer": "Christy Brown",
+        "hint": "An Irish writer who painted with his foot"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "Which cold dessert is traditionally made from sponge cake and fruit covered with layers of custard, jelly, and cream?",
+        "answer": "Trifle",
+        "hint": "A layered British dessert"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "What is the name of the newscaster played by Will Ferrell in 'Anchorman'?",
+        "answer": "Ron Burgundy",
+        "hint": "A fictional TV anchorman"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "The Vistula river flows through which European capital city?",
+        "answer": "Warsaw",
+        "hint": "Poland's capital"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "Usually made with mayonnaise, capers and gherkins, which sauce is often served with fried or battered fish?",
+        "answer": "Tartare (sauce)",
+        "hint": "A sauce often served with fried fish"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "Which 'Wallace and Gromit' film features a prominent appearance from Feathers McGraw?",
+        "answer": "The Wrong Trousers",
+        "hint": "A Wallace and Gromit film with a villainous penguin"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "Which European country has islands called Zealand, Lolland and Bornholm?",
+        "answer": "Denmark",
+        "hint": "A Scandinavian country of islands"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "Which vegetable is a national emblem of Wales?",
+        "answer": "Leek",
+        "hint": "A vegetable, the emblem of Wales"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "Who has won the Best Director Oscar twice, for his films 'Brokeback Mountain' and 'Life of Pi'?",
+        "answer": "Ang Lee",
+        "hint": "A Taiwanese-born film director"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "The official flag of which US state features a Union Flag as part of its design?",
+        "answer": "Hawaii",
+        "hint": "The Aloha State"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "The principal ingredients of which homely meal are sausages baked in batter?",
+        "answer": "Toad in the Hole",
+        "hint": "A British dish of sausages in batter"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "Who won a Best Actress Oscar in 2013 for her role as Tiffany in the film, 'Silver Linings Playbook'?",
+        "answer": "Jennifer Lawrence",
+        "hint": "An actress also in The Hunger Games"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "Montevideo is the capital of which South American country?",
+        "answer": "Uruguay",
+        "hint": "A small South American country"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "When launching a ship, a bottle of which alcoholic drink is commonly smashed at the bow to bring good luck?",
+        "answer": "Champagne",
+        "hint": "A sparkling wine used to launch ships"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "Who directed the film, 'Django Unchained', starring Leonardo di Caprio and Jamie Foxx?",
+        "answer": "Quentin Tarantino",
+        "hint": "A director known for Pulp Fiction"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "Which Mediterranean island is home to the British military bases of Akrotiri and Dhekelia?",
+        "answer": "Cyprus",
+        "hint": "A Mediterranean island"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "Cider is traditionally made using the expressed juice of which fruit?",
+        "answer": "Apple",
+        "hint": "The fruit used to make cider"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "In Peter Jackson's 2012 film adaptation of 'The Hobbit', Bilbo Baggins is played by which actor?",
+        "answer": "Martin Freeman",
+        "hint": "A British actor, also in The Office"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "In which European country is Lake Lucerne?",
+        "answer": "Switzerland",
+        "hint": "A country known for watches and chocolate"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "In which country was the artist Pablo Picasso born, in 1881?",
+        "answer": "Spain",
+        "hint": "The artist's homeland"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "A milliner specialises in designing and making what types of clothing items?",
+        "answer": "Hats",
+        "hint": "What a milliner makes"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "Which Hollywood legend directed and starred in the Oscar-winning film, 'Million Dollar Baby'?",
+        "answer": "Clint Eastwood",
+        "hint": "The Dirty Harry star turned director"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "The sari is an item of women's clothing originating from what continent?",
+        "answer": "Asia",
+        "hint": "The continent of India"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "The name of which handicraft translates into English as 'chewed paper'?",
+        "answer": "Papier-Mâché",
+        "hint": "A craft material made from pulped paper"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "In which country were the two Boer Wars fought?",
+        "answer": "South Africa",
+        "hint": "The country of the Boer Wars"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "Where on the body would you wear a deerstalker?",
+        "answer": "(On the) Head",
+        "hint": "Where a hat goes"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "What name is given to the flat, hand-held board on which an artist mixes paints?",
+        "answer": "Palette",
+        "hint": "A board for mixing paints"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "In 1995, 'rogue trader', Nick Leeson, caused the collapse of which British bank?",
+        "answer": "Barings",
+        "hint": "A bank brought down by a rogue trader"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "Where on the body would you wear moccasins?",
+        "answer": "(On the) Feet",
+        "hint": "Where shoes go"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "In 1984, Malcolm Morley became the first winner of which prestigious art award?",
+        "answer": "The Turner Prize",
+        "hint": "A modern art award"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "Which garden village on the Wirral was built specifically to house the workers of a local soap factory?",
+        "answer": "Port Sunlight",
+        "hint": "A model village near Liverpool"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "Where on your body would you wear epaulettes?",
+        "answer": "(On the) Shoulder(s)",
+        "hint": "Where military rank badges sit"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "A large glass and steel pyramid designed by I.M. Pei stands in the courtyard of which Paris art gallery?",
+        "answer": "The Louvre",
+        "hint": "The Paris museum with a glass pyramid"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "The eruption of which volcano near Java in 1883 is said to have made the loudest noise ever heard on earth?",
+        "answer": "Krakatoa",
+        "hint": "An Indonesian volcano with an explosive past"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "What material are blue jeans traditionally made from?",
+        "answer": "Denim",
+        "hint": "A tough cotton twill"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "Which artist created the painting 'Vase With Fifteen Sunflowers'?",
+        "answer": "Vincent van Gogh",
+        "hint": "A Dutch painter who cut off his ear"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "Which battle ended in the defeat of Harold the Second of England by William, Duke of Normandy?",
+        "answer": "(Battle of) Hastings",
+        "hint": "A 1066 battle"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "Which food product is advertised with the slogan, \"You either love it or hate it\"?",
+        "answer": "Marmite",
+        "hint": "A dark savoury yeast spread"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "Who directed the 1997 film 'Titanic'?",
+        "answer": "James Cameron",
+        "hint": "A director who also made Avatar"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "Mount Vernon, the historical home of George Washington, sits on the banks of which river?",
+        "answer": "Potomac (river)",
+        "hint": "A river near Washington DC"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "'Hakuna Matata' is an Oscar-nominated song from which 1994 Disney film about Simba the lion cub?",
+        "answer": "The Lion King",
+        "hint": "A Disney film with Simba"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "What sea is connected to the Atlantic by the Strait of Gibraltar?",
+        "answer": "Mediterranean",
+        "hint": "A sea between Europe and Africa"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Which fictional Chinese-American detective was created by author Earl Derr Biggers?",
+        "answer": "Charlie Chan",
+        "hint": "A fictional detective of Chinese descent"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "In which 1979 Ridley Scott film did Sigourney Weaver first play the character of Ripley?",
+        "answer": "Alien",
+        "hint": "A sci-fi horror film with a terrifying creature"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "In which country would you find the Aswan Dam?",
+        "answer": "Egypt",
+        "hint": "The country of the pyramids"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Which 'Little Lord' is the title character of Frances Hodgson Burnett's first children's novel?",
+        "answer": "(Little Lord Cedric) Fauntleroy",
+        "hint": "A Victorian novel's little lord"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "Which actor's major film roles include Gandalf, Magneto and Richard the Third?",
+        "answer": "(Sir) Ian McKellen",
+        "hint": "A Shakespearean actor with a long film career"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "Which ocean lies between the continents of Africa and Australia?",
+        "answer": "Indian Ocean",
+        "hint": "The ocean between Africa and Australia"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "In 1999, which British illustrator became the first Children's Laureate?",
+        "answer": "Quentin Blake",
+        "hint": "An illustrator associated with Roald Dahl"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "Steven Spielberg's 1997 film 'The Lost World' was a sequel to which special-effects-laden blockbuster?",
+        "answer": "Jurassic Park",
+        "hint": "A dinosaur blockbuster"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "In which capital city would you find Gorky Park?",
+        "answer": "Moscow",
+        "hint": "Russia's capital"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Replacing Julia Donaldson, who was named Children's Laureate in June 2013?",
+        "answer": "Malorie Blackman",
+        "hint": "A British children's author"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "In the Disney film, 'Mary Poppins', what do the family go and fly at the end of the film?",
+        "answer": "A kite",
+        "hint": "A toy flown on a string"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "In which Asian country was the historical region of Satsuma?",
+        "answer": "Japan",
+        "hint": "The country of sushi and samurai"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "'Thumbelina' is a fairytale about a tiny girl, that was written by which Danish author?",
+        "answer": "Hans Christian Andersen",
+        "hint": "A Danish fairy-tale writer"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "What liquid cosmetic preparation is used by women to darken, lengthen and thicken their eyelashes?",
+        "answer": "Mascara",
+        "hint": "A cosmetic for eyelashes"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "In 1903, artist Cassius Coolidge created nine oil paintings which depicted dogs playing which card game?",
+        "answer": "Poker",
+        "hint": "A card game of betting"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "In which century was the Spanish Inquisition established?",
+        "answer": "15th",
+        "hint": "The century of the 1400s"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "What type of insect home shares its name with a hairstyle originating from the 1960s?",
+        "answer": "Beehive",
+        "hint": "An insect home, and a 1960s hairstyle"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "Which British artist, known for his installations and diamond encrusted skull, won the Turner Prize in 1995?",
+        "answer": "Damien Hirst",
+        "hint": "A British artist known for formaldehyde animals"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "Which 17th century British painter and architect designed The Queen's House at the National Maritime Museum in Greenwich?",
+        "answer": "Inigo Jones",
+        "hint": "An architect of the Banqueting House"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "Pencil and rah-rah are both varieties of which clothing item?",
+        "answer": "Skirt",
+        "hint": "Clothing worn on the lower body"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "The New York museum known by the acronym 'MoMA' is 'The Museum of -' what?",
+        "answer": "Modern Art",
+        "hint": "The two words in the MoMA acronym"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "In 1774, which English clergyman and chemist discovered oxygen?",
+        "answer": "Joseph Priestley",
+        "hint": "An English chemist who found a gas"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "In fashion, an 'LBD' is a 'little black...' what?",
+        "answer": "Dress",
+        "hint": "What LBD shortens to"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "Which famous Leonardo da Vinci painting is also known as 'La Gioconda'?",
+        "answer": "Mona Lisa",
+        "hint": "A famous portrait with a mysterious smile"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "The eleventh century English King, Ethelred the Second, was known by what nickname?",
+        "answer": "(The) Unready",
+        "hint": "A nickname meaning badly advised"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "Which former Oasis star created the 'Pretty Green' menswear range?",
+        "answer": "Liam Gallagher",
+        "hint": "An Oasis frontman"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "Which English architect designed St. Paul's Cathedral?",
+        "answer": "Sir Christopher Wren",
+        "hint": "The architect of a famous London cathedral"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "Which 14th-century revolt was led by Wat Tyler?",
+        "answer": "Peasants' Revolt",
+        "hint": "A 1381 uprising"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "On which continent would you find Ethiopia?",
+        "answer": "Africa",
+        "hint": "The continent south of Europe"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "With which roasted meat is horseradish sauce traditionally eaten?",
+        "answer": "Beef",
+        "hint": "The meat from cattle"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "In the Jim Henson children's TV series, what type of creatures were Gobo, Wembley, Mokey and Red?",
+        "answer": "Fraggles",
+        "hint": "Muppet-like creatures from a rock cave"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "\"Nobody puts Baby in a corner\" is a famous Patrick Swayze quote from which film?",
+        "answer": "Dirty Dancing",
+        "hint": "A 1987 film with a famous line about Baby"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "Which ship canal connects the Atlantic and Pacific oceans via the Caribbean Sea?",
+        "answer": "Panama (Canal)",
+        "hint": "A canal linking two oceans"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Which American playwright wrote 'Death of a Salesman' and 'A View from the Bridge'?",
+        "answer": "Arthur Miller",
+        "hint": "An American playwright once married to Marilyn Monroe"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "Who played Han Solo in the original 'Star Wars' trilogy?",
+        "answer": "Harrison Ford",
+        "hint": "An actor also known as Indiana Jones"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "In which county of the UK is the seaside town of Great Yarmouth?",
+        "answer": "Norfolk",
+        "hint": "An East Anglian county"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "In Harper Lee's novel 'To Kill A Mockingbird', the character Arthur Radley is also known by which other name?",
+        "answer": "Boo (Radley)",
+        "hint": "A reclusive neighbour in a famous novel"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "The soundtrack of which 1977 film features the Bee Gees hits, 'How Deep is Your Love?' and 'Stayin' Alive'?",
+        "answer": "Saturday Night Fever",
+        "hint": "A 1977 disco film with John Travolta"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "St Mary's and Tresco are part of which chain of islands off the coast of Cornwall?",
+        "answer": "The Scilly Isles",
+        "hint": "A small island group off Cornwall"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Which red-haired, freckle-faced young girl features in a number of books by Swedish writer Astrid Lindgren?",
+        "answer": "Pippi Longstocking",
+        "hint": "A strong, freckled Swedish girl"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "Who plays Shaun in the 2004 film, 'Shaun of the Dead'?",
+        "answer": "Simon Pegg",
+        "hint": "A British actor-comedian"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "Which mountain range contains the highest recorded point on Earth?",
+        "answer": "The Himalayas",
+        "hint": "The mountain range home to Everest"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Which British author and former newspaper columnist wrote the best-selling novels 'Fatherland', 'Enigma' and 'The Ghost'?",
+        "answer": "Robert Harris",
+        "hint": "A British thriller writer"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "Which website is the subject of the 2010 film, 'The Social Network'?",
+        "answer": "Facebook",
+        "hint": "A social network"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "In which US state is the Everglades National Park?",
+        "answer": "Florida",
+        "hint": "An American south-east state"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Which controversial filmmaker wrote the books 'Dude, Where's My Country' and 'Here Comes Trouble: Stories from My Life'?",
+        "answer": "Michael Moore",
+        "hint": "An American documentary maker"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "Which actress played Stella Gibson in 'The Fall' and Dana Scully in 'The X Files'?",
+        "answer": "Gillian Anderson",
+        "hint": "An actress with a famous red bob"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "Which of the Queen's residences was severely damaged by fire in November 1992?",
+        "answer": "Windsor Castle",
+        "hint": "The Queen's home damaged by fire in 1992"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Ray Manzarek was the keyboard player with which iconic American rock band of the 1960s?",
+        "answer": "The Doors",
+        "hint": "A 1960s band fronted by Jim Morrison"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "Which British capital city is situated at the mouth of the River Taff?",
+        "answer": "Cardiff",
+        "hint": "The Welsh capital"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "Linguine pasta gets its name from the Italian word for which part of the body?",
+        "answer": "Tongue",
+        "hint": "The organ in your mouth"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "Which 'Fast Show' actor played the characters Bob Fleming, Swiss Toni and Ralph?",
+        "answer": "Charlie Higson",
+        "hint": "A writer and comedian, also an author of Young Bond"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "The British Channel Islands lie in which arm of the Atlantic Ocean?",
+        "answer": "The English Channel",
+        "hint": "The sea between England and France"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "What is the name of the traditional round clay oven often found in Indian restaurants, in which naan bread is cooked?",
+        "answer": "Tandoor",
+        "hint": "A clay oven used for naan"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "'Hawkeye' Pierce was a character in which long-running American TV series?",
+        "answer": "M*A*S*H",
+        "hint": "A US comedy set in an army hospital"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "Rosemary and which other herb feature in the title of the TV series starring Felicity Kendal and Pam Ferris?",
+        "answer": "Thyme",
+        "hint": "An aromatic herb, and part of a TV title"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "Which English explorer was knighted by Elizabeth the First on board the Golden Hind?",
+        "answer": "(Sir) Francis Drake",
+        "hint": "An Elizabethan seafarer and privateer"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Which legendary soul singer had backing bands known as the 'JBs' and the 'Famous Flames'?",
+        "answer": "James Brown",
+        "hint": "The Godfather of Soul"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "What is the capital city of Spain?",
+        "answer": "Madrid",
+        "hint": "Spain's capital"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "'Alligator pear' is an alternative name for which exotic fruit?",
+        "answer": "Avocado",
+        "hint": "A green fruit also called alligator pear"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "Which classic kids' TV show was about a boy who went on adventures in Cuckoo Land with his dog, Wordsworth?",
+        "answer": "Jamie and the Magic Torch",
+        "hint": "A 1970s children's show"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "In which French city is the Arc de Triomphe located?",
+        "answer": "Paris",
+        "hint": "The French capital"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "Beer is usually made with which malted grain?",
+        "answer": "Barley",
+        "hint": "A cereal grain used to make beer"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "Who was the original host of classic gameshow Blankety Blank?",
+        "answer": "Terry Wogan",
+        "hint": "An Irish broadcaster"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "Aintree racecourse is located in which British city?",
+        "answer": "Liverpool",
+        "hint": "A city with two famous football clubs"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "Which alcoholic drink was once known as 'the Green Fairy'?",
+        "answer": "Absinthe",
+        "hint": "A green anise-flavoured spirit"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "Tim Brooke-Taylor, Graeme Garden, and Bill Oddie made up which TV comedy trio?",
+        "answer": "The Goodies",
+        "hint": "A 1970s British comedy trio"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "Jeremy Clarkson and James May are among the presenters of which popular BBC TV series?",
+        "answer": "Top Gear",
+        "hint": "A long-running BBC motoring show"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "Which country's army was defeated by the English at the Battle of Agincourt in 1415?",
+        "answer": "France",
+        "hint": "England's medieval enemy"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Which pioneering German electronic band released singles called 'Autobahn' and 'Tour de France'?",
+        "answer": "Kraftwerk",
+        "hint": "German pioneers of electronic music"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "In which American TV series did David Hasselhoff star opposite a talking car called K.I.T.T?",
+        "answer": "Knight Rider",
+        "hint": "A TV show with a talking car"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "In 1993, Nelson Mandela and F.W. de Klerk were jointly awarded which Nobel Prize?",
+        "answer": "Nobel Peace Prize",
+        "hint": "An award given for peace work"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Which traditional English tune is often said, erroneously, to have been written by King Henry VIII?",
+        "answer": "Greensleeves",
+        "hint": "An old English tune"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "Which continent does the river Nile flow through?",
+        "answer": "Africa",
+        "hint": "The second-largest continent"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "Perry is a drink made by fermenting which fruit?",
+        "answer": "Pears",
+        "hint": "The fruit used to make a cider-like drink"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "Which TV series featured the exploits of Napoleon Solo?",
+        "answer": "The Man From U.N.C.L.E.",
+        "hint": "A 1960s spy television series"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "In which ITV drama series did David Tennant star as DI Alec Hardy with Olivia Colman as DS Ellie Miller?",
+        "answer": "Broadchurch",
+        "hint": "A British coastal crime drama"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "The storming of the Bastille in 1789 was a notable incident in which revolution?",
+        "answer": "The French Revolution",
+        "hint": "The 1789 uprising"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Which influential indie band has members known as 'Mani' and 'Reni'?",
+        "answer": "The Stone Roses",
+        "hint": "A Manchester indie band"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "In which TV sitcom did Richard Briers play the self-sufficient Tom, opposite Felicity Kendal's Barbara?",
+        "answer": "The Good Life",
+        "hint": "A 1970s sitcom about self-sufficiency"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "Which Victorian doctor set up his first children's home in 1870 after seeing children sleeping rough in London's East End?",
+        "answer": "(Dr) Barnardo",
+        "hint": "A Victorian who founded children's homes"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "In 1976, which British composer, famous for many works including his 'War Requiem', became the first to be made a life peer?",
+        "answer": "Benjamin Britten",
+        "hint": "An English opera composer"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "What were the first names of the two sisters who were the main characters in the sitcom, 'Birds of a Feather'?",
+        "answer": "Sharon and Tracey",
+        "hint": "Two sisters in a sitcom"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "In which century did Samuel Pepys record the Great Fire of London and the Great Plague of London in his diary?",
+        "answer": "17th",
+        "hint": "The century of the Great Fire of London"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "The name of which member of the woodwind family comes from the Italian term meaning 'small flute'?",
+        "answer": "Piccolo",
+        "hint": "A small flute"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "Which imaginary line sits at zero degrees latitude and divides the earth's surface into northern and southern hemispheres?",
+        "answer": "The Equator",
+        "hint": "The line at zero latitude"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "Sambuca is a liqueur originating in which country?",
+        "answer": "Italy",
+        "hint": "The country of pasta and pizza"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "First broadcast in 1964, in which magical US sitcom did Elizabeth Montgomery star as Samantha Stephens?",
+        "answer": "Bewitched",
+        "hint": "A 1960s US sitcom with a witch"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "The Titanic was en route to which city when it sank in 1912?",
+        "answer": "New York",
+        "hint": "The Titanic's intended destination"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "The Irish dish colcannon is made primarily from cabbage and which other ingredient?",
+        "answer": "Potato(es)",
+        "hint": "A starchy root vegetable"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "Which fictional TV town had a milliner called Miss Lovelace and a Fire Chief called Captain Flack?",
+        "answer": "Trumpton",
+        "hint": "A stop-motion children's town"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Which former member of The Fugees went on to tell us of her 'Miseducation' in the title of her début solo album?",
+        "answer": "Lauryn Hill",
+        "hint": "A hip-hop and soul singer"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "What name is given to the reel that holds the cotton on a sewing machine?",
+        "answer": "Bobbin",
+        "hint": "A small reel for thread"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "What kind of creature is a mudskipper?",
+        "answer": "Fish",
+        "hint": "A gilled creature that swims"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "According to their respective songs, which precious gemstones are 'Forever' and 'A Girl's Best Friend'?",
+        "answer": "Diamonds",
+        "hint": "The hardest gemstone"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "When referring to vinyl records, what does the abbreviation 'rpm' mean?",
+        "answer": "Revolutions per minute",
+        "hint": "A measure of rotation speed"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "Barnacles, lobsters, and crayfish all belong to which predominantly-aquatic subphylum of arthropods?",
+        "answer": "Crustacea",
+        "hint": "A group of aquatic arthropods"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "What is the name of the drummer in the rock group Queen?",
+        "answer": "Roger Taylor",
+        "hint": "The drummer in Queen"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "What drives the turbines in a hydro-electric power station?",
+        "answer": "Water",
+        "hint": "The liquid used in hydro power"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "Native to Mexico and the south-western USA, the saguaro is a giant variety of which plant?",
+        "answer": "Cactus",
+        "hint": "A spiny desert plant"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Chanter and drone are parts of which wind instrument, mainly associated with Scotland?",
+        "answer": "Bagpipes",
+        "hint": "A Scottish wind instrument"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "The square bar codes that can be scanned with a mobile phone to open a web page are known by which two letters?",
+        "answer": "QR Codes",
+        "hint": "Square scannable codes"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "Which evergreen tree, often found in churchyards, was traditionally the source of wood used to make longbows?",
+        "answer": "Yew",
+        "hint": "An evergreen wood used for longbows"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "In 'Neighbours' what was the name of the youngest Robinson sibling, played by Kylie Flinker, Sasha Close and Melissa Bell?",
+        "answer": "Lucy Robinson",
+        "hint": "A Neighbours family's youngest daughter"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "Which British leader was commonly known as 'Old Ironsides'?",
+        "answer": "Oliver Cromwell",
+        "hint": "A Parliamentarian leader"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Guy Garvey is the leader of which Mercury Prize-winning Bury-based indie band?",
+        "answer": "Elbow",
+        "hint": "A Bury-based indie band"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "Mary Berry and Paul Hollywood are the judges in which TV cookery competition?",
+        "answer": "The Great British Bake Off",
+        "hint": "A TV baking contest"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "What is the name of the English Charter granted by King John in 1215?",
+        "answer": "Magna Carta",
+        "hint": "A 1215 English charter"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Which orchestral instrument is also known as a 'bull fiddle' when used in country music?",
+        "answer": "Double bass",
+        "hint": "A large stringed instrument"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "Which parts of the body are largely composed of dentine and enamel?",
+        "answer": "Teeth",
+        "hint": "What enamel covers"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "Which country is the musical 'Evita' set in?",
+        "answer": "Argentina",
+        "hint": "A South American country"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "The fluid measurement 'cc', is an abbreviation of what term?",
+        "answer": "Cubic Centimetre",
+        "hint": "A unit of volume"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "Which finger is known as your 'pinky' finger?",
+        "answer": "Little finger",
+        "hint": "The smallest finger"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "In which Tim Rice and Andrew Lloyd Webber musical does the song 'Any Dream Will Do' feature?",
+        "answer": "Joseph and the Amazing Technicolor Dreamcoat",
+        "hint": "A musical with a colourful coat"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "Which type of building stone is mainly composed of calcium carbonate?",
+        "answer": "Limestone",
+        "hint": "A sedimentary rock"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "In the human body, a full set of adult teeth has how many canines?",
+        "answer": "Four",
+        "hint": "A small even number"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "What item of clothing follows 'H.M.S.' in the title of a Gilbert and Sullivan operetta?",
+        "answer": "Pinafore",
+        "hint": "A sleeveless apron-like garment"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "Which precious metal takes its name from the Spanish word for 'silver'?",
+        "answer": "Platinum",
+        "hint": "A precious metal, symbol Pt"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "Which bodily fluid is produced by the mouth and helps with the digestion of food?",
+        "answer": "Saliva",
+        "hint": "Spit"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "In the title of the Shakespeare play, where were the 'Merry Wives' from?",
+        "answer": "Windsor",
+        "hint": "A town with a royal castle"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "What is measured on the Kelvin and Rankine scales?",
+        "answer": "Temperature",
+        "hint": "What a thermometer measures"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Which Canadian easy listening singer has had UK hits with 'Haven't Met You Yet' and 'Home'?",
+        "answer": "Michael Bublé",
+        "hint": "A Canadian crooner"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "In mobile communications and computing terminology, what does the letter 'G' of '3G' or '4G' stand for?",
+        "answer": "Generation",
+        "hint": "What the G in 4G stands for"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "Created in 1931, the shape of which animal appears in chalk on the Dunstable Downs, south of Whipsnade Zoo?",
+        "answer": "Lion",
+        "hint": "A big cat"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "According to the title of Beyoncé's 2011 single, who 'Run the World'?",
+        "answer": "Girls",
+        "hint": "The opposite of boys"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "In 1975 Paul Allen co-founded the Microsoft Corporation with which other American computer programmer and entrepreneur?",
+        "answer": "Bill Gates",
+        "hint": "A co-founder of Microsoft"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "Often used to treat heart conditions, the drug digitalis is obtained from the dried leaves of which woodland plant?",
+        "answer": "Foxglove",
+        "hint": "A tall plant with bell-shaped flowers"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Frank Sinatra, Sammy Davis Jr. and Dean Martin were the three core members of which 1950's entertainment group?",
+        "answer": "The Rat Pack",
+        "hint": "A 1950s Vegas entertainment group"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "In printing, the abbreviation 'dpi' stands for 'dots per...' what?",
+        "answer": "Inch",
+        "hint": "A small unit of length"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "The extinct bird, the dodo, was native to which island in the Indian Ocean?",
+        "answer": "Mauritius",
+        "hint": "An Indian Ocean island"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "By what name is singer and songwriter Gordon Sumner more commonly known?",
+        "answer": "Sting",
+        "hint": "A Police frontman"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "What is the more common name for a polygraph test?",
+        "answer": "Lie detector (test)",
+        "hint": "A machine said to spot untruths"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "Which short-legged breed of dog gets its name from the Welsh for 'dwarf dog'?",
+        "answer": "Corgi",
+        "hint": "A Queen's favourite dog breed"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "To which section of the orchestra do cymbals belong?",
+        "answer": "Percussion",
+        "hint": "The hammered section of an orchestra"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "In computing, what does the 'U' stand for in the abbreviation, USB?",
+        "answer": "Universal",
+        "hint": "Meaning worldwide, the U in USB"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "'Brock' is an old English name for which British mammal?",
+        "answer": "Badger",
+        "hint": "A black-and-white striped mammal"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Which Kylie Minogue song begins with the words, 'In my imagination, there is no complication'?",
+        "answer": "I Should Be So Lucky",
+        "hint": "An early Kylie Minogue hit"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "On a standard UK computer keyboard, which is the only vowel that is NOT on the top row of letters?",
+        "answer": "A",
+        "hint": "The vowel not on the keyboard's top row"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "The ring-tailed lemur is indigenous to which island in the Indian Ocean?",
+        "answer": "Madagascar",
+        "hint": "An island off Africa"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "Halitosis is another name for which common medical condition?",
+        "answer": "Bad breath",
+        "hint": "An embarrassing mouth odour"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "Which hugely successful British stand-up comedian has had tours called 'Glorious', 'Dress to Kill' and 'Stripped'?",
+        "answer": "Eddie Izzard",
+        "hint": "A surreal British comedian"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "In medical scanning, what does the 'I' stand for in the abbreviation 'MRI'?",
+        "answer": "Imaging",
+        "hint": "What the I in MRI stands for"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "What part of the body is examined using an ophthalmoscope?",
+        "answer": "Eye(s)",
+        "hint": "What an ophthalmoscope examines"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "'Love Never Dies' is the follow-up story to which Andrew Lloyd Webber musical?",
+        "answer": "The Phantom of the Opera",
+        "hint": "A Lloyd Webber musical"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "What single word describes a solution with a pH value between eight and fourteen?",
+        "answer": "Alkali",
+        "hint": "The opposite of acidic"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "What gender are individuals born with the sex chromosomes 'XY'?",
+        "answer": "Male",
+        "hint": "The sex with XY chromosomes"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "Which 'Harry Potter' actor appeared on stage naked in a 2007 West End production of 'Equus'?",
+        "answer": "Daniel Radcliffe",
+        "hint": "A Harry Potter star"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "Which Swiss psychologist gave his name to a famous 'inkblot test'?",
+        "answer": "Rorschach",
+        "hint": "A Swiss psychologist with an inkblot test"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "When referring to a particular phase of sleep, the letters 'R.E.M.' stand for 'Rapid eye...' what?",
+        "answer": "Movement(s)",
+        "hint": "What the M in REM stands for"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "Riff Raff and Frank-N-Furter are major characters in which musical?",
+        "answer": "The Rocky Horror Show",
+        "hint": "A cult musical with a transvestite"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "In science, the study of the nervous system is known by what name?",
+        "answer": "Neurology",
+        "hint": "The study of the nervous system"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "In the human body, which fluid transports oxygen and nutrients to the cells and carries away carbon dioxide?",
+        "answer": "Blood",
+        "hint": "The red fluid in your veins"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "Who wrote the plays 'Hay Fever' and 'Blithe Spirit'?",
+        "answer": "Noel Coward",
+        "hint": "A British playwright and wit"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "The abbreviation 'LED' stands for 'light-emitting...' what?",
+        "answer": "Diode",
+        "hint": "The D in LED"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "The more common name for the disease Rubella is German ... what?",
+        "answer": "German Measles",
+        "hint": "A mild viral illness"
+    },
+    {
+        "category": "Media",
+        "type": "straight",
+        "question": "In 2013, who became the first solo female presenter of Radio 1's Official Chart show?",
+        "answer": "Jameela Jamil",
+        "hint": "A British radio presenter"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "Which neurologist and founder of psychoanalysis introduced the theory of the 'Oedipus Complex'?",
+        "answer": "Sigmund Freud",
+        "hint": "The father of psychoanalysis"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "What was the first name of Tarzan's female companion in the novels by Edgar Rice-Burroughs?",
+        "answer": "Jane",
+        "hint": "A common girl's name"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "In which country was the Volvo car company founded in 1927?",
+        "answer": "Sweden",
+        "hint": "A Scandinavian country"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "What is the home venue of Scotland's national football team called?",
+        "answer": "Hampden Park",
+        "hint": "A Glasgow stadium"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "'The Girl Who Played with Fire' and 'The Girl Who Kicked the Hornets' Nest' are sequels to which Stieg Larsson novel?",
+        "answer": "The Girl with the Dragon Tattoo",
+        "hint": "A Swedish crime novel"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "Which car company manufactured the Silver Ghost?",
+        "answer": "Rolls Royce",
+        "hint": "A luxury British car maker"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "The Pebble Beach Golf Links course is located in which country?",
+        "answer": "USA",
+        "hint": "The United States"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Ron Weasley and Hermione Granger are friends and classmates of which famous fictional title character?",
+        "answer": "Harry Potter",
+        "hint": "A boy wizard"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "If an ordinary sailing boat has a single hull, how many does a catamaran have?",
+        "answer": "Two",
+        "hint": "A pair"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "Copse corner, Stowe corner and Woodcote corner are all features at which British Grand Prix circuit?",
+        "answer": "Silverstone",
+        "hint": "A British motor-racing circuit"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Which children's character, created by JM Barrie, is also known as 'The Boy Who Wouldn't Grow Up'?",
+        "answer": "Peter Pan",
+        "hint": "A boy who never grows up"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "In 1928 the 'Flying Scotsman' train made its first non-stop journey from London to which Scottish city?",
+        "answer": "Edinburgh",
+        "hint": "The Scottish capital"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "In which sport would you use techniques such as a 'half nelson' and 'near side cradle'?",
+        "answer": "Wrestling",
+        "hint": "A grappling combat sport"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "'The Mysterious Affair at Styles' first introduced which Belgian detective?",
+        "answer": "Poirot",
+        "hint": "A Belgian detective with a moustache"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "In which decade did Concorde cease operations?",
+        "answer": "2000s",
+        "hint": "The decade the supersonic jet stopped flying"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "Since 1994, the finish line of the London Marathon has been on which thoroughfare?",
+        "answer": "The Mall",
+        "hint": "A road leading to Buckingham Palace"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Mowgli, Baloo and Shere Khan feature in which story collection by Rudyard Kipling?",
+        "answer": "The Jungle Book",
+        "hint": "A Kipling story collection"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "Which division of German car manufacturer Daimler makes the Smart car?",
+        "answer": "Mercedes-Benz",
+        "hint": "A German car maker"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "Petanque is an alternative name for which French ball game?",
+        "answer": "Boules",
+        "hint": "A French ball game"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "What is the tallest land animal in the world?",
+        "answer": "Giraffe",
+        "hint": "The tallest land animal"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "In 'The Simpsons', which character owns the Springfield Nuclear Power Plant?",
+        "answer": "Mr Burns",
+        "hint": "A miserly nuclear-plant owner"
+    },
+    {
+        "category": "Royalty",
+        "type": "straight",
+        "question": "King Harald the Fifth has ruled over which Scandinavian country since 1991?",
+        "answer": "Norway",
+        "hint": "A Nordic country of fjords"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "Which group of African mammals lives in a unit known as a 'pride'?",
+        "answer": "Lions",
+        "hint": "Big cats living in prides"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "What is the surname of Lois, Peter and Stewie, in the TV series 'Family Guy'?",
+        "answer": "Griffin",
+        "hint": "A mythical creature, and a TV family name"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "In the term 'GPS', used in satellite navigation, what does the letter 'G' stand for?",
+        "answer": "Global",
+        "hint": "Worldwide, the G in GPS"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "The leaves of which plant are commonly used as an antidote to nettle stings?",
+        "answer": "Dock (leaves)",
+        "hint": "A broad-leafed plant that soothes stings"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "Which classic comedy character was played by Warren Mitchell in the sitcom 'Til Death Us Do Part'?",
+        "answer": "Alf Garnett",
+        "hint": "A bigoted sitcom character"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "In computing, what does the 'L' stand for in the abbreviation HTML?",
+        "answer": "Language",
+        "hint": "The L in HTML"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "What is the world's largest flightless bird?",
+        "answer": "Ostrich",
+        "hint": "The world's largest bird"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "Who plays DI Jack Frost in the long-running detective series, 'A Touch of Frost'?",
+        "answer": "David Jason",
+        "hint": "An actor also known as Del Boy"
+    },
+    {
+        "category": "Royalty",
+        "type": "straight",
+        "question": "Married for only six months, which German Princess was Henry the Eighth's fourth wife?",
+        "answer": "Anne of Cleves",
+        "hint": "A German-born queen"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "Which amphibious rodent is well known for its construction of dams?",
+        "answer": "Beaver",
+        "hint": "A dam-building rodent"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "Who plays the title role in the BBC drama series, 'Sherlock'?",
+        "answer": "Benedict Cumberbatch",
+        "hint": "A British actor with a distinctive name"
+    },
+    {
+        "category": "Royalty",
+        "type": "straight",
+        "question": "Which Duke lives at Chatsworth House in Derbyshire?",
+        "answer": "The Duke of Devonshire",
+        "hint": "A peer whose home is Chatsworth"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "First appearing in 1982, what type of animal was the 'Blue Peter' pet, George?",
+        "answer": "Tortoise",
+        "hint": "A slow shelled reptile"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "Miranda Hart plays nurse 'Chummy' Browne in which hit BBC drama series?",
+        "answer": "Call the Midwife",
+        "hint": "A BBC period drama about nurses"
+    },
+    {
+        "category": "Royalty",
+        "type": "straight",
+        "question": "How many of Queen Elizabeth the Second's children were born AFTER she came to the throne?",
+        "answer": "Two",
+        "hint": "How many of her children came after the throne"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Complete the title of the John Le Carré novel, 'Tinker Tailor Soldier...' what?",
+        "answer": "Spy",
+        "hint": "The last word of a Le Carre title"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "How many engines did the Hawker-Siddeley Trident plane have?",
+        "answer": "Three",
+        "hint": "The number of engines"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "Which Premier League football club signed Spanish player Jesus Navas for a reported £15 million in June 2013?",
+        "answer": "Manchester City",
+        "hint": "The Manchester club in sky blue"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "The adjective 'lactic' refers to foods derived from which dairy product?",
+        "answer": "Milk",
+        "hint": "The dairy product in cheese"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "In which 1990 film did Gary and Martin Kemp portray East End gangsters, Ronnie and Reggie?",
+        "answer": "The Krays",
+        "hint": "A 1990 film about gangster twins"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "What is the most populous city on the North Island of New Zealand?",
+        "answer": "Auckland",
+        "hint": "A city on New Zealand's North Island"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "At the Battle of Trafalgar, the British naval fleet fought under which admiral?",
+        "answer": "Nelson",
+        "hint": "A famous naval admiral"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "In the human body, the windpipe is known by what medical name?",
+        "answer": "Trachea",
+        "hint": "The windpipe"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "Which term, for a style of decorative handwriting, is thought to come from the Greek words for beauty and writing?",
+        "answer": "Calligraphy",
+        "hint": "Decorative handwriting"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "Known together as the 'Savoy Operas', 'The Mikado', 'The Yeomen of the Guard' and 'The Gondoliers' were written by which duo?",
+        "answer": "Gilbert and Sullivan",
+        "hint": "A famous operetta-writing duo"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "The female of which water bird is known as a pen?",
+        "answer": "Swan",
+        "hint": "A graceful water bird"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "The capital of which South American country is served by Simon Bolivar airport?",
+        "answer": "Venezuela",
+        "hint": "A South American country"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "The theatre genre of 'commedia dell'arte' originated in which country?",
+        "answer": "Italy",
+        "hint": "The homeland of opera"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "Boston, Yorkshire and Airedale are different breeds of which dog?",
+        "answer": "Terrier",
+        "hint": "A type of dog"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "Eurostar trains travel from St. Pancras station in London to which station in Paris?",
+        "answer": "Gare du Nord",
+        "hint": "A Paris railway station"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "What is the occupation of classic children's TV characters Pugh, Pugh, Barney McGrew, Cuthbert, Dibble and Grub?",
+        "answer": "Firemen",
+        "hint": "They put out fires"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "Which military leader famously crossed the Alps with a regiment of elephants?",
+        "answer": "Hannibal",
+        "hint": "A Carthaginian general"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Formed in Los Angeles in 1981, which heavy rock band features drummer Lars Ulrich?",
+        "answer": "Metallica",
+        "hint": "A heavy metal band"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "Red-bellied is a variety of which razor-toothed carnivorous fish from South America?",
+        "answer": "Piranha",
+        "hint": "A razor-toothed South American fish"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "'The Carrie Diaries' is a prequel to which television series based on a book by Candace Bushnell?",
+        "answer": "Sex and the City",
+        "hint": "A New York-set series"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "Suspension, cantilever and clapper are all types of what structure?",
+        "answer": "Bridge(s)",
+        "hint": "A structure spanning a gap"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "What was the first name of the famous Dutch painter, Van Gogh?",
+        "answer": "Vincent",
+        "hint": "The artist's first name"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "What part of a garment can be 'Peter Pan', 'sailor' or 'Mandarin'?",
+        "answer": "Collar",
+        "hint": "The part of a garment around the neck"
+    },
+    {
+        "category": "Film",
+        "type": "straight",
+        "question": "Which Canadian heartthrob played Noah Calhoun in the 2004 rom com 'The Notebook'?",
+        "answer": "Ryan Gosling",
+        "hint": "A Canadian film actor"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "On UK roads, what shape is a 'give way' sign?",
+        "answer": "Triangular",
+        "hint": "A three-sided shape"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Set largely in Afghanistan, what is the title of Khaled Hosseini's 2003 bestselling début novel?",
+        "answer": "The Kite Runner",
+        "hint": "A novel set in Afghanistan"
+    },
+    {
+        "category": "Mythology",
+        "type": "straight",
+        "question": "Which creature in Greek mythology grew two more heads in place of each one that was cut off?",
+        "answer": "Hydra",
+        "hint": "A many-headed monster"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "On which court does the Wimbledon Men's Singles final take place?",
+        "answer": "Centre (Court)",
+        "hint": "The main Wimbledon court"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "Which noble gas takes its name from the Greek word for 'sun'?",
+        "answer": "Helium",
+        "hint": "A light, noble gas"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "Which Italian fashion brand is famous for its 'United Colors' advertising campaign?",
+        "answer": "Benetton",
+        "hint": "An Italian clothing brand"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "Gleneagles, Turnberry and Carnoustie are all famous locations for playing which sport?",
+        "answer": "Golf",
+        "hint": "A sport with clubs and holes"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "What is the most common name given to the process of heating milk to kill off harmful organisms, so increasing safety?",
+        "answer": "Pasteurisation",
+        "hint": "A heating process named after a Frenchman"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "What strong, soft, lustrous fibre is produced by the larvae of certain moths that feed upon mulberry leaves?",
+        "answer": "Silk",
+        "hint": "A fine fibre from moth larvae"
+    },
+    {
+        "category": "Geography",
+        "type": "straight",
+        "question": "What is the official language of Austria?",
+        "answer": "German",
+        "hint": "The language of Austria"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "What word means a selection of small fish fried in batter, usually eaten as a starter?",
+        "answer": "Whitebait",
+        "hint": "Tiny fried fish"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "Which children's TV presenter plays the characters Mr Tumble and Arthur Sleep?",
+        "answer": "Justin Fletcher",
+        "hint": "A children's TV presenter, aka Mr Tumble"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Which fictional bear lives in the Hundred Acre Wood?",
+        "answer": "Winnie-the-Pooh",
+        "hint": "A honey-loving bear"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "Concorde was built jointly between Britain and which other country?",
+        "answer": "France",
+        "hint": "Concorde's co-builder"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "Which rugby union team is based at the Twickenham Stoop stadium?",
+        "answer": "Harlequin F.C.",
+        "hint": "A rugby club with a theatrical name"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Mr. Fitzwilliam Darcy is a major character in which Jane Austen novel?",
+        "answer": "Pride and Prejudice",
+        "hint": "A Jane Austen novel"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "Which London tube line is represented by the colour red?",
+        "answer": "Central (line)",
+        "hint": "A London tube line"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "The Leeds Rugby League team shares its name with which large mammal?",
+        "answer": "Rhino",
+        "hint": "A large horned mammal"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "Solar panels use energy from which source to generate electricity?",
+        "answer": "The Sun",
+        "hint": "Our nearest star"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "In golf, what name is given to a score of one shot under par?",
+        "answer": "Birdie",
+        "hint": "A golf term, also a little bird"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "Which playwright, a contemporary of Shakespeare, wrote 'The Jew of Malta' and 'Doctor Faustus'?",
+        "answer": "Christopher Marlowe",
+        "hint": "A contemporary of Shakespeare"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "Which mathematical tool is used for measuring and to draw straight lines?",
+        "answer": "A ruler",
+        "hint": "A straight measuring tool"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "Which London football club plays its home games at Selhurst Park?",
+        "answer": "Crystal Palace",
+        "hint": "A South London football club"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "The play 'A Midsummer Night's Dream' is set in and around which city?",
+        "answer": "Athens",
+        "hint": "The Greek capital"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "Sheet, ball and forked are all types of which weather phenomenon?",
+        "answer": "Lightning",
+        "hint": "A flash during a storm"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "In martial arts, what colour belt is usually worn by beginners?",
+        "answer": "White",
+        "hint": "The colour of a beginner's belt"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "Which German dramatist wrote 'The Threepenny Opera' and 'The Caucasian Chalk Circle'?",
+        "answer": "Bertolt Brecht",
+        "hint": "A German playwright"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "What name is given to the important number that begins 3.14?",
+        "answer": "Pi",
+        "hint": "A mathematical constant"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "Britain's Heather Watson is a famous name in which sport?",
+        "answer": "Tennis",
+        "hint": "A racket sport"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "In the title of the Shakespeare play, where was Pericles the 'Prince' of?",
+        "answer": "Tyre",
+        "hint": "An ancient Phoenician city"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "A labradoodle is a cross between a labrador and which other breed of dog?",
+        "answer": "Poodle",
+        "hint": "A curly-haired dog"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "Which reality TV show is famously narrated by Geordie, Marcus Bentley?",
+        "answer": "Big Brother",
+        "hint": "A reality show"
+    },
+    {
+        "category": "Royalty",
+        "type": "straight",
+        "question": "Which Royal won the title of 'BBC Sports Personality of the Year' in 1971?",
+        "answer": "Princess Anne",
+        "hint": "A royal who competed in eventing"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "Which gemstone is naturally produced in oysters and other bivalve molluscs?",
+        "answer": "Pearls",
+        "hint": "Gemstones from oysters"
+    },
+    {
+        "category": "TV",
+        "type": "straight",
+        "question": "Which comedian plays Mark Corrigan in 'Peep Show'?",
+        "answer": "David Mitchell",
+        "hint": "A British comedy actor"
+    },
+    {
+        "category": "Royalty",
+        "type": "straight",
+        "question": "Which public school was attended by Prince Philip and his three sons?",
+        "answer": "Gordonstoun",
+        "hint": "A Scottish public school"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "What common name is given to the pattern of black and white stripes on product packaging, which is scanned at the checkout?",
+        "answer": "Barcode",
+        "hint": "Stripes scanned at a till"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "In 2012, which pop group made history as the first UK group to debut at Number One on the US album chart?",
+        "answer": "One Direction",
+        "hint": "A boy band"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "Commonly used in Middle-Eastern cuisine, tahini is a thick paste made mainly from what seeds?",
+        "answer": "Sesame seeds",
+        "hint": "Tiny seeds on a burger bun"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "Which word can mean an infectious agent and a harmful computer program?",
+        "answer": "Virus",
+        "hint": "A germ, or a malicious program"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Paul Weller was the lead singer of which group before forming The Style Council?",
+        "answer": "The Jam",
+        "hint": "A mod revival band"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "The names of the Italian dish Chicken Cacciatore, and the French dish Chicken Chasseur, both translate into English as what?",
+        "answer": "Hunter's chicken",
+        "hint": "A dish named after a huntsman"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "What does the letter 'N' stand for in the common computing acronym, 'LAN'?",
+        "answer": "Network",
+        "hint": "A connected group of computers"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Which Austrian composer created the piece 'Eine Kleine Nachtmusik'?",
+        "answer": "Mozart",
+        "hint": "A prodigious Austrian composer"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "The name of which spicy Indian soup comes from the Tamil for 'pepper water'?",
+        "answer": "Mulligatawny",
+        "hint": "A peppery Indian soup"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "Which word can mean a robot or a smartphone operating system?",
+        "answer": "Android",
+        "hint": "A robot, or a phone operating system"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "The Stratocaster is a model of electric guitar manufactured by which company?",
+        "answer": "Fender",
+        "hint": "A guitar maker"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "Along with sugar and wine, what is the primary ingredient of the Italian dessert 'zabaglione'?",
+        "answer": "Eggs",
+        "hint": "The main ingredient of custard"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "Which metallic element has the chemical symbol 'Zn'?",
+        "answer": "Zinc",
+        "hint": "A metal, symbol Zn"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "American Olympic sprinter Florence Griffith-Joyner was best known by what nickname?",
+        "answer": "Flo Jo",
+        "hint": "A sprinter's nickname"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "Often considered his masterpiece, what is the title of Georges Bizet's 1875 opera about a fiery gypsy?",
+        "answer": "Carmen",
+        "hint": "An opera about a fiery gypsy"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "What name is given to the part of an incandescent light bulb that glows when electricity is passed through it?",
+        "answer": "Filament",
+        "hint": "The glowing wire in a bulb"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "How often do the Commonwealth Games take place?",
+        "answer": "Every four years",
+        "hint": "Like the Olympics"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "In opera, what name is given to the dialogue that the music is set to?",
+        "answer": "Libretto",
+        "hint": "The words an opera is sung to"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "Nobel Prize-winning scientist Albert Einstein was born in what country?",
+        "answer": "Germany",
+        "hint": "The physicist's birthplace"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "In 2001, Gavin Henson made his international rugby union debut for which country?",
+        "answer": "Wales",
+        "hint": "Part of the UK with a dragon flag"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "Which musical includes the songs 'Everything's Coming up Roses' and 'Let Me Entertain You'?",
+        "answer": "Gypsy",
+        "hint": "A musical about a stage mother"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "Which precious metal has the chemical symbol 'Pt'?",
+        "answer": "Platinum",
+        "hint": "A precious metal, symbol Pt"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "In snooker, how many points is the yellow ball worth?",
+        "answer": "Two",
+        "hint": "The points for the yellow ball"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "In which Oscar Wilde play does the character of Lady Bracknell appear?",
+        "answer": "The Importance of Being Earnest",
+        "hint": "A Wilde comedy"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "By what common name is Nitrous Oxide better known?",
+        "answer": "Laughing Gas",
+        "hint": "A dental anaesthetic"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "Which Welsh city's football team is traditionally nicknamed 'The Bluebirds'?",
+        "answer": "Cardiff",
+        "hint": "The Welsh capital"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "Which composer called his only opera 'Fidelio'?",
+        "answer": "(Ludwig van) Beethoven",
+        "hint": "A deaf German composer"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "Which liquid metal is known as quicksilver?",
+        "answer": "Mercury",
+        "hint": "A liquid metal, symbol Hg"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "How many points is a try worth in Rugby League?",
+        "answer": "Four (points)",
+        "hint": "A small even number"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "What is the title of the '80s musical written by Tim Rice, featuring music by ABBA's Benny and Bjorn?",
+        "answer": "Chess",
+        "hint": "A board game, and an 80s musical"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "Which word, an abbreviation of the term 'picture elements', describes the component parts of a digital image?",
+        "answer": "Pixels",
+        "hint": "Small dots in a digital image"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Which American artist had a hit in 2012 with 'We Are Never Ever Getting Back Together'?",
+        "answer": "Taylor Swift",
+        "hint": "A US singer"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "Lollo rosso is a variety of which vegetable?",
+        "answer": "Lettuce",
+        "hint": "A salad leaf"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "OLED, LCD, and plasma are all types of which common item of home entertainment technology?",
+        "answer": "Television",
+        "hint": "A screen in the lounge"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Which UK dance music group had UK Number Ones with 'Firestarter' and 'Breathe'?",
+        "answer": "The Prodigy",
+        "hint": "An electronic dance group"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "Ramen is a noodle dish that came to Japan from which country?",
+        "answer": "China",
+        "hint": "A huge Asian country"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "What was the name of the BBC's teletext service, which was switched off in 2012, after 38 years?",
+        "answer": "Ceefax",
+        "hint": "A BBC text service"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Which pop star's real name is Stefani Germanotta?",
+        "answer": "Lady Gaga",
+        "hint": "A pop star with a stage name"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "Amontillado is a variety of which alcoholic drink?",
+        "answer": "Sherry",
+        "hint": "A fortified wine from Spain"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "Which free-to-air digital television platform service launched in the UK in October 2002?",
+        "answer": "Freeview",
+        "hint": "A UK digital TV service"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Which British DJ also goes by the name of Norman Cook?",
+        "answer": "FatBoy Slim",
+        "hint": "A big-beat DJ"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "The name of which creamy blue cheese translates from the Italian for 'sweet milk'?",
+        "answer": "Dolcelatte",
+        "hint": "A soft Italian blue cheese"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "On a standard UK computer keyboard, what are the letters 'CTRL' short for?",
+        "answer": "Control",
+        "hint": "The meaning of CTRL"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "The bassoon belongs to which section of the orchestra?",
+        "answer": "Woodwind",
+        "hint": "The orchestral section with flutes and reeds"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "The yogurt-based drink, lassi, originates from which continent?",
+        "answer": "Asia",
+        "hint": "The continent of India"
+    },
+    {
+        "category": "Technology",
+        "type": "straight",
+        "question": "On a standard UK computer keyboard, which letter would you find immediately to the right of the letter 'E'?",
+        "answer": "R",
+        "hint": "A letter next to E on the keyboard"
+    },
+    {
+        "category": "Music",
+        "type": "straight",
+        "question": "Which female jazz singer was nicknamed 'Lady Day'?",
+        "answer": "Billie Holiday",
+        "hint": "A jazz singer nicknamed Lady Day"
+    },
+    {
+        "category": "Food & Drink",
+        "type": "straight",
+        "question": "Which berry is the principal flavouring ingredient in Gin?",
+        "answer": "Juniper",
+        "hint": "A berry used to flavour gin"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "What name is given to the seating area on the lowest level of a theatre, closest to the stage?",
+        "answer": "Stalls",
+        "hint": "The ground-level theatre seats"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "An amoeba is a microscopic organism made up of how many cells?",
+        "answer": "One",
+        "hint": "A single cell"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "Which model of Ford car gets its name from the Spanish word for 'party'?",
+        "answer": "(Ford) Fiesta",
+        "hint": "A small Ford car"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "Which musical features the song, 'Food, Glorious Food'?",
+        "answer": "Oliver!",
+        "hint": "A musical about an orphan"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "Stargazer, Tiger and Madonna are varieties of which flower?",
+        "answer": "Lily",
+        "hint": "A bulb flower"
+    },
+    {
+        "category": "Hobbies",
+        "type": "straight",
+        "question": "In total, how many pieces are on the board at the start of a game of backgammon?",
+        "answer": "30",
+        "hint": "All the checkers in a game"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "Guy Fawkes Night is traditionally celebrated in which month of the Year?",
+        "answer": "November",
+        "hint": "The month of fireworks"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "Tinnitus is a medical condition that usually affects which part of the body?",
+        "answer": "Ears",
+        "hint": "What ringing in the head affects"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "English artist, George Stubbs, is best remembered for his paintings of which sporting animals?",
+        "answer": "Horses",
+        "hint": "The animals Stubbs painted"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "Who famously said \"That's one small step for a man; one giant leap for mankind\", as he set foot on the moon?",
+        "answer": "Neil Armstrong",
+        "hint": "The first man on the moon"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "In the human body, anaemia is usually caused by a deficiency of which metal?",
+        "answer": "Iron",
+        "hint": "A metal found in the blood"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "Which artist, famous for his 'action painting' style, numbered many of his paintings instead of naming them?",
+        "answer": "Jackson Pollock",
+        "hint": "An abstract drip painter"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "'Silly mid on' and 'silly mid off' are fielding positions in which sport?",
+        "answer": "Cricket",
+        "hint": "A bat-and-ball sport"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "What name is given to a straight line that runs from the centre of a circle to its circumference?",
+        "answer": "Radius",
+        "hint": "Half of a circle's diameter"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "Romeo Beckham made his modelling debut in the 2013 spring/summer collection for which fashion label?",
+        "answer": "Burberry",
+        "hint": "A British fashion label"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "In which sport do you 'check-out' with a bullseye or a double to finish?",
+        "answer": "Darts",
+        "hint": "A pub game with flights and a bullseye"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "Trigonometry is the branch of mathematics dealing with what shapes?",
+        "answer": "Triangles",
+        "hint": "Three-sided shapes"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "Which American rapper co-founded the fashion label 'Rocawear'?",
+        "answer": "Jay-Z",
+        "hint": "An American rapper"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "How many different track-and-field events make up a decathlon?",
+        "answer": "Ten",
+        "hint": "The number of events"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "Devised in 1805, what does the Beaufort Scale measure?",
+        "answer": "Wind",
+        "hint": "What the Beaufort scale measures"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "Sarah Blakely is the founder of which body shaping underwear company?",
+        "answer": "Spanx",
+        "hint": "A shapewear brand"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "'Ping-pong' is an informal name for which sport?",
+        "answer": "Table Tennis",
+        "hint": "An indoor racket sport"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "Which metallic element has the chemical symbol 'Fe'?",
+        "answer": "Iron",
+        "hint": "A metal, symbol Fe"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "Which famous football club was managed by Ron Atkinson between 1981 and 1986?",
+        "answer": "Manchester United",
+        "hint": "A red Manchester club"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "Atlantis, Columbia, and Endeavour were all examples of which space vehicle?",
+        "answer": "Space Shuttle",
+        "hint": "A reusable spacecraft"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Which of Roger Hargreaves' 'Mr. Men' characters wears his bowler hat upside down?",
+        "answer": "Mr. Topsy Turvy",
+        "hint": "A Mr Men character"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "'Otoplasty' is a plastic surgery procedure performed on which part of the body?",
+        "answer": "Ear(s)",
+        "hint": "What otoplasty reshapes"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "On a ship, what is the opposite of starboard?",
+        "answer": "Port",
+        "hint": "The left side of a ship"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Which British author wrote 'White Teeth' and won the Orange Prize for Fiction in 2006 for her novel, 'On Beauty'?",
+        "answer": "Zadie Smith",
+        "hint": "A British novelist"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "In the human body, the carotid arteries supply blood to which part of the body?",
+        "answer": "Head",
+        "hint": "The body part the carotid arteries supply"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "The Cockney character of Eliza Doolittle appears in which musical?",
+        "answer": "My Fair Lady",
+        "hint": "A musical about Eliza Doolittle"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "Thought to have originated in Japan, what name is given to several colourful breeds of domesticated common carp?",
+        "answer": "Koi",
+        "hint": "Ornamental carp"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "Which Italian sportscar manufacturer makes the Diablo and Gallardo models?",
+        "answer": "Lamborghini",
+        "hint": "An Italian supercar maker"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "First opened in 1599, which London theatre is most associated with the plays of William Shakespeare?",
+        "answer": "The Globe",
+        "hint": "A reconstruction of a Shakespearean theatre"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "Which group of Scottish islands is famous for its dwarf ponies?",
+        "answer": "Shetland (Islands)",
+        "hint": "Scottish islands with small ponies"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "Which American car manufacturer is the original maker of the Corvette?",
+        "answer": "Chevrolet",
+        "hint": "An American car maker"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "In the title of a Shakespeare play, which Italian city is the 'Merchant' from?",
+        "answer": "Venice",
+        "hint": "An Italian canal city"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "What name is given to the art of cutting trees and bushes into ornamental shapes?",
+        "answer": "Topiary",
+        "hint": "Clipping bushes into shapes"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "What part of a boat's navigation equipment would be placed in a binnacle?",
+        "answer": "Compass",
+        "hint": "A navigation device kept in a binnacle"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "Introduced by London Transport in 1956, the 'Routemaster' is an iconic model of what vehicle?",
+        "answer": "Bus",
+        "hint": "A Routemaster is one"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Which bear, famous for wearing a blue duffle coat, was created by Michael Bond?",
+        "answer": "Paddington Bear",
+        "hint": "A bear from Peru"
+    },
+    {
+        "category": "Mythology",
+        "type": "straight",
+        "question": "In the original Greek myths, which island did the Minotaur live on?",
+        "answer": "Crete",
+        "hint": "A Greek island"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "The device used to moor a boat or ship to the bottom of the sea or river is known by what name?",
+        "answer": "Anchor",
+        "hint": "It holds a ship in place"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "How many girls were in Enid Blyton's 'The Famous Five'?",
+        "answer": "Two",
+        "hint": "How many girls in the Five"
+    },
+    {
+        "category": "Mythology",
+        "type": "straight",
+        "question": "In Greek mythology, who was represented as the messenger of the gods?",
+        "answer": "Hermes",
+        "hint": "A Greek god with winged sandals"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "According to popular legend, which 11th-century noblewoman rode naked through the streets of Coventry?",
+        "answer": "Lady Godiva",
+        "hint": "A legend of Coventry"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "In the human body, what name is given to the smallest and thinnest blood vessels?",
+        "answer": "Capillaries",
+        "hint": "The tiniest blood vessels"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "Which gallery has branches in London, Liverpool and St. Ives?",
+        "answer": "Tate",
+        "hint": "A UK art gallery"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "Which Scandinavian warriors first plundered the British Isles in the eighth century?",
+        "answer": "Vikings",
+        "hint": "Norse raiders"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "In the human body, which organs lie within the pleural cavity?",
+        "answer": "Lungs",
+        "hint": "Organs in the pleural cavity"
+    },
+    {
+        "category": "Mythology",
+        "type": "straight",
+        "question": "Who is the Roman counterpart of Aphrodite, the Greek goddess of love and beauty?",
+        "answer": "Venus",
+        "hint": "The Roman goddess of love"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "The character of Wishee Washee traditionally appears in which pantomime?",
+        "answer": "Aladdin",
+        "hint": "A pantomime with a lamp"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "Which animals are known as the 'Ships of the Desert'?",
+        "answer": "Camels",
+        "hint": "Desert animals with humps"
+    },
+    {
+        "category": "Hobbies",
+        "type": "straight",
+        "question": "In which strategic, life simulation video game series can the player create a virtual world and the people in it?",
+        "answer": "The Sims",
+        "hint": "A life simulation game"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "In which sport might a Lonsdale Belt be awarded?",
+        "answer": "Boxing",
+        "hint": "A Lonsdale Belt is awarded here"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "In a current standard UK electrical plug, what colour is the live wire?",
+        "answer": "Brown",
+        "hint": "The colour of the live wire"
+    },
+    {
+        "category": "Media",
+        "type": "straight",
+        "question": "'The Lancet' is a magazine published by and for members of which profession?",
+        "answer": "Medicine",
+        "hint": "The profession of The Lancet readers"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "How many people traditionally play a pantomime horse?",
+        "answer": "Two",
+        "hint": "The number in a pantomime horse"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "If a male peafowl is a peacock, what is a female peafowl called?",
+        "answer": "Peahen",
+        "hint": "The female of a peacock"
+    },
+    {
+        "category": "Hobbies",
+        "type": "straight",
+        "question": "Campanology is the ancient art of making music using what?",
+        "answer": "Bells",
+        "hint": "What campanology uses"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "Who is the most senior official on the pitch during a football match?",
+        "answer": "Referee",
+        "hint": "The man in black on a football pitch"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "What is measured in decibels and phons?",
+        "answer": "Sound",
+        "hint": "Measured in decibels and phons"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "'Titfer' is a slang term for what item of clothing?",
+        "answer": "Hat",
+        "hint": "What titfer shortens"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "Which well-known figure in legend and traditional pantomime served several terms as Lord Mayor of London?",
+        "answer": "Dick Whittington",
+        "hint": "A pantomime mayor"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "Which part of your body can be affected by astigmatism?",
+        "answer": "Eye",
+        "hint": "What astigmatism affects"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "The artist Canaletto is most famous for his paintings of which Italian city?",
+        "answer": "Venice",
+        "hint": "The city of canals"
+    },
+    {
+        "category": "History",
+        "type": "straight",
+        "question": "In which year did World War One begin?",
+        "answer": "1914",
+        "hint": "The year World War One started"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "What is the largest artery in the human body?",
+        "answer": "Aorta",
+        "hint": "The body's largest artery"
+    },
+    {
+        "category": "Art",
+        "type": "straight",
+        "question": "The 1970s hit 'Matchstalk Men and Matchstalk Cats and Dogs' was a tribute to which British painter?",
+        "answer": "L.S. Lowry",
+        "hint": "A painter of matchstalk figures"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "Used in World War Two, what kind of vehicle were the mosquito, the spitfire and the hurricane?",
+        "answer": "Aeroplane(s)",
+        "hint": "Aircraft flown in World War Two"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "Which famous children's author wrote 'Danny the Champion of the World'?",
+        "answer": "Roald Dahl",
+        "hint": "A children's author"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "In which organ of the human body would you find Alveoli and Bronchioles?",
+        "answer": "Lungs",
+        "hint": "Where the bronchioles are"
+    },
+    {
+        "category": "Transport",
+        "type": "straight",
+        "question": "What name is given to a bicycle made for two?",
+        "answer": "Tandem (bicycle)",
+        "hint": "A bike built for two"
+    },
+    {
+        "category": "Literature",
+        "type": "straight",
+        "question": "'Gangsta Granny' and 'Billionaire Boy' are children's books by which comedian and author?",
+        "answer": "David Walliams",
+        "hint": "A comedian and children's author"
+    },
+    {
+        "category": "Human Body",
+        "type": "straight",
+        "question": "In the human body, by what more common name is the carpus known?",
+        "answer": "Wrist",
+        "hint": "Where the carpus is"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "Short mat, crown green, and tenpin are all varieties of what sport?",
+        "answer": "Bowling",
+        "hint": "A sport with balls and pins"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "In 1945, Alexander Fleming received the Nobel Prize for Physiology or Medicine, for his discovery of what?",
+        "answer": "Penicillin",
+        "hint": "The first antibiotic"
+    },
+    {
+        "category": "Media",
+        "type": "straight",
+        "question": "Which American talk show host partnered with Discovery Communications to create the channel, 'OWN'?",
+        "answer": "Oprah Winfrey",
+        "hint": "A US talk show host"
+    },
+    {
+        "category": "Theatre",
+        "type": "straight",
+        "question": "In which pantomime do the characters of Buttons and Baron Hardup traditionally appear?",
+        "answer": "Cinderella",
+        "hint": "A pantomime with a glass slipper"
+    },
+    {
+        "category": "Nature",
+        "type": "straight",
+        "question": "'Lightning bug' is another name for which insect that has the ability to emit phosphorescent light?",
+        "answer": "Firefly",
+        "hint": "A glowing insect"
+    },
+    {
+        "category": "Hobbies",
+        "type": "straight",
+        "question": "Granny, sheepshank, and half-hitch are all types of what?",
+        "answer": "Knots",
+        "hint": "Rope fastenings"
+    },
+    {
+        "category": "Sport",
+        "type": "straight",
+        "question": "In which competitive sport would you perform a fishtail or dolphin kick?",
+        "answer": "Swimming",
+        "hint": "A water sport"
+    },
+    {
+        "category": "Science",
+        "type": "straight",
+        "question": "In physics, what is the name of the positively charged central part of an atom, composed of protons and neutrons?",
+        "answer": "Nucleus",
+        "hint": "The centre of an atom"
+    },
+    {
+        "category": "Fashion",
+        "type": "straight",
+        "question": "Which German designer became the creative director of fashion house, Chanel, in 1983?",
+        "answer": "Karl Lagerfeld",
+        "hint": "A designer with white hair and dark glasses"
     }
 ]

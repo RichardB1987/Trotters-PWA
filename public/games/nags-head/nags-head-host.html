@@ -803,23 +803,42 @@
         let startTurnLockInterval = null;
         let startTurnLocked = false;
 
+        // Proper Fisher-Yates shuffle: returns a NEW shuffled array and never mutates
+        // the array passed in, so allQuestions always keeps its original order.
         function shuffle(array) {
-            for (let i = array.length - 1; i > 0; i--) {
+            const out = array.slice();
+            for (let i = out.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
-                [array[i], array[j]] = [array[j], array[i]];
+                const t = out[i]; out[i] = out[j]; out[j] = t;
             }
-            return array;
+            return out;
         }
 
-        // A question is not repeated until every question has been asked
-        function resetCardPool() { deck = []; deckPos = 0; }
+        // Build a freshly shuffled copy of every question for the current game. Each
+        // question appears exactly once in the deck, so nothing repeats until the whole
+        // deck has been dealt.
+        function buildDeck() {
+            deck = shuffle(allQuestions);
+            deckPos = 0;
+        }
+
+        // A new game starts here: throw away the current deck and deal a brand-new
+        // shuffled one. (If the questions are still loading, the deck is built on the
+        // first deal instead, so a slow network can never leave the game stuck.)
+        function resetCardPool() {
+            if (allQuestions.length) buildDeck();
+            else { deck = []; deckPos = 0; }
+        }
+
+        // Deal the next question. Each card is dealt at most once per pass; if the deck
+        // runs out (only possible in a very long game), it is reshuffled automatically.
         function dealQuestion() {
             if (!allQuestions.length) return null;
             if (deckPos >= deck.length) {
                 const last = deck.length ? deck[deck.length - 1] : null;
-                deck = shuffle(allQuestions.slice());
+                buildDeck();
+                // don't open the new pass with the card the last pass just ended on
                 if (deck.length > 1 && deck[0] === last) { const t = deck[0]; deck[0] = deck[1]; deck[1] = t; }
-                deckPos = 0;
             }
             return deck[deckPos++];
         }
