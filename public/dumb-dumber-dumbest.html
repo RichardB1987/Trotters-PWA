@@ -247,6 +247,22 @@
         .qrBox svg { width: 100%; height: auto; display: block; }
         .qrUrl { word-break: break-all; font-size: 0.85rem; margin-top: 0.6rem; }
         .qrHint { font-size: 0.85rem; margin: 0.3rem 0 0.8rem; }
+        /* House Rules modal */
+        .rulesPanel { max-width: 720px; text-align: left; }
+        .rulesPanel .panelTitle { text-align: center; }
+        .rulesBody { max-height: min(66vh, 620px); overflow-y: auto; overscroll-behavior: contain; padding-right: 0.3rem; }
+        .ruleSec { background: var(--cream2); border: 4px solid var(--orange); border-radius: 16px; padding: 0.6rem 0.9rem 0.7rem; margin-bottom: 0.7rem; }
+        .ruleSec:last-child { margin-bottom: 0; }
+        .ruleSec h3 {
+            display: inline-block; margin: 0 0 0.4rem; padding: 0.12rem 0.75rem; border-radius: 999px;
+            background: var(--orange); color: var(--cream); text-transform: uppercase;
+            font-size: clamp(0.95rem, 2.2vh, 1.25rem); box-shadow: 2px 3px 0 var(--ink);
+        }
+        .ruleSec p { margin: 0.2rem 0 0; }
+        .ruleSec ul { margin: 0.2rem 0 0; padding-left: 1.25rem; }
+        .ruleSec li { margin: 0.3rem 0; }
+        .rulesBody p, .rulesBody li { font-size: clamp(0.85rem, 1.9vh, 1rem); line-height: 1.35; }
+        .rulesBody b { color: #b01010; }
         /* Wide (desktop/landscape) host screens: the game screen fills the viewport and the
            ladder rows are sized by fitBoard() to whatever height is left, so the whole screen
            fits with no stray scrollbar. Narrow or very short viewports keep the scrolling layout. */
@@ -299,6 +315,7 @@
                 <button id="buzzBtn" class="smallBtn" type="button">Host Buzz</button>
                 <button id="finishBtn" class="smallBtn" type="button">Finish Game</button>
                 <button id="lobbyBtn" class="smallBtn" type="button">Lobby</button>
+                <button id="rulesBtn" class="smallBtn" type="button">Rules</button>
             </div>
         </div>
         <div class="board">
@@ -350,6 +367,47 @@
             <div id="qrUrl" class="qrUrl"></div>
             <p class="qrHint">Scan with a phone on the same Wi-Fi.</p>
             <button id="qrClose" class="bigBtn" type="button">Close</button>
+        </div>
+    </div>
+
+    <!-- RULES MODAL -->
+    <div id="rulesModal" class="overlay" hidden>
+        <div class="panel rulesPanel" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+            <h2 id="rulesTitle" class="panelTitle">House Rules</h2>
+            <div class="rulesBody">
+                <section class="ruleSec">
+                    <h3>Aim of the Game</h3>
+                    <p>Climb the IQ Ladder from <b>0 IQ (Dumbest)</b> to <b>200 IQ (Einstein)</b>. The first player to reach <b>200 IQ</b> &mdash; or whoever has the highest IQ when you hit <b>Finish Game</b> &mdash; wins, while the remaining players are categorised as <b>Dumb</b>, <b>Dumber</b>, and <b>Dumbest</b> based on their position on the scoreboard.</p>
+                </section>
+                <section class="ruleSec">
+                    <h3>Starting Line &amp; First Player</h3>
+                    <p>Everyone starts at the bottom on <b>0 IQ</b>. Toss a coin (or agree who goes first) to pick the starting player, then play moves <b>clockwise</b> around the group.</p>
+                </section>
+                <section class="ruleSec">
+                    <h3>Your Turn (2 Questions)</h3>
+                    <p>On your turn, you get two quick-fire questions, one at a time. Once the question finishes being read aloud, you have <b>6 seconds</b> to answer before the buzzer sounds.</p>
+                </section>
+                <section class="ruleSec">
+                    <h3>Stealing &amp; Scoring (&plusmn;10 IQ)</h3>
+                    <ul>
+                        <li><b>Pre-Reveal Steal:</b> Before the host presses <b>Reveal Answer</b>, an inactive player who thinks the active player is wrong, passes, or runs out of time must shout <b>"Steal!"</b>. The first inactive player to shout <b>"Steal!"</b> gets to give their answer.</li>
+                        <li><b>Right Answer:</b> <b>+10 IQ</b></li>
+                        <li><b>Wrong Answer / Pass / Out of Time:</b> <b>&minus;10 IQ</b> (floored at <b>0 IQ</b> &mdash; nobody goes into negative IQ)</li>
+                        <li><b>Equal Risk on Steals:</b> If a stealer is right and the active player is wrong, passes, or runs out of time, the stealer gets <b>+10 IQ</b> and the active player drops <b>&minus;10 IQ</b>. If a stealer is wrong, they also lose <b>&minus;10 IQ</b> (floored at <b>0 IQ</b>).</li>
+                    </ul>
+                </section>
+                <section class="ruleSec">
+                    <h3>Winning &amp; Final Rankings</h3>
+                    <ul>
+                        <li><b>First to 200 IQ:</b> Reaches <b>Einstein</b> status and wins immediately.</li>
+                        <li><b>Early Finish:</b> If ending via <b>Finish Game</b>, the highest IQ wins <b>Einstein</b> status (if tied for first, play a 1-question sudden-death tie-breaker).</li>
+                        <li><b>End-of-Game Titles:</b> Remaining players are categorised as <b>Dumb</b>, <b>Dumber</b>, and <b>Dumbest</b> according to where they sit on the IQ scoreboard.</li>
+                    </ul>
+                </section>
+            </div>
+            <div class="panelBtns">
+                <button id="rulesClose" class="bigBtn" type="button">Close</button>
+            </div>
         </div>
     </div>
 
@@ -639,6 +697,12 @@ $('qrBtn').addEventListener('click', function () {
 });
 $('qrClose').addEventListener('click', function () { $('qrModal').hidden = true; });
 $('qrModal').addEventListener('click', function (e) { if (e.target === $('qrModal')) $('qrModal').hidden = true; });
+/* House Rules modal: a pure show/hide toggle - it never touches the timer, the
+   Web Audio tick/buzz, speech synthesis or any round/score state, so a round can
+   carry on underneath while the rules are open. */
+$('rulesBtn').addEventListener('click', function () { $('rulesModal').hidden = false; });
+$('rulesClose').addEventListener('click', function () { $('rulesModal').hidden = true; });
+$('rulesModal').addEventListener('click', function (e) { if (e.target === $('rulesModal')) $('rulesModal').hidden = true; });
 /* ---------- Ladder + player bar ---------- */
 function buildLadder() {
     var html = '', i, n = RUNGS.length;
@@ -1033,7 +1097,7 @@ $('startBtn').addEventListener('click', function () {
     fitBoard(); updateLadder();
 });
 window.addEventListener('resize', function () { if (players.length) { fitBoard(); updateLadder(); } });
-document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('qrModal').hidden = true; });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { $('qrModal').hidden = true; $('rulesModal').hidden = true; } });
 renderLobby();
 fetch('dumb-dumber-questions.json').then(function (r) { return r.json(); }).then(function (list) {
     questions = (Array.isArray(list) ? list : []).filter(function (q) { return q && q.question && q.answer !== undefined; });
