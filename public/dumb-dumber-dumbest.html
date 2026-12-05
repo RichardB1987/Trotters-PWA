@@ -797,12 +797,90 @@ function playTimeUp() {
 function stopTimeUp() {
     try { timeUpAudio.pause(); timeUpAudio.currentTime = 0; } catch (e) { /* ignore */ }
 }
+/* ---------- Mechanical clock: a Web Audio tick/tock generated in the browser, so the
+   6-second countdown needs no extra .mp3 (the same procedural approach as heads-up.html).
+   One shared AudioContext is built lazily the first time the timer starts and kept for the
+   session; each tick is a short burst of band-passed white noise (the "clack") plus a subtle
+   sine body (the "thock"), run through a master gain and a compressor so it sits under the
+   spoken question/answer and the time-up buzzer. Ticks alternate and sharpen slightly in the
+   final two seconds (matching the page's own "low" urgency). ---------- */
+var tickAudio = null;      /* { ctx, master, noiseBuffer } once built */
+var tickAlternate = 0;     /* even = tick, odd = tock */
+var tickRunning = false;   /* true only while the countdown is actively running */
+function ensureTickAudio() {
+    if (tickAudio) return tickAudio;
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    try {
+        var ctx = new Ctx();
+        var len = Math.max(1, Math.floor(ctx.sampleRate * 0.09));
+        var buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+        var data = buffer.getChannelData(0), i;
+        for (i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4);
+        var master = ctx.createGain();
+        master.gain.value = 0.5;
+        var comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -22; comp.knee.value = 12; comp.ratio.value = 6;
+        comp.attack.value = 0.002; comp.release.value = 0.12;
+        master.connect(comp); comp.connect(ctx.destination);
+        tickAudio = { ctx: ctx, master: master, noiseBuffer: buffer };
+    } catch (e) {
+        tickAudio = null;   /* no Web Audio: the countdown simply stays silent */
+    }
+    return tickAudio;
+}
+function startTicking() {
+    tickRunning = true;
+    tickAlternate = 0;
+    var a = ensureTickAudio();
+    if (a && a.ctx.state === 'suspended') { try { a.ctx.resume(); } catch (e) { /* ignore */ } }
+}
+function stopTicking() { tickRunning = false; }
+function playTick(accent) {
+    if (!tickRunning) return;
+    var a = ensureTickAudio();
+    if (!a) return;
+    try {
+        var ctx = a.ctx;
+        if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) { /* ignore */ } }
+        var now = ctx.currentTime;
+        var isTock = (tickAlternate % 2) === 1;
+        tickAlternate++;
+        /* 1) Noise transient through a band-pass: the mechanical "clack". */
+        var src = ctx.createBufferSource();
+        src.buffer = a.noiseBuffer;
+        var bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = (isTock ? 2600 : 3600) + accent * 1300;
+        bp.Q.value = 1.2 + accent * 1.8;
+        var noiseGain = ctx.createGain();
+        var noisePeak = (isTock ? 0.5 : 0.72) * (0.85 + accent * 0.35);
+        noiseGain.gain.setValueAtTime(0.0001, now);
+        noiseGain.gain.exponentialRampToValueAtTime(noisePeak, now + 0.004);
+        noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+        src.connect(bp); bp.connect(noiseGain); noiseGain.connect(a.master);
+        src.start(now); src.stop(now + 0.12);
+        /* 2) Subtle sine body: a low "thock" that gives the tick its weight. */
+        var osc = ctx.createOscillator();
+        osc.type = 'sine';
+        var bodyFreq = (isTock ? 190 : 260) + accent * 40;
+        osc.frequency.setValueAtTime(bodyFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(bodyFreq * 0.72, now + 0.07);
+        var oscGain = ctx.createGain();
+        oscGain.gain.setValueAtTime(0.0001, now);
+        oscGain.gain.exponentialRampToValueAtTime((isTock ? 0.1 : 0.14) * (0.8 + accent * 0.4), now + 0.006);
+        oscGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+        osc.connect(oscGain); oscGain.connect(a.master);
+        osc.start(now); osc.stop(now + 0.13);
+    } catch (e) { /* a tick must never break the game */ }
+}
 function setTimerView(state) {
     var t = $('timer');
     t.className = 'timer ' + state;
 }
 function resetTimer() {
     stopTimeUp();          /* next question / new round / back to lobby: drop the old time-up sound */
+    stopTicking();         /* silence the clock too: a reset, new round or back-to-lobby ends the ticking */
     clearInterval(tInt); tInt = null; tLeft = 6;
     $('timerNum').textContent = '6'; $('timerMsg').innerHTML = '&nbsp;';
     $('tRing').style.transition = 'none'; $('tRing').style.strokeDashoffset = 0;
@@ -810,6 +888,7 @@ function resetTimer() {
 }
 function startTimer6() {
     clearInterval(tInt); tLeft = 6;
+    startTicking();        /* the question has been spoken: start the mechanical clock */
     $('timerNum').textContent = '6'; $('timerMsg').textContent = 'Go!';
     setTimerView('run');
     $('tRing').style.transition = 'none'; $('tRing').style.strokeDashoffset = 0;
@@ -821,7 +900,8 @@ function startTimer6() {
         $('timerNum').textContent = tLeft;
         $('tRing').style.strokeDashoffset = (CIRC * (6 - tLeft) / 6).toFixed(1);
         if (tLeft <= 2) $('timer').classList.add('low');
-        if (tLeft <= 0) { clearInterval(tInt); tInt = null; timeUp(); }
+        if (tLeft <= 0) { clearInterval(tInt); tInt = null; stopTicking(); timeUp(); }
+        else playTick(tLeft <= 2 ? 1 : 0);   /* one tick per second, sharper in the final two */
     }, 1000);
 }
 function timeUp() {
@@ -874,6 +954,7 @@ function revealQuestion() {
 function revealAnswer() {
     if (phase !== 'timing' && phase !== 'up' && phase !== 'speaking') return;
     stopSpeech();                       /* never overlap speech */
+    stopTicking();                      /* early reveal: silence the clock so no tick plays under the answer */
     clearInterval(tInt); tInt = null;
     if (phase === 'timing' || phase === 'speaking') { setTimerView('idle'); $('timerMsg').innerHTML = '&nbsp;'; }
     phase = 'answered';
