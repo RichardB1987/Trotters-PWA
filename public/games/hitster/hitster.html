@@ -705,9 +705,10 @@
             const grid = document.getElementById('yearsGrid');
             grid.innerHTML = '';
             
+            const currentYear = new Date().getFullYear();
             const years = [];
             while(years.length < 4) {
-                const randomYear = Math.floor(Math.random() * (2025 - 1970 + 1)) + 1970;
+                const randomYear = Math.floor(Math.random() * (currentYear - 1960 + 1)) + 1960;
                 if(!years.includes(randomYear)) years.push(randomYear);
             }
             years.sort((a, b) => a - b);
