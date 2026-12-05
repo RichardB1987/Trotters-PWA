@@ -40,6 +40,9 @@
       var player = pool.players[pool.next];
       pool.next = (pool.next + 1) % pool.players.length;
       player.volume = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.6;
+      /* If this pooled player previously failed to load (e.g. a service-worker hiccup mid-tap), reload it
+         so a later tap is not silently dropped - an errored <audio> never retries its own fetch. */
+      if (player.error) { try { player.load(); } catch (e) { /* ignore */ } }
       try { player.currentTime = 0; } catch (e) { /* not seekable yet - ignore */ }
       var played = player.play();
       if (played && typeof played.catch === 'function') played.catch(function () { /* blocked or interrupted - ignore */ });

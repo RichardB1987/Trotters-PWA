@@ -1,4 +1,4 @@
-const CACHE = 'trotters-shell-v3';
+const CACHE = 'trotters-shell-v4';
 const ASSETS = ['/', '/index.html', '/style.css', '/client.js', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -23,11 +23,13 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Range requests (an <audio>/<video> seeking or streaming a clip) and audio files
-  // are sent straight to the network. A 206 Partial Content response cannot be written
-  // to Cache Storage - doing so throws net::ERR_CACHE_OPERATION_NOT_SUPPORTED and can
-  // drop a sound mid-round - so we never try to cache them.
-  if (request.headers.has('range') || url.pathname.endsWith('.mp3')) {
+  // Range requests (an <audio>/<video> seeking or streaming a clip) and audio/media files are sent
+  // straight to the network with no caching. A 206 Partial Content response cannot be written to Cache
+  // Storage - doing so throws net::ERR_CACHE_OPERATION_NOT_SUPPORTED and can drop a sound mid-round -
+  // and a media request's Range header is not always visible here, so the file-extension check is the
+  // reliable guard. Covering every media extension (not just .mp3) keeps clips of any type safe.
+  const isMedia = /\.(mp3|m4a|wav|ogg|mp4|webm)$/i.test(url.pathname);
+  if (request.headers.has('range') || isMedia) {
     event.respondWith(fetch(request));
     return;
   }
@@ -35,13 +37,23 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(request)
       .then((response) => {
-        // Only ever cache a full, same-origin 200 response - never a 206 partial.
-        if (response.status === 200 && response.type === 'basic') {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put(request, copy));
+        // Only ever store a full, same-origin GET 200 - never a 206 partial. Best effort: a response
+        // that cannot be cached (storage blocked / tracking prevention) must never break the request.
+        if (request.method === 'GET' && response && response.status === 200 && response.type === 'basic') {
+          try {
+            const copy = response.clone();
+            caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
+          } catch (err) { /* ignore: a non-cacheable response is fine */ }
         }
         return response;
       })
-      .catch(() => caches.match(request).then((hit) => hit || caches.match('/index.html')))
+      .catch(() => {
+        // Network failed: fall back to a cached copy if there is one, else the app shell.
+        try {
+          return caches.match(request).then((hit) => hit || caches.match('/index.html'));
+        } catch (err) {
+          return fetch(request);
+        }
+      })
   );
 });

@@ -753,6 +753,11 @@
                 }
                 const audio = pool.players[pool.next];
                 pool.next = (pool.next + 1) % pool.players.length;
+                // If this pooled player is stuck in an error state (e.g. an earlier range request failed
+                // with net::ERR_CACHE_OPERATION_NOT_SUPPORTED), an errored <audio> never retries its own
+                // fetch, so it would stay silent forever. Calling load() re-fetches the clip so the next
+                // tap plays cleanly instead of reusing a dead player.
+                if (audio.error) { try { audio.load(); } catch (e) { /* ignore */ } }
                 audio.volume = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.6;
                 try { audio.currentTime = 0; } catch (e) { /* not seekable yet - ignore */ }
                 const played = audio.play();
