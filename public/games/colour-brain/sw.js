@@ -1,7 +1,7 @@
 /* Colour Brain service worker. Scope is this folder only, so it never touches other games.
    Network-first with a cache fallback (same style as the main sw.js). All paths are relative, so it
    works under a GitHub Pages subpath. Bump CACHE whenever a Colour Brain file changes. */
-const CACHE = 'colour-brain-v2';
+const CACHE = 'colour-brain-v3';
 const ASSETS = [
   './', './colour-brain.html', './hand.html', './cards.json', './cb-theme.css', './cb-common.js',
   './cb-art.js', './qr.js', './manifest.json', './icon.svg'
