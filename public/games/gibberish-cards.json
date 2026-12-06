@@ -2266,5 +2266,1133 @@
         "gibberish": "Mass turk hard",
         "answer": "Mastercard",
         "hint": "Red and yellow circles on a payment card"
+    },
+    {
+        "category": "Brands & Shops",
+        "gibberish": "Oooh bur dry vur",
+        "answer": "Uber Driver",
+        "hint": "Gig driver you book on a phone app"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Hint stun raw men",
+        "answer": "Instant ramen",
+        "hint": "Pot noodle you just add boiling water to"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Dock terse oar duhs",
+        "answer": "Doctors orders",
+        "hint": "What the GP tells you to do"
+    },
+    {
+        "category": "Kids",
+        "gibberish": "Oozer fray duff deep pig pad woof",
+        "answer": "Whos afraid of the big bad wolf",
+        "hint": "Huffing-and-puffing nursery-rhyme taunt"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Rye terse gramp",
+        "answer": "Writers cramp",
+        "hint": "Aching hand after too much note-taking"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Ace height force oar rise",
+        "answer": "A sight for sore eyes",
+        "hint": "Someone lovely to see after a while"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Ditch chews haze hum thin",
+        "answer": "Did you say something?",
+        "hint": "What you ask when you didn't catch it"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Bed chirp autumn doll her",
+        "answer": "Bet your bottom dollar",
+        "hint": "Be utterly certain"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Oar he oak hooky",
+        "answer": "Oreo cookie",
+        "hint": "Biscuit you twist, lick and dunk"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Srobe bury sink ream",
+        "answer": "Strawberries and cream",
+        "hint": "Wimbledon bowl of red fruit and cream"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Dark turf rank inns tyne",
+        "answer": "Dr Frankenstein",
+        "hint": "Mad scientist who builds a monster"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Dawn biafra eight duff deed arc",
+        "answer": "Dont be afraid of the dark",
+        "hint": "Bedtime reassurance to a scared child"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Sick steamy knits",
+        "answer": "Sixty minutes",
+        "hint": "Length of an hour, or a US news show"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Lawn hoarder",
+        "answer": "Law & order",
+        "hint": "Long-running US crime series about the police"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Lair fink gout lout",
+        "answer": "Laughing out loud",
+        "hint": "What LOL stands for"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Tock toothy and",
+        "answer": "Talk to the hand",
+        "hint": "Rude brush-off saying you're not listening"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Aim hilly hindu juan",
+        "answer": "A million to one",
+        "hint": "The odds on a hopeless outsider"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Tack seed rye fur",
+        "answer": "Taxi driver",
+        "hint": "Scorsese film with De Niro's Travis Bickle"
+    },
+    {
+        "category": "Grown-Ups",
+        "gibberish": "Drew thawed air",
+        "answer": "Truth or dare",
+        "hint": "Party game with a confession or a forfeit"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Pry damp ray chewed hiss",
+        "answer": "Pride and prejudice",
+        "hint": "Jane Austen novel with Mr Darcy"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Theme hum he reed urns",
+        "answer": "The mummy returns",
+        "hint": "Brendan Fraser sequel with a CGI Scorpion King"
+    },
+    {
+        "category": "Kids",
+        "gibberish": "Ands inure pans",
+        "answer": "Ants in your pants",
+        "hint": "Fidgety saying, and a cartoon series"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Dew wino hue",
+        "answer": "Do i know you",
+        "hint": "Awkward question to a familiar face"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Hell beau soft teat able",
+        "answer": "Elbows off the table",
+        "hint": "Table-manners telling-off from a parent"
+    },
+    {
+        "category": "Songs",
+        "gibberish": "Raid he owe wack tiff",
+        "answer": "Radioactive",
+        "hint": "Imagine Dragons arena anthem"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Up racked hick gulch oak",
+        "answer": "A practical joke",
+        "hint": "A prank played on someone"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Pa pie these hail herman",
+        "answer": "Popeye the sailor man",
+        "hint": "Spinach-eating cartoon sailor"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Eggs rave fish hun",
+        "answer": "X ray vision",
+        "hint": "Superhero power to see through walls"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "By chore dung",
+        "answer": "Bite your tongue",
+        "hint": "Stop yourself saying something"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Welk hum ohm",
+        "answer": "Welcome home",
+        "hint": "Doormat greeting for a returning traveller"
+    },
+    {
+        "category": "Kids",
+        "gibberish": "Noggin hock ooze their",
+        "answer": "Knock knock whos there",
+        "hint": "Joke that always starts at a door"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "High den tee teeth heft",
+        "answer": "Identity theft",
+        "hint": "Crime of stealing someone's personal details"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "When hurt ache saw",
+        "answer": "Winner takes all",
+        "hint": "No runner-up prize in sight"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Wish hood oven own",
+        "answer": "We should have known",
+        "hint": "Hindsight remark when a hunch was right"
+    },
+    {
+        "category": "Songs",
+        "gibberish": "Tote ali calypso thee art",
+        "answer": "Total eclipse of the heart",
+        "hint": "Bonnie Tyler power ballad"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Mack her owe knee inch hes",
+        "answer": "Macaroni and cheese",
+        "hint": "Orange cheese pasta, American comfort food"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Prey tee womb anne",
+        "answer": "Pretty woman",
+        "hint": "Julia Roberts rom-com with Richard Gere"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Poe lease deep heart mint",
+        "answer": "Police department",
+        "hint": "The local force and its HQ"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Dawned ease mi",
+        "answer": "Dont tease me",
+        "hint": "Stop winding me up"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Pay perk lips",
+        "answer": "Paper clips",
+        "hint": "Bent wire that holds sheets together"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Raw key row die scream",
+        "answer": "Rocky road ice cream",
+        "hint": "Chocolate ice cream with marshmallow and nuts"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Too niece oprah know",
+        "answer": "Tony soprano",
+        "hint": "Mob boss from The Sopranos"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "Knick hulk hid men",
+        "answer": "Nicole kidman",
+        "hint": "Australian Oscar-winning actress"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Use mel could",
+        "answer": "You smell good",
+        "hint": "Compliment about someone's perfume"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Ape hack awful eyes",
+        "answer": "A pack of lies",
+        "hint": "A whole load of untruths"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Lawn gopher do",
+        "answer": "Love overdue",
+        "hint": "Library pun: affection that's late back"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Won hunt dread hollers",
+        "answer": "One hundred dollars",
+        "hint": "A Benjamin in the States"
+    },
+    {
+        "category": "Kids",
+        "gibberish": "Poo seek hats",
+        "answer": "Pussycats",
+        "hint": "Cute word for pet moggies"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "Grist he gnaw aggie lair her",
+        "answer": "Christina Aguilera",
+        "hint": "Genie in a Bottle singer"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "You knee copper two needy",
+        "answer": "Unique opportunity",
+        "hint": "A one-off chance"
+    },
+    {
+        "category": "Places",
+        "gibberish": "Hugh knight teds dates",
+        "answer": "United states",
+        "hint": "Fifty-star country across the pond"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Hefty chew fit swear hit",
+        "answer": "If the shoe fits wear it",
+        "hint": "Accept a fair criticism"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "Elm hack fairs hun",
+        "answer": "Elle machpherson",
+        "hint": "Aussie supermodel nicknamed The Body"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "Run held ray gun",
+        "answer": "Ronald Reagan",
+        "hint": "US president and former Hollywood actor"
+    },
+    {
+        "category": "Songs",
+        "gibberish": "Hun fork kit table",
+        "answer": "Unforgettable",
+        "hint": "Nat King Cole standard"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Eggs cape for mal cat razz",
+        "answer": "Escape from Alcatraz",
+        "hint": "Clint Eastwood prison-break film"
+    },
+    {
+        "category": "Brands & Shops",
+        "gibberish": "Raw node mick dawn alt",
+        "answer": "Ronald McDonald",
+        "hint": "Burger chain's clown mascot"
+    },
+    {
+        "category": "Places",
+        "gibberish": "Huh vanna cue bah",
+        "answer": "Havana cuba",
+        "hint": "Cuban capital full of classic cars"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Mare reap hop inns",
+        "answer": "Mary poppins",
+        "hint": "Umbrella-flying nanny with a carpet bag"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "Bar brushed rise hand",
+        "answer": "Barbra Streisand",
+        "hint": "Funny Girl diva and Yentl star"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Freeze ham pulse",
+        "answer": "Free samples",
+        "hint": "Little tasters handed out in a supermarket"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Arrest mike ace",
+        "answer": "I rest my case",
+        "hint": "Lawyer's closing line"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "Pat tricks too ward",
+        "answer": "Patrick stewart",
+        "hint": "Star Trek captain and X-Men's Professor X"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Abe hold faye sly",
+        "answer": "A bold faced lie",
+        "hint": "An outright, shameless untruth"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Tempo might hung",
+        "answer": "Tip of my tongue",
+        "hint": "Word you can almost remember"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Knot joe geese",
+        "answer": "Nacho cheese",
+        "hint": "Orange dip for tortilla chips"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Hoover aimed raw cheer habit",
+        "answer": "Who framed roger rabbit",
+        "hint": "Toon-and-detective film with Jessica Rabbit"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Abe earth daze hoot",
+        "answer": "A birthday suit",
+        "hint": "Jokey phrase for being naked"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Oh firm hide head potty",
+        "answer": "Over my dead body",
+        "hint": "Absolutely not, never"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "Jar leash ian",
+        "answer": "Charlie sheen",
+        "hint": "Two and a Half Men actor"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "Eel is bath early",
+        "answer": "Elizabeth Hurley",
+        "hint": "British model and actress in Austin Powers"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "Her wreath of rank lynne",
+        "answer": "Aretha Franklin",
+        "hint": "Queen of Soul who sang Respect"
+    },
+    {
+        "category": "Places",
+        "gibberish": "You rode his knee",
+        "answer": "Euro Disney",
+        "hint": "Theme park just outside Paris"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Deal if are ants",
+        "answer": "Deliverance",
+        "hint": "1972 film with the famous banjo duel"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Faye teller track shun",
+        "answer": "Fatal Attraction",
+        "hint": "Bunny-boiler thriller with Glenn Close"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Eight hoop hay",
+        "answer": "A Toupee",
+        "hint": "Man's hairpiece that could blow off"
+    },
+    {
+        "category": "Brands & Shops",
+        "gibberish": "Fur chins ray chords",
+        "answer": "Virgin records",
+        "hint": "Record label founded by Richard Branson"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Ken yoke rack thick owed",
+        "answer": "Can you crack the code?",
+        "hint": "Challenge posed by a puzzle"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Arm this mar testin thuf hammy tea",
+        "answer": "Im the smartest in the family",
+        "hint": "Boast at a family quiz"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Stuh kinned drv ick",
+        "answer": "Stuck in traffic",
+        "hint": "Excuse for being late on the motorway"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Zit dubs trait",
+        "answer": "Sit up straight",
+        "hint": "Posture nag from a teacher"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Lah full amp",
+        "answer": "Lava lamp",
+        "hint": "Sixties novelty with blobs floating in it"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Gone step bay chin",
+        "answer": "Constipation",
+        "hint": "Struggling on the loo"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Pin dared hun dat",
+        "answer": "Been there done that",
+        "hint": "Seen it all before"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Dome hutch chin firm hey shun",
+        "answer": "Too much information",
+        "hint": "What TMI stands for"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Ha tock keeting conned hessed",
+        "answer": "Hotdog eating contest",
+        "hint": "Competitive scoffing on Coney Island"
+    },
+    {
+        "category": "Grown-Ups",
+        "gibberish": "Putt tin checked shins",
+        "answer": "Butt injections",
+        "hint": "Cosmetic jab for a fuller rear"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "At tis sin ray",
+        "answer": "Addison Rae",
+        "hint": "TikTok star turned pop singer"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Fun dizzy food paul",
+        "answer": "Fantasy football",
+        "hint": "Pick-a-team league where you never play"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Fetch heap perk her",
+        "answer": "Veggie burger",
+        "hint": "Meat-free patty in a bun"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Ah sigh he pole",
+        "answer": "Acai bowl",
+        "hint": "Purple berry smoothie bowl"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Ev few no hue no",
+        "answer": "If you know you know",
+        "hint": "What IYKYK stands for"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Pow hurk up pull",
+        "answer": "Power couple",
+        "hint": "Two high-flyers in a relationship"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Us noran dee nye et",
+        "answer": "I snore and deny it",
+        "hint": "Sleepy confession everyone makes"
+    },
+    {
+        "category": "Places",
+        "gibberish": "Ribber dems",
+        "answer": "River Thames",
+        "hint": "London's winding waterway"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Toad hull why pout",
+        "answer": "Total wipeout",
+        "hint": "Obstacle-course show with the big red balls"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Bear can",
+        "answer": "Bacon",
+        "hint": "Crispy rashers in a fry-up"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Eye mow for diss chit",
+        "answer": "Im over this shit",
+        "hint": "I've had quite enough of this"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Huh verb oar duh",
+        "answer": "Hoverboard",
+        "hint": "Back to the Future skateboard"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Bum kens pie slot day",
+        "answer": "Pumpkin spice latte",
+        "hint": "Autumn coffee cult favourite"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Ghetto four abe row can art",
+        "answer": "Get over a broken heart",
+        "hint": "Move on after heartbreak"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Comet he affair hearse",
+        "answer": "Comedy of errors",
+        "hint": "Shakespeare play, and a word for a farce"
+    },
+    {
+        "category": "Kids",
+        "gibberish": "Dream Mennen eight hub",
+        "answer": "Three men in a tub",
+        "hint": "Nursery rhyme: the butcher, the baker, the candlestick maker"
+    },
+    {
+        "category": "Songs",
+        "gibberish": "Haul weigh sewn mimi hind",
+        "answer": "Always on my mind",
+        "hint": "Willie Nelson and Elvis ballad"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Thesis sawn who tomb he",
+        "answer": "This is all new to me",
+        "hint": "I have never heard of it"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Yawn lee liv wons",
+        "answer": "You only live once",
+        "hint": "What YOLO stands for"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Ewe dew ewe",
+        "answer": "You do you",
+        "hint": "Be yourself, ignore the critics"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Throe ink she aid",
+        "answer": "Throwing shade",
+        "hint": "Subtly insulting someone"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Cape con hand care eon",
+        "answer": "Keep calm and carry on",
+        "hint": "Wartime poster motto on a mug"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Eid sleek ray vree pete",
+        "answer": "Eat sleep rave repeat",
+        "hint": "Dance-festival slogan on a T-shirt"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Hit thin ale on duh ed",
+        "answer": "Hit the nail on the head",
+        "hint": "Get it exactly right"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Rare tattoo wee",
+        "answer": "Ratatouille",
+        "hint": "French veg stew, and a Pixar rat chef"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Perth tay caique",
+        "answer": "Birthday cake",
+        "hint": "Sponge with candles on top"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Full lame in ought sheet toes",
+        "answer": "Flamin Cheetos",
+        "hint": "Spicy orange American crisps"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Tub buldge hunk jock lit koo key",
+        "answer": "Double chunk chocolate cookie",
+        "hint": "Big American choc-chip cookie"
+    },
+    {
+        "category": "Grown-Ups",
+        "gibberish": "A dull thing",
+        "answer": "Adulting",
+        "hint": "Doing your own washing and bills"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Sore hay nods ore hee",
+        "answer": "Sorry not sorry",
+        "hint": "Fake apology that means you're not"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Fine duh sea grit fur ace",
+        "answer": "Find the secret phrase",
+        "hint": "The aim of this very game"
+    },
+    {
+        "category": "Brands & Shops",
+        "gibberish": "Car reece piece sea whirled",
+        "answer": "Currys pc world",
+        "hint": "High-street electricals retailer"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Missed a weep hear eyes grim",
+        "answer": "Mr whippy ice cream",
+        "hint": "Soft-serve from a van that plays a chime"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Yuper lonker",
+        "answer": "You plonker",
+        "hint": "Del Boy's insult of choice"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Jew billies treat part he",
+        "answer": "Jubilee street party",
+        "hint": "Bunting and trestle tables for a royal celebration"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Saw core ray emm",
+        "answer": "Soccer am",
+        "hint": "Saturday-morning football show"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Abe autumn lip hit",
+        "answer": "A bottomless pit",
+        "hint": "Something you can never fill up"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Tea fig hide",
+        "answer": "Tv guide",
+        "hint": "Magazine listing what's on tonight"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Essay madder rough act",
+        "answer": "As a matter of fact",
+        "hint": "Actually, to be precise"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Hairy move her",
+        "answer": "Hair remover",
+        "hint": "Cream or wax for smooth legs"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Justice hymn pull reek west",
+        "answer": "Just a simple request",
+        "hint": "A small thing to ask"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Annex tin chunk hoard",
+        "answer": "An extension cord",
+        "hint": "Lead that reaches the far socket"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Owe pencil owe leap lease",
+        "answer": "Open slowly please",
+        "hint": "Plea printed on a birthday-card envelope"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Ann hymn pull spy",
+        "answer": "An impulse buy",
+        "hint": "Tat you grabbed at the till"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Third teeth or stay",
+        "answer": "Thirsty Thursday",
+        "hint": "Excuse for a midweek drink"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Real agents sip gulls",
+        "answer": "Relationship goals",
+        "hint": "What couplegoals is short for"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "Chewed bell ink ham",
+        "answer": "Jude Bellingham",
+        "hint": "England and Real Madrid midfielder"
+    },
+    {
+        "category": "Songs",
+        "gibberish": "Moe swun derph ort eye murder yeer",
+        "answer": "Most wonderful time of the year",
+        "hint": "Andy Williams Christmas classic"
+    },
+    {
+        "category": "Brands & Shops",
+        "gibberish": "Parkour rowe ban meel yon",
+        "answer": "Paco Rabanne One Million",
+        "hint": "Gold-bar bottle of men's aftershave"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Core hesh past ear",
+        "answer": "Cornish pasty",
+        "hint": "Crimped meat-and-potato pastry"
+    },
+    {
+        "category": "Grown-Ups",
+        "gibberish": "Brazzle e am bort left",
+        "answer": "Brazilian butt lift",
+        "hint": "Surgery using your own fat for a fuller rear"
+    },
+    {
+        "category": "Brands & Shops",
+        "gibberish": "Am i a zump rhyme",
+        "answer": "Amazon Prime",
+        "hint": "Fast delivery and streaming subscription"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Blackpoole din",
+        "answer": "Black pudding",
+        "hint": "Blood sausage in a full English"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Aim high huck li",
+        "answer": "Am i ugly",
+        "hint": "Awkward dating-app worry"
+    },
+    {
+        "category": "Songs",
+        "gibberish": "Tense seen one mayon",
+        "answer": "Dancing on my own",
+        "hint": "Robyn club ballad that Calum Scott also covered"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "She hit squeak",
+        "answer": "Schitt's Creek",
+        "hint": "Emmy-winning sitcom with the Rose family"
+    },
+    {
+        "category": "Songs",
+        "gibberish": "Jurras eggs bump",
+        "answer": "You're a sexbomb",
+        "hint": "Tom Jones hit"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Crap sun dim whore duns",
+        "answer": "Grab some Tim Hortons",
+        "hint": "Canadian coffee-and-doughnut chain"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Tub halk leak",
+        "answer": "Double click",
+        "hint": "Two quick mouse presses"
+    },
+    {
+        "category": "Songs",
+        "gibberish": "Kim memaw nuftur meat noid",
+        "answer": "Gimmie a man after midnight",
+        "hint": "ABBA hit begging for a man after midnight"
+    },
+    {
+        "category": "Grown-Ups",
+        "gibberish": "Argot a tire rear",
+        "answer": "I've got diarrhea",
+        "hint": "Emergency dash to the loo"
+    },
+    {
+        "category": "Grown-Ups",
+        "gibberish": "Enda chow her rabie",
+        "answer": "In the shower i pee",
+        "hint": "Secret that almost everyone has done"
+    },
+    {
+        "category": "Brands & Shops",
+        "gibberish": "Coo cheep hearse",
+        "answer": "Gucci purse",
+        "hint": "Designer bag with interlocking Gs"
+    },
+    {
+        "category": "Kids",
+        "gibberish": "Some helm eye harm bits",
+        "answer": "Smell my armpits",
+        "hint": "Gross sibling dare"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Pet earl eight dan ef fur",
+        "answer": "Better late than never",
+        "hint": "Consolation for a late arrival"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Duh yirth his full hat",
+        "answer": "The earth is flat",
+        "hint": "Weird conspiracy theory"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Stick heat off feep hooding",
+        "answer": "Sticky toffee pudding",
+        "hint": "British pud with a warm caramel sauce"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Chaff ark aches",
+        "answer": "Jaffa cakes",
+        "hint": "Orange-topped cake-or-biscuit debate"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Mare heed width chilled run",
+        "answer": "Marries with children",
+        "hint": "US sitcom with Al Bundy and his shoe shop"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "Hoe bra win free",
+        "answer": "Oprah Winfrey",
+        "hint": "Chat-show queen and OWN founder"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Ewe hardy juan form he",
+        "answer": "You are the one for me",
+        "hint": "Romantic declaration"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Barfs hope",
+        "answer": "Bar of soap",
+        "hint": "Slippery block in the bathroom"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Win airy meds alley",
+        "answer": "When harry met sally",
+        "hint": "Rom-com with the famous deli scene"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Nosh hun elsie cure itty",
+        "answer": "National security",
+        "hint": "What governments go to war over"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Hawk hidden us hide",
+        "answer": "All kidding aside",
+        "hint": "Right, now I'm being serious"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Damp oh rare each hob",
+        "answer": "Temporary job",
+        "hint": "Short-term work"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Ooze linus sit denny weigh",
+        "answer": "Whos line is it anyway",
+        "hint": "Improv comedy show"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Hemp yule lance high wren",
+        "answer": "Ambulance siren",
+        "hint": "Wailing sound of the emergency services"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Dawn by chore fink earn ails",
+        "answer": "Dont bite your fingernails",
+        "hint": "Nag about a nervous habit"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "Elf red itch caulk",
+        "answer": "Alfred Hitchcock",
+        "hint": "Master of Suspense director"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "Mel come eggs",
+        "answer": "Malcolm X",
+        "hint": "US civil-rights leader"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "May tricks reel owe dead",
+        "answer": "Matrix reloaded",
+        "hint": "Second Matrix film with Keanu Reeves"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Han dover theme honey",
+        "answer": "Hand over the money",
+        "hint": "Robber's demand"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Bigger scant beach who seers",
+        "answer": "Beggars can't be choosers",
+        "hint": "Take whatever you're given"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Fell edge eddie hit",
+        "answer": "Village idiot",
+        "hint": "Local clown of the parish"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "Elf fish coast hello",
+        "answer": "Elvis Costello",
+        "hint": "Olive-suited singer of Oliver's Army"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Ale of huff air",
+        "answer": "A love affair",
+        "hint": "A romance, often a secret one"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Wok aim aisle enema chews",
+        "answer": "Walk a mile in my shoes",
+        "hint": "See it from my point of view"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "Hemp heath reap layer",
+        "answer": "MP3 player",
+        "hint": "Old pocket gadget for your music"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Dye lem form herder",
+        "answer": "Dial M for murder",
+        "hint": "Hitchcock thriller built around a phone call"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Ray duh softy law stark",
+        "answer": "Raiders of the lost ark",
+        "hint": "Indiana Jones whip-cracking adventure"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Eggs marx despot",
+        "answer": "X marks the spot",
+        "hint": "Where the treasure map points"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "Dock terse ooze",
+        "answer": "Dr. Seuss",
+        "hint": "The Cat in the Hat author"
+    },
+    {
+        "category": "Songs",
+        "gibberish": "These hoop reams",
+        "answer": "The supremes",
+        "hint": "Motown trio behind Baby Love"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Lore ants offer abe year",
+        "answer": "Lawrence of arabia",
+        "hint": "Peter O'Toole desert epic"
+    },
+    {
+        "category": "Songs",
+        "gibberish": "Hit says mall whirled",
+        "answer": "Its a small world",
+        "hint": "Disney ride tune you cannot unhear"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Eyes tink",
+        "answer": "I stink",
+        "hint": "Honest post-gym admission"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "Shake key low kneel",
+        "answer": "Shaquille O'Neal",
+        "hint": "Giant NBA legend known as Shaq"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Weed mile hips",
+        "answer": "Read my lips",
+        "hint": "Listen very carefully to what I'm saying"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Sit chores height sigh",
+        "answer": "Set your sights high",
+        "hint": "Aim for the top"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Neigh verse sane heifer",
+        "answer": "Never say never",
+        "hint": "Never rule anything out"
     }
 ]
