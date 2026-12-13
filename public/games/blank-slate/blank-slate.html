@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blank Slate - Trotters Game Hub</title>
+    <script src="./qr.js"></script>
+    <style>
+        :root {
+            --slate: #3d4246;
+            --slate-dark: #2a2e31;
+            --slate-light: #5a6065;
+            --chalk: #f4f2ec;
+            --card: #fbfaf6;
+            --ink: #1b1d20;
+            --orange: #ff7a1a;
+            --yellow: #ffd23f;
+            --blue: #2f6fd1;
+            --green: #2e9b5b;
+            --muted: #6b7075;
+            --font: "Arial Rounded MT Bold", "Trebuchet MS", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            --hand: "Segoe Print", "Comic Sans MS", "Bradley Hand", var(--font);
+        }
+
+        * { box-sizing: border-box; }
+        html, body { margin: 0; min-height: 100%; }
+
+        body {
+            font-family: var(--font);
+            color: var(--chalk);
+            background-color: var(--slate-dark);
+            /* Slate texture drawn with gradients (no image files) */
+            background-image:
+                radial-gradient(ellipse 60% 40% at 20% 20%, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 70%),
+                radial-gradient(ellipse 50% 50% at 80% 75%, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0) 70%),
+                linear-gradient(160deg, #4a5053 0%, #3a3f42 45%, #2a2e31 100%);
+            background-attachment: fixed;
+        }
+
+        button { font-family: var(--font); cursor: pointer; touch-action: manipulation; }
+
+        .screen { display: none; }
+        .screen.active { display: flex; }
+
+        .logo {
+            margin: 0;
+            font-family: var(--hand);
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            line-height: 0.95;
+            color: var(--chalk);
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+        }
+        .logo .rule { display: block; width: 100%; height: 4px; margin-top: 4px; background: var(--orange); border-radius: 2px; }
+        .logo span { color: var(--orange); }
+
+        .big-btn {
+            font-size: 1.3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--ink);
+            background: var(--orange);
+            border: 4px solid var(--ink);
+            border-radius: 0.9rem;
+            box-shadow: 0 6px 0 var(--ink);
+            padding: 0.65rem 1.5rem;
+        }
+        .big-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
+        .big-btn:disabled { opacity: 0.5; cursor: default; }
+
+        .link-btn {
+            color: var(--ink);
+            font-weight: 800;
+            text-decoration: none;
+            background: var(--card);
+            border: 3px solid var(--ink);
+            border-radius: 0.7rem;
+            padding: 0.45rem 0.9rem;
+            font-size: 0.9rem;
+        }
+
+        /* ---------- Setup screen ---------- */
+        #setupScreen { min-height: 100vh; align-items: center; justify-content: center; padding: 1rem; }
+
+        .setup-card {
+            background: var(--card);
+            color: var(--ink);
+            border: 5px solid var(--ink);
+            border-radius: 1.4rem;
+            box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.45);
+            padding: 1.2rem 1.4rem;
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 190px;
+            gap: 1.4rem;
+        }
+        .setup-card .logo { color: var(--ink); text-shadow: none; }
+        .setup-card .logo span { color: var(--orange); }
+
+        .tagline { margin: 0.5rem 0 0.8rem; color: var(--muted); font-weight: 700; }
+
+        /* ---------- Game screen ---------- */
+        #gameScreen { flex-direction: column; min-height: 100vh; padding: 0.6rem 0.9rem 0.8rem; }
+
+        .topbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+        .topbar .logo { font-size: 1.5rem; justify-self: start; }
+        .topbar .logo .rule { height: 3px; }
+        .progress {
+            background: var(--chalk); color: var(--ink); border: 3px solid var(--ink); border-radius: 0.7rem;
+            padding: 0.2rem 0.8rem; font-weight: 900; font-size: 1rem; justify-self: center;
+        }
+        .tools { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; justify-self: end; }
+        .tool-btn {
+            background: var(--chalk); color: var(--ink); font-weight: 800; font-size: 0.9rem;
+            border: 3px solid var(--ink); border-radius: 0.7rem; padding: 0.4rem 0.8rem; min-height: 40px;
+            text-decoration: none; display: inline-flex; align-items: center;
+        }
+        .tool-btn:disabled { opacity: 0.45; cursor: default; }
+        .tool-btn.undo { background: var(--yellow); }
+
+        .board {
+            flex: 1;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(300px, 440px) minmax(0, 1fr);
+            grid-template-areas: "left centre right";
+            gap: 0.9rem;
+            height: calc(100vh - 4.6rem);
+            min-height: 520px;
+        }
+        .side { display: flex; flex-direction: column; justify-content: center; gap: 0.8rem; min-height: 0; max-height: 100%; }
+        .side.left { grid-area: left; }
+        .side.right { grid-area: right; }
+        .centre { grid-area: centre; display: flex; flex-direction: column; gap: 0.8rem; min-height: 0; }
+
+        /* Player score card: slate tile with a cream score strip (no cow art) */
+        .player-card {
+            position: relative;
+            display: flex; flex-direction: column; gap: 0.4rem;
+            background: var(--slate-light);
+            border: 4px solid var(--rim, var(--ink));
+            border-radius: 1rem;
+            padding: 0.5rem 0.6rem 0.6rem;
+            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+            color: var(--chalk);
+        }
+        .player-card.is-leader { box-shadow: 0 0 0 4px #fff3d6, 0 0 0 8px var(--orange), 0 0 28px 10px rgba(255, 122, 26, 0.8); }
+        .player-card.is-winner { box-shadow: 0 0 0 6px var(--yellow), 0 0 30px 10px rgba(255, 210, 63, 0.7); }
+        .player-card.is-leader .score-num { color: var(--orange); }
+
+        .p-head { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+        .p-rim {
+            flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+            border: 4px solid var(--rim); background: var(--rim, var(--chalk));
+        }
+        .p-name {
+            font-weight: 900; font-size: 1rem; min-width: 0; flex: 1;
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.45);
+        }
+        .p-score-wrap {
+            position: relative;
+            background: var(--card); color: var(--ink);
+            border: 3px solid var(--ink); border-radius: 0.7rem;
+            padding: 0.35rem 0.5rem 0.45rem;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none; -webkit-user-select: none;
+        }
+        .p-score-wrap .half-hint {
+            position: absolute; left: 0; right: 0; height: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 1.1rem; color: rgba(0, 0, 0, 0); pointer-events: none;
+        }
+        .p-score-wrap .half-hint.top { top: 0; }
+        .p-score-wrap .half-hint.bottom { bottom: 0; }
+        .p-score-wrap:hover .half-hint { color: rgba(0, 0, 0, 0.25); }
+        .score-num { display: block; text-align: center; font-family: var(--hand); font-size: 2.1rem; font-weight: 900; line-height: 1; color: var(--ink); }
+        .dots { display: grid; grid-template-columns: repeat(13, 1fr); gap: 2px; margin-top: 0.3rem; }
+        .dots i { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--ink); background: transparent; }
+        .dots i.on { background: var(--orange); }
+
+        .score-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rem; }
+        .score-btns button {
+            font-size: 0.8rem; font-weight: 900; padding: 0.25rem 0; min-height: 30px;
+            background: var(--chalk); color: var(--ink); border: 2px solid var(--ink); border-radius: 0.5rem;
+        }
+        .score-btns button.match { background: var(--yellow); }
+
+        .float-pop {
+            position: absolute; left: 50%; top: 40%; font-weight: 900; font-size: 1.6rem; color: var(--yellow);
+            text-shadow: 2px 2px 0 var(--ink); pointer-events: none; animation: floatUp 0.8s ease-out forwards; z-index: 5;
+        }
+        .float-pop.minus { color: #ff9a9a; }
+        @keyframes floatUp { 0% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -40px); } }
+
+
+        .count-row { display: flex; align-items: center; gap: 0.7rem; font-weight: 900; font-size: 1.1rem; margin-bottom: 0.7rem; }
+        .count-row b { font-size: 1.6rem; min-width: 1.6ch; text-align: center; }
+        .count-btn {
+            width: 44px; height: 44px; font-size: 1.6rem; font-weight: 900; line-height: 1;
+            background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); border-radius: 50%;
+        }
+        .count-btn:disabled { opacity: 0.4; cursor: default; }
+
+        .player-row { display: grid; grid-template-columns: 46px 1fr; gap: 0.6rem; align-items: center; margin-bottom: 0.45rem; }
+        .seat { width: 46px; height: 46px; border-radius: 50%; border: 4px solid var(--rim, var(--ink)); background: var(--rim, var(--chalk)); }
+        .name-input {
+            font-family: var(--font); font-size: 1.15rem; font-weight: 800; padding: 0.6rem 0.8rem;
+            color: var(--ink); background: #fff;
+            border: 3px solid var(--rim, var(--ink)); border-radius: 0.8rem; width: 100%; min-width: 0;
+        }
+        .name-input:focus { outline: 3px solid var(--orange); }
+        .setup-actions { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.9rem; }
+        .setup-side { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; }
+        .qr-box { background: #fff; border: 3px solid var(--ink); border-radius: 0.6rem; padding: 6px; width: 136px; height: 136px; }
+        .qr-box img, .qr-box canvas, .qr-box svg { width: 118px !important; height: 118px !important; display: block; }
+        .qr-caption { font-weight: 900; font-size: 0.9rem; }
+        .qr-url { font-size: 0.7rem; color: var(--muted); word-break: break-all; }
+
+        /* ---------- Cue card (dry-erase, cream with orange rim) ---------- */
+        .cue-card {
+            position: relative;
+            background: var(--card);
+            color: var(--ink);
+            border: 5px solid var(--orange);
+            border-radius: 1rem;
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35);
+            padding: 1.9rem 1.2rem 2.4rem;
+            min-height: 180px;
+            flex: 0 0 auto;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            cursor: pointer;
+            user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+        }
+        .cue-card:active { transform: scale(0.99); }
+        .cue-card .c-num { position: absolute; top: 0.5rem; right: 7.6rem; font-size: 0.72rem; font-weight: 900; color: var(--muted); }
+        .cue-card .c-side { position: absolute; top: 0.5rem; left: 0.8rem; font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+        .cue-text {
+            margin: 0;
+            font-family: var(--hand);
+            font-size: clamp(1.5rem, 3.4vw, 2.3rem);
+            font-weight: 900;
+            text-align: center;
+            line-height: 1.2;
+        }
+        .cue-text .blank { display: inline-block; min-width: 3.2ch; border-bottom: 4px solid var(--orange); margin: 0 0.15em; }
+        .cue-hint { position: absolute; left: 0; right: 0; bottom: 0.45rem; text-align: center; font-size: 0.75rem; font-weight: 800; color: var(--muted); pointer-events: none; }
+        .spin-badge {
+            position: absolute; top: -20px; right: -16px; z-index: 3;
+            background: var(--orange); color: var(--ink);
+            border: 4px solid var(--ink); border-radius: 0.8rem;
+            padding: 0.35rem 0.85rem; font-family: var(--hand); font-weight: 900; font-size: 1.35rem; line-height: 1;
+            letter-spacing: 0.04em; text-transform: uppercase;
+            box-shadow: 4px 4px 0 var(--ink);
+            transform: rotate(4deg);
+        }
+        .spin-badge[hidden] { display: none; }
+        .cue-prev {
+            position: absolute; left: 0.6rem; bottom: 0.45rem; width: 36px; height: 36px; border-radius: 50%;
+            border: 3px solid var(--ink); background: var(--chalk); color: var(--ink);
+            font-size: 1.3rem; font-weight: 900; line-height: 1; padding: 0;
+        }
+        .cue-prev:disabled { opacity: 0.4; }
+
+        /* ---------- Round Rule Generator (bottom-centre, replaces the pen) ---------- */
+        .rule-gen {
+            display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 0.45rem;
+            background: var(--slate-light);
+            border: 4px dashed rgba(255, 255, 255, 0.35);
+            border-radius: 1rem;
+            padding: 0.6rem 0.8rem;
+            text-align: center;
+            flex: 1 1 auto;
+            min-height: 260px;
+            --wheel-size: clamp(150px, calc(100vh - 520px), min(320px, 78vw));
+        }
+        .rule-gen.spun { border-style: solid; border-color: var(--ink); }
+        .rule-gen.spun.reveal { box-shadow: 0 0 0 4px var(--yellow), 0 0 26px 6px rgba(255, 210, 63, 0.45); }
+        .rule-gen.spinning .rule-name, .rule-gen.spinning .rule-desc { visibility: hidden; }
+        /* Large SPIN! badge replacing the old small label, styled like the cue card badge */
+        .gen-badge {
+            background: var(--orange); color: var(--ink);
+            border: 4px solid var(--ink); border-radius: 0.8rem;
+            padding: 0.5rem 1.25rem; font-family: var(--hand); font-weight: 900;
+            font-size: clamp(2rem, 5vh, 3rem); line-height: 1;
+            letter-spacing: 0.04em; text-transform: uppercase;
+            box-shadow: 4px 4px 0 var(--ink);
+            transform: rotate(4deg);
+            margin-bottom: 1.25rem;  /* keeps the badge clear of the yellow pointer above the wheel */
+        }
+        .wheel-wrap { position: relative; width: var(--wheel-size); height: var(--wheel-size); flex: 0 0 auto; }
+        .wheel-pointer {
+            position: absolute; left: 50%; top: -16px; z-index: 2; transform: translateX(-50%);
+            width: 0; height: 0;
+            border-left: 14px solid transparent; border-right: 14px solid transparent;
+            border-top: 26px solid var(--yellow);
+            filter: drop-shadow(0 3px 0 var(--ink));
+        }
+        .wheel {
+            width: 100%; height: 100%; border-radius: 50%;
+            border: 5px solid var(--ink);
+            /* Eight even slices (one per rule), cycling the game's colours. */
+            background: conic-gradient(
+                var(--orange) 0 12.5%,
+                var(--yellow) 0 25%,
+                var(--blue) 0 37.5%,
+                var(--green) 0 50%,
+                var(--orange) 0 62.5%,
+                var(--yellow) 0 75%,
+                var(--blue) 0 87.5%,
+                var(--green) 0
+            );
+            box-shadow: inset 0 0 0 8px var(--card);
+        }
+        @keyframes ruleReveal {
+            0% { transform: scale(0.6); opacity: 0; }
+            60% { transform: scale(1.12); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+        .rule-gen.reveal .rule-name { animation: ruleReveal 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+        /* Lower area: the active rule title + explanation, centred with even
+           breathing room below the wheel instead of crowding right under it. */
+        .rule-info {
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem;
+            width: 100%; min-height: 0;
+        }
+        .rule-name {
+            font-family: var(--hand);
+            font-weight: 900;
+            font-size: clamp(1.7rem, 3.9vh, 2.5rem);
+            line-height: 1.05;
+            color: var(--chalk);
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+            overflow-wrap: anywhere;
+        }
+        .rule-desc { font-size: clamp(1rem, 2.2vh, 1.3rem); font-weight: 800; color: rgba(255, 255, 255, 0.95); overflow-wrap: anywhere; }
+        .rule-gen.idle .wheel { background: var(--slate); border-color: rgba(255, 255, 255, 0.35); box-shadow: none; }
+        .rule-gen.idle .rule-name { color: rgba(255, 255, 255, 0.5); font-size: 1.1rem; }
+        .rule-gen.idle .rule-desc { display: none; }
+        .gen-btn {
+            font-size: 0.95rem; font-weight: 900; text-transform: uppercase;
+            color: var(--ink); background: var(--chalk);
+            border: 3px solid var(--ink); border-radius: 0.7rem;
+            padding: 0.35rem 0.9rem;
+        }
+        .gen-btn:disabled { opacity: 0.45; cursor: default; }
+
+        /* ---------- Modals ---------- */
+        .modal { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.65); z-index: 100; padding: 1rem; }
+        .modal.open { display: flex; }
+        .modal-card {
+            background: var(--card); color: var(--ink);
+            border: 5px solid var(--ink); border-radius: 1.2rem;
+            box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.4);
+            padding: 1.2rem 1.4rem; max-width: 460px; width: 100%;
+            max-height: 92vh; overflow-y: auto; text-align: center;
+        }
+        .modal-card h2 { margin: 0 0 0.6rem; text-transform: uppercase; }
+        .modal-card p, .modal-card li { text-align: left; line-height: 1.45; font-weight: 700; }
+        .modal-card ul { padding-left: 1.2rem; margin: 0 0 0.8rem; }
+        .modal-card .qr-large { display: inline-block; background: #fff; border: 3px solid var(--ink); padding: 10px; border-radius: 0.6rem; }
+        .modal-card .qr-url { font-size: 0.85rem; margin: 0.6rem 0 0.9rem; word-break: break-all; color: var(--muted); }
+        .modal-actions { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin-top: 0.6rem; }
+        .modal-actions .big-btn { font-size: 1.05rem; padding: 0.55rem 1.1rem; }
+        .winner-name { font-family: var(--hand); font-size: 2rem; font-weight: 900; color: var(--ink); text-align: center; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 900px) {
+            .setup-card { grid-template-columns: 1fr; }
+            .setup-side { flex-direction: row; justify-content: center; text-align: left; }
+            .board { grid-template-columns: 1fr 1fr; grid-template-areas: "centre centre" "left right"; height: auto; min-height: 0; }
+            .side { justify-content: flex-start; }
+        }
+        @media (max-width: 560px) {
+            .topbar .logo { font-size: 1.2rem; }
+            .player-card { padding: 0.4rem 0.45rem 0.5rem; }
+            .p-name { font-size: 0.85rem; }
+            .score-num { font-size: 1.6rem; }
+            .score-btns button { font-size: 0.7rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .rule-gen.reveal .rule-name { animation: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= SETUP ================= -->
+    <section class="screen active" id="setupScreen">
+        <div class="setup-card">
+            <div>
+                <h1 class="logo">Blank<span>Slate</span><i class="rule"></i></h1>
+                <p class="tagline">The game where minds think alike. Write the word that matches the herd!</p>
+                <div class="count-row">
+                    Players
+                    <button class="count-btn" type="button" id="minusBtn" aria-label="Fewer players">&minus;</button>
+                    <b id="countNum">4</b>
+                    <button class="count-btn" type="button" id="plusBtn" aria-label="More players">+</button>
+                    <span style="font-size:0.8rem;color:var(--muted);">(4&ndash;8)</span>
+                </div>
+                <div id="playerRows"></div>
+                <div class="setup-actions">
+                    <button class="big-btn" type="button" id="startBtn">Start Game</button>
+                    <a class="link-btn" href="/game-hub.html" id="setupHubLink">Back to Games Hub</a>
+                </div>
+            </div>
+            <div class="setup-side">
+                <div class="qr-box" id="setupQr"></div>
+                <div>
+                    <div class="qr-caption">Scan for your answer phone</div>
+                    <div class="qr-url" id="setupQrUrl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= GAME ================= -->
+    <section class="screen" id="gameScreen">
+        <div class="topbar">
+            <h1 class="logo">Blank<span>Slate</span><i class="rule"></i></h1>
+            <div class="progress" id="progressLabel">Round 1</div>
+            <div class="tools">
+                <button class="tool-btn undo" type="button" id="undoBtn" disabled>&#8630; Undo</button>
+                <button class="tool-btn" type="button" id="qrBtn" aria-label="Show QR code">QR</button>
+                <button class="tool-btn" type="button" id="helpBtn" aria-label="Rules">?</button>
+                <button class="tool-btn" type="button" id="newGameBtn">New Game</button>
+                <a class="tool-btn" href="/game-hub.html" id="toolbarHubLink">Hub</a>
+            </div>
+        </div>
+        <div class="board" id="board">
+            <div class="side left" id="leftSide"></div>
+            <div class="centre">
+                <div class="cue-card" id="cueCard" role="button" tabindex="0" aria-label="Next cue card">
+                    <span class="c-side" id="cueSide"></span>
+                    <span class="c-num" id="cueNum"></span>
+                    <span class="spin-badge" id="spinBadge" hidden>Spin!</span>
+                    <p class="cue-text" id="cueText">Loading&hellip;</p>
+                    <span class="cue-hint">Tap card for next cue</span>
+                    <button class="cue-prev" type="button" id="prevBtn" aria-label="Previous cue card">&#8249;</button>
+                </div>
+                <div class="rule-gen idle" id="ruleGen" aria-live="polite">
+                    <span class="gen-badge">Spin!</span>
+                    <div class="wheel-wrap"><span class="wheel-pointer" aria-hidden="true"></span><div class="wheel" id="wheel"></div></div>
+                    <div class="rule-info">
+                        <div class="rule-name" id="ruleName">No special rule</div>
+                        <div class="rule-desc" id="ruleDesc"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="side right" id="rightSide"></div>
+        </div>
+    </section>
+
+    <!-- ================= MODALS ================= -->
+    <div class="modal" id="qrModal">
+        <div class="modal-card">
+            <h2>Scan to answer</h2>
+            <div class="qr-large" id="qrLarge"></div>
+            <div class="qr-url" id="qrLargeUrl"></div>
+            <button class="big-btn" type="button" data-close="qrModal">Close</button>
+        </div>
+    </div>
+
+    <div class="modal" id="helpModal">
+        <div class="modal-card">
+            <h2>How to play</h2>
+            <ul>
+                <li>Read the cue card. Everyone secretly writes a word on their phone that fills the blank.</li>
+                <li>Show your answers. <b>Exact match between 2 players</b> = <b>+3 each</b>. Match of 3 or more players = <b>+1 point each</b>. No match = <b>0</b>.</li>
+                <li>Matching is <b>not case sensitive</b> and ignores spaces at the ends. Use your judgement for obvious plurals or small spelling slips.</li>
+                <li>Spin badge on the card? The SPIN! wheel picks a special rule for that round. Rules include <b>Double Points</b>, <b>5+ Letters</b>, <b>No Letter E</b>, <b>Banned Word</b>, <b>Reverse Scoring</b>, <b>High Stakes</b>, <b>All Or Nothing</b> and <b>Must Start With A, T, or E</b>.</li>
+                <li>First to <b>25 points</b> wins.</li>
+                <li>Made a mistake? Tap <b>Undo</b>.</li>
+            </ul>
+            <button class="big-btn" type="button" data-close="helpModal">Got it</button>
+        </div>
+    </div>
+
+    <div class="modal" id="winModal">
+        <div class="modal-card">
+            <h2 id="winTitle">We have a winner!</h2>
+            <p class="winner-name" id="winText"></p>
+            <div class="modal-actions">
+                <button class="big-btn" type="button" id="winAgainBtn">Play Again</button>
+                <button class="tool-btn" type="button" id="winUndoBtn">&#8630; Undo</button>
+                <button class="tool-btn" type="button" data-close="winModal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="newGameModal">
+        <div class="modal-card">
+            <h2>Start a new game?</h2>
+            <p>Current scores will be lost.</p>
+            <div class="modal-actions">
+                <button class="big-btn" type="button" id="newGameConfirm">New Game</button>
+                <button class="tool-btn" type="button" data-close="newGameModal">Cancel</button>
+
+    <script>
+        // ---------------------------------------------------------------
+        // Constants
+        // ---------------------------------------------------------------
+        const WIN_SCORE = 25;
+        const MIN_PLAYERS = 4;
+        const MAX_PLAYERS = 8;
+        const DEFAULT_LAN_IP = '192.168.0.242';   // same fallback the other QR games use
+        const SETUP_KEY = 'blankSlateSetup';
+        const MAX_UNDO = 150;
+        const SPIN_CHANCE = 0.25;                 // roughly 1 in 4 cue cards gets a Spin badge
+        const DOUBLE_MULTIPLIER = 2;              // Double Points doubles every scored point
+        // One colour per seat (rim colour for the seat, name box and score card)
+        const SEAT_COLOURS = ['#ff7a1a', '#ffd23f', '#2f6fd1', '#2e9b5b', '#d9473c', '#9b59b6', '#17a2b8', '#e91e8c'];
+        const RULES = [
+            { id: 'double', name: 'Double Points', desc: 'All points scored on this round are doubled.' },
+            { id: 'five', name: '5+ Letters', desc: 'Answer must be at least five letters long.' },
+            { id: 'noE', name: "No Letter 'E'", desc: 'Answer cannot contain the letter E.' },
+            { id: 'banned', name: 'Banned Word', desc: 'The leader or host bans a word of their choice.' },
+            { id: 'reverse', name: 'Reverse Scoring', desc: 'Everyone matching gets 3 points.' },
+            { id: 'stakes', name: 'High Stakes', desc: '+2 bonus points for a match, -1 for zero matches.' },
+            { id: 'allOrNothing', name: 'All Or Nothing', desc: 'You only score if every single player writes the exact same word (worth 4 points each).' },
+            { id: 'startATE', name: 'Must Start With A, T, or E', desc: 'Your word must begin with the letter A, T, or E.' }
+        ];
+
+        // ---------------------------------------------------------------
+        // Sound effects (shared /sounds files: ding.mp3, shuffle.mp3, spin-round.mp3)
+        // A tiny per-sound pool of Audio players so quick repeated taps or
+        // card changes overlap cleanly: each play rewinds its player first and
+        // any rejected play() promise is swallowed, so audio can never throw.
+        // ---------------------------------------------------------------
+        const SOUND_FILES = { ding: '/sounds/ding.mp3', shuffle: '/sounds/shuffle.mp3', spin: '/sounds/spin-round.mp3' };
+        const SOUND_VOLUME = { ding: 0.6, shuffle: 0.55, spin: 0.6 };
+        const SOUND_POOL_SIZE = 4;
+        const soundPools = {};
+
+        function playSound(name) {
+            try {
+                const src = SOUND_FILES[name];
+                if (!src) return;
+                let pool = soundPools[name];
+                if (!pool) {
+                    pool = { players: [], next: 0 };
+                    for (let i = 0; i < SOUND_POOL_SIZE; i++) {
+                        const audio = new Audio(src);
+                        audio.preload = 'auto';
+                        pool.players.push(audio);
+                    }
+                    soundPools[name] = pool;
+                }
+                const audio = pool.players[pool.next];
+                pool.next = (pool.next + 1) % pool.players.length;
+                audio.volume = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.6;
+                // If this pooled player ever errored (e.g. an earlier range request failed with
+                // net::ERR_CACHE_OPERATION_NOT_SUPPORTED), an errored <audio> never retries its own
+                // fetch, so load() re-fetches the clip and the next tap plays instead of staying silent.
+                if (audio.error) { try { audio.load(); } catch (e) { /* ignore */ } }
+                try { audio.currentTime = 0; } catch (e) { /* not seekable yet - ignore */ }
+                const played = audio.play();
+                if (played && typeof played.catch === 'function') played.catch(() => { /* blocked or interrupted - ignore */ });
+            } catch (e) { /* audio must never break the game */ }
+        }
+
+        // ---------------------------------------------------------------
+        // Cue cards (public/games/blank-slate/cue-cards.json)
+        // ---------------------------------------------------------------
+        const FALLBACK_CUES = [
+            { id: 'F001', side: 'front', number: 1, cue: 'PEA ____', blankPosition: 'after' }
+        ];
+        let cues = FALLBACK_CUES;
+        const $ = id => document.getElementById(id);
+
+        function shuffledOrder() {
+            const a = cues.map((_, i) => i);
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+            window.scrollTo(0, 0);
+        }
+
+        function openModal(id) { $(id).classList.add('open'); }
+        function closeModal(id) { $(id).classList.remove('open'); }
+
+        // ---------------------------------------------------------------
+        // QR code for the phone pad (same LAN-IP idea as Herd Mentality)
+        // ---------------------------------------------------------------
+        function phoneUrl() {
+            const h = window.location.hostname;
+            const isLocal = !h || h === 'localhost' || h === '127.0.0.1' || h === '[::1]';
+            const base = isLocal ? 'http://' + DEFAULT_LAN_IP + ':3000' : window.location.origin;
+            return base + '/games/blank-slate/phone-answer.html';
+        }
+
+        function drawQr(container, size) {
+            container.innerHTML = '';
+            const url = phoneUrl();
+            // Offline QR encoder loaded from ./qr.js - no third-party CDN, so browser Tracking
+            // Prevention has nothing to block (no console warnings) and the page works without internet.
+            if (typeof BSQR === 'undefined') {
+                container.innerHTML = '<div style="padding:8px;font-weight:800;font-size:0.8rem;">QR unavailable &ndash; type the address</div>';
+                return;
+            }
+            const svg = BSQR.svg(url);
+            if (!svg || svg.indexOf('<svg') !== 0) {
+                // The address is longer than the encoder can hold (over ~106 bytes): show it as text.
+                container.innerHTML = '<div style="padding:8px;font-weight:800;font-size:0.8rem;">Type the address</div>';
+                return;
+            }
+            container.innerHTML = svg;
+            const el = container.querySelector('svg');
+            if (el) { el.setAttribute('width', size); el.setAttribute('height', size); }
+        }
+
+        // ---------------------------------------------------------------
+        // Setup screen (4-8 players, editable names, seat colours)
+        // ---------------------------------------------------------------
+        let setup = loadSetup();
+
+        function loadSetup() {
+            const d = { count: 4, names: Array(MAX_PLAYERS).fill('') };
+            try {
+                const s = JSON.parse(localStorage.getItem(SETUP_KEY));
+                if (s) {
+                    if (Number.isInteger(s.count)) d.count = Math.min(MAX_PLAYERS, Math.max(MIN_PLAYERS, s.count));
+                    if (Array.isArray(s.names)) for (let i = 0; i < MAX_PLAYERS; i++) d.names[i] = String(s.names[i] || '').slice(0, 12);
+                }
+            } catch (e) { /* storage blocked or bad data - use defaults */ }
+            return d;
+        }
+
+        function saveSetup() {
+            try { localStorage.setItem(SETUP_KEY, JSON.stringify(setup)); } catch (e) { /* ignore */ }
+        }
+
+        // Wipe the remembered names so the lobby always starts with blank name fields.
+        // Called on page load, on the two Hub links, on "New Game" (exit game -> lobby)
+        // and on a bfcache restore, so names never linger from a previous run.
+        function clearSetup() {
+            setup = { count: 4, names: Array(MAX_PLAYERS).fill('') };
+            try { localStorage.removeItem(SETUP_KEY); } catch (e) { /* ignore */ }
+            renderSetup();
+        }
+
+        function renderSetup() {
+            $('countNum').textContent = setup.count;
+            $('minusBtn').disabled = setup.count <= MIN_PLAYERS;
+            $('plusBtn').disabled = setup.count >= MAX_PLAYERS;
+            const wrap = $('playerRows');
+            wrap.innerHTML = '';
+            for (let i = 0; i < setup.count; i++) {
+                const row = document.createElement('div');
+                row.className = 'player-row';
+                const seat = document.createElement('div');
+                seat.className = 'seat';
+                seat.style.setProperty('--rim', SEAT_COLOURS[i]);
+                const input = document.createElement('input');
+                input.className = 'name-input';
+                input.type = 'text';
+                input.maxLength = 12;
+                input.placeholder = 'Player ' + (i + 1);
+                input.value = setup.names[i];
+                input.style.setProperty('--rim', SEAT_COLOURS[i]);
+                input.setAttribute('aria-label', 'Name for player ' + (i + 1));
+                input.addEventListener('input', () => { setup.names[i] = input.value; saveSetup(); });
+                row.appendChild(seat);
+                row.appendChild(input);
+                wrap.appendChild(row);
+            }
+        }
+
+        function changeCount(delta) {
+            setup.count = Math.min(MAX_PLAYERS, Math.max(MIN_PLAYERS, setup.count + delta));
+            saveSetup();
+            renderSetup();
+        }
+
+        // ---------------------------------------------------------------
+        // Game state, deck, rules and undo
+        // game = { players:[{name,colour,score}], deck:[{i, rule}], pos:0 }
+        // Each deck entry carries its own Round Rule, so Previous and Undo
+        // always show the rule that belonged to that card.
+        // ---------------------------------------------------------------
+        let game = null;
+        let history = [];        // JSON snapshots for Undo
+        let announced = '';      // which winner(s) we already showed the modal for
+
+        function rollRule() {
+            if (Math.random() >= SPIN_CHANCE) return null;     // standard round, no badge
+            return RULES[Math.floor(Math.random() * RULES.length)].id;
+        }
+
+        // Builds ONE shuffled cue order (with a round rule per cue) for a whole game.
+        // Called only when a game starts, so every session gets its own fresh shuffle.
+        function buildDeck() {
+            return shuffledOrder().map(i => ({ i: i, rule: rollRule() }));
+        }
+
+        function ruleById(id) {
+            return RULES.find(r => r.id === id) || null;
+        }
+
+        function currentEntry() {
+            return game.deck[game.pos];
+        }
+
+        function activeRule() {
+            const entry = game ? currentEntry() : null;
+            return entry && entry.rule ? ruleById(entry.rule) : null;
+        }
+
+        function isDoubleRound() {
+            const r = activeRule();
+            return !!r && r.id === 'double';
+        }
+
+        function startGame() {
+            const players = [];
+            for (let i = 0; i < setup.count; i++) {
+                players.push({
+                    name: (setup.names[i] || '').trim() || 'Player ' + (i + 1),
+                    colour: SEAT_COLOURS[i],
+                    score: 0
+                });
+            }
+            game = { players: players, deck: buildDeck(), pos: 0 };
+            history = [];
+            announced = '';
+            showScreen('gameScreen');
+            render();
+        }
+
+        // Every change goes through commit() so Undo can step back one change at a time.
+        function commit(change) {
+            history.push(JSON.stringify(game));
+            if (history.length > MAX_UNDO) history.shift();
+            change();
+            render();
+        }
+
+        function undo() {
+            if (!history.length) return;
+            game = JSON.parse(history.pop());
+            closeModal('winModal');
+            render();
+        }
+
+        // A change that really moves a score plays the ding; a tap that cannot
+        // change it (already at 0) is silent and adds no Undo step.
+        function awardPoints(idx, delta) {
+            const p = game.players[idx];
+            const next = Math.max(0, p.score + delta);
+            if (next === p.score) return;
+            commit(() => { p.score = next; });
+            playSound('ding');
+            flashScore(idx, delta);
+        }
+
+        function nextCue() {
+            commit(() => {
+                game.pos++;
+                // One shuffled order (and its round rules) is established when the game starts
+                // and kept for the whole game, so cues are always served in a consistent order.
+                // After the last cue the same session deck simply starts a fresh pass - the deck
+                // is only re-shuffled when a brand-new game begins (Start Game / Play Again).
+                if (game.pos >= game.deck.length) game.pos = 0;
+            });
+            playSound('shuffle');                 // a fresh card has been dealt
+            spinGenerator();
+        }
+
+        function prevCue() {
+            if (game.pos <= 0) return;             // nothing to step back to, so no sound
+            commit(() => { game.pos--; });
+            playSound('shuffle');
+            spinGenerator();
+        }
+
+        // Brief wheel spin on the Round Rule Generator when a new card is dealt
+        // (only on Spin rounds - standard rounds have nothing to spin).
+        let spinTimer = null;
+        let wheelAngle = 0;                  // running wheel rotation in degrees, so each spin carries on from the last
+        const SPIN_MS = 2200;                // time for the wheel to slow to a stop (ease-out)
+        function spinGenerator() {
+            const gen = $('ruleGen');
+            const rule = activeRule();
+            clearTimeout(spinTimer);
+            if (!gen || !rule) {
+                if (gen) gen.classList.remove('spinning', 'reveal');
+                return;
+            }
+            playSound('spin');
+            const wheel = $('wheel');
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            // Each rule owns one third of the wheel. Stop with that slice's middle under the top pointer.
+            const slice = 360 / RULES.length;
+            const centre = RULES.findIndex(r => r.id === rule.id) * slice + slice / 2;
+            const landAt = (360 - centre + 360) % 360;
+            const current = ((wheelAngle % 360) + 360) % 360;
+            const delta = (landAt - current + 360) % 360;
+            const turns = 4 + Math.floor(Math.random() * 2);     // 4 or 5 full turns, then ease out
+            const target = wheelAngle + 360 * turns + delta;
+            const ms = reduce ? 0 : SPIN_MS;
+            gen.classList.remove('reveal');
+            gen.classList.add('spinning');                       // hides the rule text until the wheel stops
+            wheel.style.transition = 'none';
+            wheel.style.transform = 'rotate(' + wheelAngle + 'deg)';
+            void wheel.offsetWidth;                              // commit the start position before animating
+            wheel.style.transition = ms ? 'transform ' + ms + 'ms cubic-bezier(0.16, 1, 0.3, 1)' : 'none';
+            wheel.style.transform = 'rotate(' + target + 'deg)';
+            wheelAngle = target;
+            spinTimer = setTimeout(() => {
+                gen.classList.remove('spinning');
+                gen.classList.add('reveal');                     // reveal the chosen rule
+            }, ms + 50);
+        }
+
+        // Winners: first to 25 points. Highest score wins (ties all listed).
+        function findWinners() {
+            const eligible = [];
+            game.players.forEach((p, i) => { if (p.score >= WIN_SCORE) eligible.push(i); });
+            if (!eligible.length) return [];
+            const top = Math.max(...eligible.map(i => game.players[i].score));
+            return eligible.filter(i => game.players[i].score === top);
+        }
+
+        function checkWin() {
+            const winners = findWinners();
+            if (!winners.length) { announced = ''; return winners; }
+            const key = winners.join(',') + ':' + winners.map(i => game.players[i].score).join(',');
+            if (key !== announced) {
+                announced = key;
+                const names = winners.map(i => game.players[i].name).join(' & ');
+                $('winTitle').textContent = winners.length > 1 ? "It's a tie at the top!" : 'We have a winner!';
+                $('winText').textContent = names + (winners.length > 1 ? ' win with ' : ' wins with ') + game.players[winners[0]].score + ' points!';
+                openModal('winModal');
+            }
+            return winners;
+        }
+
+        // Leader highlight: every player on the top score (only once someone is above zero)
+        function leaderIndexes() {
+            if (!game || !game.players.length) return [];
+            const top = Math.max(...game.players.map(p => p.score));
+            if (top <= 0) return [];
+            return game.players.map((p, i) => (p.score === top ? i : -1)).filter(i => i !== -1);
+        }
+
+        // ---------------------------------------------------------------
+        // Rendering
+        // ---------------------------------------------------------------
+        function dotsHtml(score) {
+            let out = '';
+            for (let n = 1; n <= WIN_SCORE; n++) out += '<i class="' + (n <= score ? 'on' : '') + '"></i>';
+            return out;
+        }
+
+        function buildCard(p, i, leaders, winners) {
+            const el = document.createElement('div');
+            el.className = 'player-card' + (winners.indexOf(i) !== -1 ? ' is-winner' : '') + (leaders.indexOf(i) !== -1 ? ' is-leader' : '');
+            el.dataset.idx = i;
+            el.style.setProperty('--rim', p.colour);
+            el.innerHTML =
+                '<div class="p-head"><div class="p-rim"></div><div class="p-name"></div></div>' +
+                '<div class="p-score-wrap" aria-label="Score: top half adds a point, bottom half takes one away">' +
+                    '<span class="score-num"></span>' +
+                    '<span class="half-hint top">+1</span><span class="half-hint bottom">&minus;1</span>' +
+                '</div>' +
+                '<div class="dots">' + dotsHtml(p.score) + '</div>' +
+                '<div class="score-btns">' +
+                    '<button type="button" data-d="-1">&minus;1</button>' +
+                    '<button type="button" data-d="1">+1</button>' +
+                    '<button type="button" class="match" data-d="3">+3</button>' +
+                    '<button type="button" class="match" data-d="6">+6</button>' +
+                '</div>';
+            el.querySelector('.p-name').textContent = p.name;
+            el.querySelector('.score-num').textContent = p.score;
+            return el;
+        }
+
+        // Writes the cue with a styled blank where "____" sits, so the blank
+        // lands before or after the word exactly as the cue says.
+        function renderCue(cue) {
+            const el = $('cueText');
+            el.textContent = '';
+            cue.cue.split('____').forEach((part, n) => {
+                if (n > 0) {
+                    const b = document.createElement('span');
+                    b.className = 'blank';
+                    b.textContent = '\u00a0';
+                    el.appendChild(b);
+                }
+                if (part) el.appendChild(document.createTextNode(part));
+            });
+        }
+
+        function renderRuleGen() {
+            const gen = $('ruleGen');
+            const rule = activeRule();
+            if (!rule) {
+                gen.classList.add('idle');
+                gen.classList.remove('spun');
+                $('ruleName').textContent = 'No special rule';
+                $('ruleDesc').textContent = '';
+                return;
+            }
+            gen.classList.remove('idle');
+            gen.classList.add('spun');
+            $('ruleName').textContent = rule.name;
+            $('ruleDesc').textContent = rule.desc;
+        }
+
+        function render() {
+            if (!game) return;
+            const winners = checkWin();
+            const leaders = leaderIndexes();
+            const half = Math.ceil(game.players.length / 2);
+            const left = $('leftSide'), right = $('rightSide');
+            left.innerHTML = ''; right.innerHTML = '';
+            game.players.forEach((p, i) => {
+                if (i < half) left.appendChild(buildCard(p, i, leaders, winners));
+                else right.appendChild(buildCard(p, i, leaders, winners));
+            });
+
+            const entry = currentEntry();
+            const cue = cues[entry.i] || FALLBACK_CUES[0];
+            renderCue(cue);
+            $('cueSide').textContent = cue.side === 'back' ? 'Back' : 'Front';
+            $('cueNum').textContent = '#' + cue.number;
+            $('spinBadge').hidden = !entry.rule;
+            renderRuleGen();
+
+            $('progressLabel').textContent = 'Round ' + (game.pos + 1) + ' of ' + game.deck.length;
+            $('prevBtn').disabled = game.pos <= 0;
+            $('undoBtn').disabled = history.length === 0;
+        }
+
+        function flashScore(idx, delta) {
+            const wrap = document.querySelector('.player-card[data-idx="' + idx + '"] .p-score-wrap');
+            if (!wrap) return;
+            const pop = document.createElement('span');
+            pop.className = 'float-pop' + (delta < 0 ? ' minus' : '');
+            pop.textContent = delta > 0 ? '+1' : '\u22121';
+            wrap.appendChild(pop);
+            setTimeout(() => pop.remove(), 850);
+        }
+
+        // ---------------------------------------------------------------
+        // Start-up
+        // ---------------------------------------------------------------
+        const cuesReady = fetch('cue-cards.json')
+            .then(r => r.json())
+            .then(list => {
+                const clean = Array.isArray(list)
+                    ? list.filter(c => c && typeof c.cue === 'string' && c.cue.indexOf('____') !== -1)
+                    : [];
+                if (clean.length) cues = clean;
+            })
+            .catch(() => { /* keep the built-in fallback cue */ });
+
+        // ---------------------------------------------------------------
+        // Clicks: score halves and +/- buttons on each player card
+        // ---------------------------------------------------------------
+        document.addEventListener('click', function (e) {
+            if (!game || !$('gameScreen').classList.contains('active')) return;
+
+            const btn = e.target.closest('.score-btns button');
+            if (btn) {
+                const idx = Number(btn.closest('.player-card').dataset.idx);
+                // -1 and +1 are single points; +3 is a 2-player match. On a Double
+                // Points round every point scored is doubled (+1 -> +2, +3 -> +6).
+                // The +6 button always scores +6 (already the doubled match).
+                // Minus taps are never doubled.
+                const d = Number(btn.dataset.d);
+                let amount = d;
+                if (d > 0 && d !== 6 && isDoubleRound()) amount = d * DOUBLE_MULTIPLIER;
+                awardPoints(idx, amount);
+                return;
+            }
+
+            const half = e.target.closest('.p-score-wrap');
+            if (half) {
+                const idx = Number(half.closest('.player-card').dataset.idx);
+                const r = half.getBoundingClientRect();
+                const up = e.clientY < r.top + r.height / 2;
+                let delta = up ? 1 : -1;
+                if (up && isDoubleRound()) delta = DOUBLE_MULTIPLIER;
+                awardPoints(idx, delta);
+            }
+        });
+
+        // ---------------------------------------------------------------
+        // Button wiring
+        // ---------------------------------------------------------------
+        $('minusBtn').addEventListener('click', () => changeCount(-1));
+        $('plusBtn').addEventListener('click', () => changeCount(1));
+        $('startBtn').addEventListener('click', async () => {
+            await cuesReady;
+            startGame();
+        });
+
+        $('undoBtn').addEventListener('click', undo);
+        $('winUndoBtn').addEventListener('click', undo);
+        // stopPropagation keeps the back tap from bubbling up to #cueCard, so
+        // stepping back never also counts as tapping the card for the next cue.
+        $('prevBtn').addEventListener('click', e => { e.stopPropagation(); prevCue(); });
+        $('cueCard').addEventListener('click', nextCue);
+        $('cueCard').addEventListener('keydown', e => {
+            if (e.target !== $('cueCard')) return;
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nextCue(); }
+        });
+
+        $('qrBtn').addEventListener('click', () => {
+            drawQr($('qrLarge'), 240);
+            $('qrLargeUrl').textContent = phoneUrl();
+            openModal('qrModal');
+        });
+        $('helpBtn').addEventListener('click', () => openModal('helpModal'));
+
+        $('newGameBtn').addEventListener('click', () => openModal('newGameModal'));
+        $('newGameConfirm').addEventListener('click', () => {
+            closeModal('newGameModal');
+            game = null;
+            history = [];
+            closeModal('winModal');
+            clearSetup();                       // exiting the game wipes the lobby back to blank names
+            showScreen('setupScreen');
+        });
+        $('winAgainBtn').addEventListener('click', () => { closeModal('winModal'); startGame(); });
+
+        // Leaving for the Games Hub forgets the players, so the next visit starts blank.
+        $('setupHubLink').addEventListener('click', clearSetup);
+        $('toolbarHubLink').addEventListener('click', clearSetup);
+
+        // Close buttons and click-outside-to-close on every modal
+        document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close)));
+        document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open'));
+        });
+
+        // If the browser restores this page from its back/forward cache, wipe the lobby again
+        // so returning to Blank Slate never shows the previous run's player names.
+        window.addEventListener('pageshow', e => { if (e.persisted) clearSetup(); });
+
+
+        // The lobby always opens with blank player-name fields: any names saved by a previous
+        // run are discarded on entry, so a fresh visit starts clean.
+        clearSetup();
+        drawQr($('setupQr'), 118);
+        $('setupQrUrl').textContent = phoneUrl();
+    </script>
+</body>
+</html>

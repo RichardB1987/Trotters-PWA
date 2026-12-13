@@ -1,4 +1,4 @@
-const CACHE = 'trotters-shell-v4';
+const CACHE = 'trotters-shell-v5';
 const ASSETS = ['/', '/index.html', '/style.css', '/client.js', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -23,13 +23,14 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Range requests (an <audio>/<video> seeking or streaming a clip) and audio/media files are sent
-  // straight to the network with no caching. A 206 Partial Content response cannot be written to Cache
-  // Storage - doing so throws net::ERR_CACHE_OPERATION_NOT_SUPPORTED and can drop a sound mid-round -
-  // and a media request's Range header is not always visible here, so the file-extension check is the
-  // reliable guard. Covering every media extension (not just .mp3) keeps clips of any type safe.
+  // Range requests (an <audio>/<video> seeking or streaming a clip) and any audio/media file go straight
+  // to the network and are NEVER written to Cache Storage. cache.put() rejects on a 206 Partial Content
+  // response with net::ERR_CACHE_OPERATION_NOT_SUPPORTED (logged as "Failed to load resource"), which
+  // can also leave a pooled <audio> player stuck in its error state so the sound is dropped on every
+  // later tap. A media request's Range header is not always visible in the fetch event, so we guard three
+  // ways: the request destination (audio/video), a Range header, and the media file extension.
   const isMedia = /\.(mp3|m4a|wav|ogg|mp4|webm)$/i.test(url.pathname);
-  if (request.headers.has('range') || isMedia) {
+  if (request.destination === 'audio' || request.destination === 'video' || request.headers.has('range') || isMedia) {
     event.respondWith(fetch(request));
     return;
   }

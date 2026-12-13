@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Blank Slate - Your Answer</title>
+    <style>
+        :root {
+            --slate: #3d4246;
+            --slate-dark: #2a2e31;
+            --chalk: #f4f2ec;
+            --card: #fbfaf6;
+            --ink: #1b1d20;
+            --orange: #ff7a1a;
+            --muted: #6b7075;
+            --seat: #ff7a1a;
+            --seat-text: #1b1d20;
+            --font: "Arial Rounded MT Bold", "Trebuchet MS", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            --hand: "Segoe Print", "Comic Sans MS", "Bradley Hand", var(--font);
+        }
+
+        * { box-sizing: border-box; }
+        html, body { height: 100%; margin: 0; }
+
+        body {
+            font-family: var(--font);
+            color: var(--chalk);
+            background-color: var(--slate-dark);
+            background-image:
+                radial-gradient(ellipse 60% 40% at 20% 20%, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 70%),
+                linear-gradient(160deg, #4a5053 0%, #3a3f42 45%, #2a2e31 100%);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: max(0.75rem, env(safe-area-inset-top)) 0.9rem max(0.75rem, env(safe-area-inset-bottom));
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .title {
+            font-family: var(--hand);
+            font-size: 1.2rem;
+            color: var(--chalk);
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+        }
+        .title span { color: var(--orange); }
+
+        .back-link {
+            background: var(--card);
+            color: var(--ink);
+            border: 3px solid var(--ink);
+            border-radius: 0.6rem;
+            padding: 0.3rem 0.7rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* Dry-erase slate card with a cream answer board */
+        .card {
+            background: var(--card);
+            border: 4px solid var(--seat);
+            border-radius: 1.2rem;
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35);
+            padding: 0.9rem;
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            max-width: 640px;
+            width: 100%;
+            margin: 0 auto;
+            color: var(--ink);
+        }
+
+        /* Compact player-colour picker (same 8 seat colours as the host lobby) */
+        .swatch-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.4rem;
+            margin-bottom: 0.2rem;
+        }
+        .swatch {
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border-radius: 50%;
+            border: 3px solid var(--ink);
+            background: var(--c);
+            cursor: pointer;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .swatch[aria-pressed="true"] {
+            box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--ink);
+            transform: scale(1.08);
+        }
+        .swatch:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+        label { font-size: 1.1rem; font-weight: 800; }
+
+        textarea {
+            flex: 0 0 auto;
+            height: 6.5rem;
+            min-height: 0;
+            width: 100%;
+            font-family: var(--hand);
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            padding: 0.6rem 0.8rem;
+            border: 4px solid var(--ink);
+            border-radius: 0.9rem;
+            resize: none;
+            color: var(--ink);
+            background: #fff;
+        }
+
+        textarea:focus { outline: 4px solid var(--seat); outline-offset: 2px; }
+
+        .btn {
+            font-family: var(--font);
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--seat-text);
+            background: var(--seat);
+            border: 4px solid var(--ink);
+            border-radius: 1rem;
+            box-shadow: 0 6px 0 var(--ink);
+            padding: 0.9rem 1rem;
+            cursor: pointer;
+            width: 100%;
+            touch-action: manipulation;
+        }
+
+        .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
+        .btn:disabled { opacity: 0.5; }
+
+        /* Full-screen "hold it up" view */
+        .show-view {
+            position: fixed;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            background: var(--card);
+            padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+            z-index: 10;
+            border: 10px solid var(--seat);
+        }
+
+        .show-view.open { display: flex; }
+
+        .show-text {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .show-text-inner {
+            display: block;
+            width: 100%;
+            padding: 0.5rem;
+            font-family: var(--hand);
+            font-weight: 900;
+            color: var(--ink);
+            line-height: 1.1;
+            word-break: normal;
+            overflow-wrap: normal;
+            hyphens: none;
+            overflow: hidden;
+        }
+
+        .show-actions { display: grid; grid-template-columns: 1fr; gap: 0.7rem; margin-top: 0.8rem; }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="title">Blank <span>Slate</span></div>
+        <a href="/game-hub.html" class="back-link">Back to Games Hub</a>
+    </div>
+
+    <main class="card">
+        <div class="swatch-row" id="swatchRow" role="group" aria-label="Choose your colour"></div>
+        <label for="answerInput">Your word for this cue</label>
+        <textarea id="answerInput" maxlength="60" placeholder="Type the word that fills the blank…" autocomplete="off" autocapitalize="characters"></textarea>
+        <button class="btn" id="showBtn" type="button">Show Answer</button>
+        <button class="btn btn-secondary" id="clearBtn" type="button">Clear</button>
+        <p class="hint">Write your word in secret, then tap Show Answer and hold your phone up. Clear it before the next cue.</p>
+    </main>
+
+    <div class="show-view" id="showView">
+        <div class="show-text" id="showText">
+            <span class="show-text-inner" id="showTextInner"></span>
+        </div>
+        <div class="show-actions">
+            <button class="btn btn-secondary" type="button" id="editBtn">Edit Answer</button>
+            <button class="btn" type="button" id="nextBtn">Clear for Next Cue</button>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'blankSlatePhoneAnswer';
+        const input = document.getElementById('answerInput');
+        const showView = document.getElementById('showView');
+        const showText = document.getElementById('showText');
+        const showTextInner = document.getElementById('showTextInner');
+        const showBtn = document.getElementById('showBtn');
+        const MIN_FONT_PX = 14;
+        const MAX_FONT_PX = 240;
+        const COLOUR_KEY = 'blankSlatePhoneColour';
+        // Same 8 seat colours as the host lobby (SEAT_COLOURS in blank-slate.html)
+        const SEAT_COLOURS = ['#ff7a1a', '#ffd23f', '#2f6fd1', '#2e9b5b', '#d9473c', '#9b59b6', '#17a2b8', '#e91e8c'];
+
+        // Pick dark ink or white for button text - whichever reads better on the swatch colour.
+        function contrastText(hex) {
+            const channel = i => parseInt(hex.slice(i, i + 2), 16) / 255;
+            const lin = c => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+            const lum = 0.2126 * lin(channel(1)) + 0.7152 * lin(channel(3)) + 0.0722 * lin(channel(5));
+            return (lum + 0.05) / 0.05 >= 1.05 / (lum + 0.05) ? '#1b1d20' : '#ffffff';
+        }
+
+        function applyColour(hex) {
+            const root = document.documentElement;
+            root.style.setProperty('--seat', hex);
+            root.style.setProperty('--seat-text', contrastText(hex));
+            document.querySelectorAll('.swatch').forEach(sw => {
+                sw.setAttribute('aria-pressed', sw.dataset.colour === hex ? 'true' : 'false');
+            });
+        }
+
+        function buildSwatches() {
+            const row = document.getElementById('swatchRow');
+            SEAT_COLOURS.forEach(hex => {
+                const sw = document.createElement('button');
+                sw.type = 'button';
+                sw.className = 'swatch';
+                sw.dataset.colour = hex;
+                sw.style.setProperty('--c', hex);
+                sw.setAttribute('aria-label', 'Colour ' + hex);
+                sw.setAttribute('aria-pressed', 'false');
+                sw.addEventListener('click', () => {
+                    try { localStorage.setItem(COLOUR_KEY, hex); } catch (e) { /* storage blocked - fine */ }
+                    applyColour(hex);
+                });
+                row.appendChild(sw);
+            });
+        }
+
+        function loadColour() {
+            let saved = SEAT_COLOURS[0];
+            try {
+                const s = localStorage.getItem(COLOUR_KEY);
+                if (s && SEAT_COLOURS.indexOf(s) !== -1) saved = s;
+            } catch (e) { /* storage blocked - use default */ }
+            return saved;
+        }
+
+        function saveAnswer() {
+            try { localStorage.setItem(STORAGE_KEY, input.value); } catch (e) { /* storage blocked - fine */ }
+        }
+
+        function updateButtons() {
+            showBtn.disabled = input.value.trim() === '';
+        }
+
+        // Does the whole answer fit inside #showText at this font size?
+        function answerFits(size) {
+            showTextInner.style.fontSize = size + 'px';
+            const box = showTextInner.getBoundingClientRect();
+            return showTextInner.scrollWidth <= showTextInner.clientWidth + 1
+                && box.height <= showText.clientHeight + 1;
+        }
+
+        // Pick the biggest font size where the answer still fits on screen.
+        function fitShowText() {
+            if (!showTextInner.textContent) return;
+            let small = MIN_FONT_PX;
+            let big = MAX_FONT_PX;
+            if (answerFits(small)) {
+                for (let i = 0; i < 9; i += 1) {
+                    const mid = (small + big) / 2;
+                    if (answerFits(mid)) { small = mid; } else { big = mid; }
+                }
+            }
+            showTextInner.style.fontSize = Math.floor(small) + 'px';
+        }
+
+        function showAnswer() {
+            const text = input.value.trim();
+            if (!text) return;
+            showTextInner.textContent = text;
+            showView.classList.add('open');
+            fitShowText();
+        }
+
+        function hideAnswer() {
+            showView.classList.remove('open');
+            input.focus();
+        }
+
+        function clearAnswer() {
+            input.value = '';
+            saveAnswer();
+            updateButtons();
+            input.focus();
+        }
+
+        function nextCue() {
+            showView.classList.remove('open');
+            showTextInner.textContent = '';
+            clearAnswer();
+        }
+
+        showBtn.addEventListener('click', showAnswer);
+        document.getElementById('clearBtn').addEventListener('click', clearAnswer);
+        document.getElementById('editBtn').addEventListener('click', hideAnswer);
+        document.getElementById('nextBtn').addEventListener('click', nextCue);
+        input.addEventListener('input', () => { saveAnswer(); updateButtons(); });
+        window.addEventListener('resize', () => { if (showView.classList.contains('open')) fitShowText(); });
+
+        try { input.value = localStorage.getItem(STORAGE_KEY) || ''; } catch (e) { /* ignore */ }
+        updateButtons();
+        buildSwatches();
+        applyColour(loadColour());
+    </script>
+</body>
+</html>

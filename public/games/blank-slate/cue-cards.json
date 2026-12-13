@@ -1,0 +1,3502 @@
+[
+    {
+        "id":  "F001",
+        "side":  "front",
+        "number":  1,
+        "cue":  "PEA ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F002",
+        "side":  "front",
+        "number":  2,
+        "cue":  "NECK ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F003",
+        "side":  "front",
+        "number":  3,
+        "cue":  "CHEAP ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F004",
+        "side":  "front",
+        "number":  4,
+        "cue":  "ROLLER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F005",
+        "side":  "front",
+        "number":  5,
+        "cue":  "LIME ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F006",
+        "side":  "front",
+        "number":  6,
+        "cue":  "HAPPY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F007",
+        "side":  "front",
+        "number":  7,
+        "cue":  "HEAD ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F008",
+        "side":  "front",
+        "number":  8,
+        "cue":  "PILLOW ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F009",
+        "side":  "front",
+        "number":  9,
+        "cue":  "MILK ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F010",
+        "side":  "front",
+        "number":  10,
+        "cue":  "BROKEN ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F011",
+        "side":  "front",
+        "number":  11,
+        "cue":  "CHOP ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F012",
+        "side":  "front",
+        "number":  12,
+        "cue":  "NIGHT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F013",
+        "side":  "front",
+        "number":  13,
+        "cue":  "PARTY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F014",
+        "side":  "front",
+        "number":  14,
+        "cue":  "RUNNING ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F015",
+        "side":  "front",
+        "number":  15,
+        "cue":  "CAR ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F016",
+        "side":  "front",
+        "number":  16,
+        "cue":  "MIDDLE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F017",
+        "side":  "front",
+        "number":  17,
+        "cue":  "HALF ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F018",
+        "side":  "front",
+        "number":  18,
+        "cue":  "PINE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F019",
+        "side":  "front",
+        "number":  19,
+        "cue":  "FREE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F020",
+        "side":  "front",
+        "number":  20,
+        "cue":  "CHRISTMAS ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F021",
+        "side":  "front",
+        "number":  21,
+        "cue":  "BIRTH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F022",
+        "side":  "front",
+        "number":  22,
+        "cue":  "SHOT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F023",
+        "side":  "front",
+        "number":  23,
+        "cue":  "GREEN ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F024",
+        "side":  "front",
+        "number":  24,
+        "cue":  "LONG ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F025",
+        "side":  "front",
+        "number":  25,
+        "cue":  "RAW ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F026",
+        "side":  "front",
+        "number":  26,
+        "cue":  "REST ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F027",
+        "side":  "front",
+        "number":  27,
+        "cue":  "JAIL ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F028",
+        "side":  "front",
+        "number":  28,
+        "cue":  "MONKEY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F029",
+        "side":  "front",
+        "number":  29,
+        "cue":  "SAFETY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F030",
+        "side":  "front",
+        "number":  30,
+        "cue":  "ROOT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F031",
+        "side":  "front",
+        "number":  31,
+        "cue":  "EVER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F032",
+        "side":  "front",
+        "number":  32,
+        "cue":  "HARD ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F033",
+        "side":  "front",
+        "number":  33,
+        "cue":  "RIGHT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F034",
+        "side":  "front",
+        "number":  34,
+        "cue":  "DAY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F035",
+        "side":  "front",
+        "number":  35,
+        "cue":  "POT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F036",
+        "side":  "front",
+        "number":  36,
+        "cue":  "REAL ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F037",
+        "side":  "front",
+        "number":  37,
+        "cue":  "FRESH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F038",
+        "side":  "front",
+        "number":  38,
+        "cue":  "MIXED ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F039",
+        "side":  "front",
+        "number":  39,
+        "cue":  "BLACK ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F040",
+        "side":  "front",
+        "number":  40,
+        "cue":  "FOR ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F041",
+        "side":  "front",
+        "number":  41,
+        "cue":  "SAND ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F042",
+        "side":  "front",
+        "number":  42,
+        "cue":  "GAS ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F043",
+        "side":  "front",
+        "number":  43,
+        "cue":  "LIP ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F044",
+        "side":  "front",
+        "number":  44,
+        "cue":  "HORSE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F045",
+        "side":  "front",
+        "number":  45,
+        "cue":  "CRAB ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F046",
+        "side":  "front",
+        "number":  46,
+        "cue":  "DRIVE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F047",
+        "side":  "front",
+        "number":  47,
+        "cue":  "NICE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F048",
+        "side":  "front",
+        "number":  48,
+        "cue":  "GRAND ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F049",
+        "side":  "front",
+        "number":  49,
+        "cue":  "GO ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F050",
+        "side":  "front",
+        "number":  50,
+        "cue":  "PUNCH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F051",
+        "side":  "front",
+        "number":  51,
+        "cue":  "BEACH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F052",
+        "side":  "front",
+        "number":  52,
+        "cue":  "SCHOOL ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F053",
+        "side":  "front",
+        "number":  53,
+        "cue":  "BOTTOM ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F054",
+        "side":  "front",
+        "number":  54,
+        "cue":  "PRIME ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F055",
+        "side":  "front",
+        "number":  55,
+        "cue":  "OUT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F056",
+        "side":  "front",
+        "number":  56,
+        "cue":  "MINI ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F057",
+        "side":  "front",
+        "number":  57,
+        "cue":  "BIG ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F058",
+        "side":  "front",
+        "number":  58,
+        "cue":  "MUD ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F059",
+        "side":  "front",
+        "number":  59,
+        "cue":  "BOWLING ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F060",
+        "side":  "front",
+        "number":  60,
+        "cue":  "BACK ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F061",
+        "side":  "front",
+        "number":  61,
+        "cue":  "BEAN ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F062",
+        "side":  "front",
+        "number":  62,
+        "cue":  "OVER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F063",
+        "side":  "front",
+        "number":  63,
+        "cue":  "LEADING ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F064",
+        "side":  "front",
+        "number":  64,
+        "cue":  "DEADLY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F065",
+        "side":  "front",
+        "number":  65,
+        "cue":  "BOOK ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F066",
+        "side":  "front",
+        "number":  66,
+        "cue":  "SECOND ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F067",
+        "side":  "front",
+        "number":  67,
+        "cue":  "PIN ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F068",
+        "side":  "front",
+        "number":  68,
+        "cue":  "SALT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F069",
+        "side":  "front",
+        "number":  69,
+        "cue":  "PRETTY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F070",
+        "side":  "front",
+        "number":  70,
+        "cue":  "HONEY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F071",
+        "side":  "front",
+        "number":  71,
+        "cue":  "BUBBLE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F072",
+        "side":  "front",
+        "number":  72,
+        "cue":  "RUBBER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F073",
+        "side":  "front",
+        "number":  73,
+        "cue":  "GOLF ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F074",
+        "side":  "front",
+        "number":  74,
+        "cue":  "FINGER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F075",
+        "side":  "front",
+        "number":  75,
+        "cue":  "AIR ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F076",
+        "side":  "front",
+        "number":  76,
+        "cue":  "PARKING ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F077",
+        "side":  "front",
+        "number":  77,
+        "cue":  "BUS ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F078",
+        "side":  "front",
+        "number":  78,
+        "cue":  "OFF ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F079",
+        "side":  "front",
+        "number":  79,
+        "cue":  "HANG ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F080",
+        "side":  "front",
+        "number":  80,
+        "cue":  "GRAPE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F081",
+        "side":  "front",
+        "number":  81,
+        "cue":  "BABY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F082",
+        "side":  "front",
+        "number":  82,
+        "cue":  "CHOCOLATE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F083",
+        "side":  "front",
+        "number":  83,
+        "cue":  "CENTER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F084",
+        "side":  "front",
+        "number":  84,
+        "cue":  "FRONT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F085",
+        "side":  "front",
+        "number":  85,
+        "cue":  "LUCKY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F086",
+        "side":  "front",
+        "number":  86,
+        "cue":  "BULL ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F087",
+        "side":  "front",
+        "number":  87,
+        "cue":  "GOOD ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F088",
+        "side":  "front",
+        "number":  88,
+        "cue":  "FLAT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F089",
+        "side":  "front",
+        "number":  89,
+        "cue":  "MASS ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F090",
+        "side":  "front",
+        "number":  90,
+        "cue":  "BED ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F091",
+        "side":  "front",
+        "number":  91,
+        "cue":  "SALAD ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F092",
+        "side":  "front",
+        "number":  92,
+        "cue":  "BELLY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F093",
+        "side":  "front",
+        "number":  93,
+        "cue":  "BODY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F094",
+        "side":  "front",
+        "number":  94,
+        "cue":  "BOX ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F095",
+        "side":  "front",
+        "number":  95,
+        "cue":  "BAKED ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F096",
+        "side":  "front",
+        "number":  96,
+        "cue":  "BRASS ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F097",
+        "side":  "front",
+        "number":  97,
+        "cue":  "HEALTH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F098",
+        "side":  "front",
+        "number":  98,
+        "cue":  "COUNTRY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F099",
+        "side":  "front",
+        "number":  99,
+        "cue":  "NAME ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F100",
+        "side":  "front",
+        "number":  100,
+        "cue":  "GUESS ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F101",
+        "side":  "front",
+        "number":  101,
+        "cue":  "HEAVY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F102",
+        "side":  "front",
+        "number":  102,
+        "cue":  "JUNGLE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F103",
+        "side":  "front",
+        "number":  103,
+        "cue":  "GARBAGE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F104",
+        "side":  "front",
+        "number":  104,
+        "cue":  "FIRST ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F105",
+        "side":  "front",
+        "number":  105,
+        "cue":  "MOUNTAIN ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F106",
+        "side":  "front",
+        "number":  106,
+        "cue":  "DOG ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F107",
+        "side":  "front",
+        "number":  107,
+        "cue":  "BOARD ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F108",
+        "side":  "front",
+        "number":  108,
+        "cue":  "FALSE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F109",
+        "side":  "front",
+        "number":  109,
+        "cue":  "AMERICAN ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F110",
+        "side":  "front",
+        "number":  110,
+        "cue":  "MAIN ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F111",
+        "side":  "front",
+        "number":  111,
+        "cue":  "HAIR ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F112",
+        "side":  "front",
+        "number":  112,
+        "cue":  "GUEST ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F113",
+        "side":  "front",
+        "number":  113,
+        "cue":  "FRIED ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F114",
+        "side":  "front",
+        "number":  114,
+        "cue":  "SAME ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F115",
+        "side":  "front",
+        "number":  115,
+        "cue":  "BIRTHDAY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F116",
+        "side":  "front",
+        "number":  116,
+        "cue":  "FIRE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F117",
+        "side":  "front",
+        "number":  117,
+        "cue":  "DOWN ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F118",
+        "side":  "front",
+        "number":  118,
+        "cue":  "PENNY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F119",
+        "side":  "front",
+        "number":  119,
+        "cue":  "PAPER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F120",
+        "side":  "front",
+        "number":  120,
+        "cue":  "KEY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F121",
+        "side":  "front",
+        "number":  121,
+        "cue":  "ROUND ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F122",
+        "side":  "front",
+        "number":  122,
+        "cue":  "BLUE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F123",
+        "side":  "front",
+        "number":  123,
+        "cue":  "FAST ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F124",
+        "side":  "front",
+        "number":  124,
+        "cue":  "CHEESE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F125",
+        "side":  "front",
+        "number":  125,
+        "cue":  "BUSY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F126",
+        "side":  "front",
+        "number":  126,
+        "cue":  "FISH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F127",
+        "side":  "front",
+        "number":  127,
+        "cue":  "RAIN ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F128",
+        "side":  "front",
+        "number":  128,
+        "cue":  "RICE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F129",
+        "side":  "front",
+        "number":  129,
+        "cue":  "MOON ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F130",
+        "side":  "front",
+        "number":  130,
+        "cue":  "EYE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F131",
+        "side":  "front",
+        "number":  131,
+        "cue":  "FACE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F132",
+        "side":  "front",
+        "number":  132,
+        "cue":  "WATER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F133",
+        "side":  "front",
+        "number":  133,
+        "cue":  "PLAY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F134",
+        "side":  "front",
+        "number":  134,
+        "cue":  "MOTOR ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F135",
+        "side":  "front",
+        "number":  135,
+        "cue":  "CASH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F136",
+        "side":  "front",
+        "number":  136,
+        "cue":  "HOUSE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F137",
+        "side":  "front",
+        "number":  137,
+        "cue":  "OPEN ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F138",
+        "side":  "front",
+        "number":  138,
+        "cue":  "OIL ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F139",
+        "side":  "front",
+        "number":  139,
+        "cue":  "HUMAN ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F140",
+        "side":  "front",
+        "number":  140,
+        "cue":  "DINNER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F141",
+        "side":  "front",
+        "number":  141,
+        "cue":  "HEART ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F142",
+        "side":  "front",
+        "number":  142,
+        "cue":  "COFFEE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F143",
+        "side":  "front",
+        "number":  143,
+        "cue":  "ELBOW ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F144",
+        "side":  "front",
+        "number":  144,
+        "cue":  "PEPPER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F145",
+        "side":  "front",
+        "number":  145,
+        "cue":  "BATH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F146",
+        "side":  "front",
+        "number":  146,
+        "cue":  "MEAT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F147",
+        "side":  "front",
+        "number":  147,
+        "cue":  "FOOT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F148",
+        "side":  "front",
+        "number":  148,
+        "cue":  "LOVE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F149",
+        "side":  "front",
+        "number":  149,
+        "cue":  "RED ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F150",
+        "side":  "front",
+        "number":  150,
+        "cue":  "DIRT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F151",
+        "side":  "front",
+        "number":  151,
+        "cue":  "SINGLE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F152",
+        "side":  "front",
+        "number":  152,
+        "cue":  "POCKET ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F153",
+        "side":  "front",
+        "number":  153,
+        "cue":  "COURT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F154",
+        "side":  "front",
+        "number":  154,
+        "cue":  "MAGIC ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F155",
+        "side":  "front",
+        "number":  155,
+        "cue":  "GROWING ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F156",
+        "side":  "front",
+        "number":  156,
+        "cue":  "MOTHER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F157",
+        "side":  "front",
+        "number":  157,
+        "cue":  "LIFE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F158",
+        "side":  "front",
+        "number":  158,
+        "cue":  "JUNK ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F159",
+        "side":  "front",
+        "number":  159,
+        "cue":  "CLUB ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F160",
+        "side":  "front",
+        "number":  160,
+        "cue":  "HOLY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F161",
+        "side":  "front",
+        "number":  161,
+        "cue":  "HAND ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F162",
+        "side":  "front",
+        "number":  162,
+        "cue":  "GIFT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F163",
+        "side":  "front",
+        "number":  163,
+        "cue":  "OH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F164",
+        "side":  "front",
+        "number":  164,
+        "cue":  "JUMP ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F165",
+        "side":  "front",
+        "number":  165,
+        "cue":  "SECURITY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F166",
+        "side":  "front",
+        "number":  166,
+        "cue":  "FAT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F167",
+        "side":  "front",
+        "number":  167,
+        "cue":  "KEEP ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F168",
+        "side":  "front",
+        "number":  168,
+        "cue":  "LAP ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F169",
+        "side":  "front",
+        "number":  169,
+        "cue":  "BARN ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F170",
+        "side":  "front",
+        "number":  170,
+        "cue":  "HIGH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F171",
+        "side":  "front",
+        "number":  171,
+        "cue":  "DEAD ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F172",
+        "side":  "front",
+        "number":  172,
+        "cue":  "WEDDING ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F173",
+        "side":  "front",
+        "number":  173,
+        "cue":  "GROUND ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F174",
+        "side":  "front",
+        "number":  174,
+        "cue":  "JACK ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F175",
+        "side":  "front",
+        "number":  175,
+        "cue":  "BARE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F176",
+        "side":  "front",
+        "number":  176,
+        "cue":  "PIT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F177",
+        "side":  "front",
+        "number":  177,
+        "cue":  "MAN ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F178",
+        "side":  "front",
+        "number":  178,
+        "cue":  "CHECK ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F179",
+        "side":  "front",
+        "number":  179,
+        "cue":  "FIELD ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F180",
+        "side":  "front",
+        "number":  180,
+        "cue":  "SEMI ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F181",
+        "side":  "front",
+        "number":  181,
+        "cue":  "APPLE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F182",
+        "side":  "front",
+        "number":  182,
+        "cue":  "EASTER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F183",
+        "side":  "front",
+        "number":  183,
+        "cue":  "CANDY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F184",
+        "side":  "front",
+        "number":  184,
+        "cue":  "MAKE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F185",
+        "side":  "front",
+        "number":  185,
+        "cue":  "ICE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F186",
+        "side":  "front",
+        "number":  186,
+        "cue":  "GET ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F187",
+        "side":  "front",
+        "number":  187,
+        "cue":  "LUNCH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F188",
+        "side":  "front",
+        "number":  188,
+        "cue":  "EVEN ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F189",
+        "side":  "front",
+        "number":  189,
+        "cue":  "KICK ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F190",
+        "side":  "front",
+        "number":  190,
+        "cue":  "DIRTY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F191",
+        "side":  "front",
+        "number":  191,
+        "cue":  "POP ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F192",
+        "side":  "front",
+        "number":  192,
+        "cue":  "BANANA ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F193",
+        "side":  "front",
+        "number":  193,
+        "cue":  "CREAM ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F194",
+        "side":  "front",
+        "number":  194,
+        "cue":  "LIGHT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F195",
+        "side":  "front",
+        "number":  195,
+        "cue":  "LAND ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F196",
+        "side":  "front",
+        "number":  196,
+        "cue":  "LEFT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F197",
+        "side":  "front",
+        "number":  197,
+        "cue":  "BETTER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F198",
+        "side":  "front",
+        "number":  198,
+        "cue":  "DOUBLE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F199",
+        "side":  "front",
+        "number":  199,
+        "cue":  "FRUIT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F200",
+        "side":  "front",
+        "number":  200,
+        "cue":  "GAME ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F201",
+        "side":  "front",
+        "number":  201,
+        "cue":  "HOT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F202",
+        "side":  "front",
+        "number":  202,
+        "cue":  "HOME ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F203",
+        "side":  "front",
+        "number":  203,
+        "cue":  "BASE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F204",
+        "side":  "front",
+        "number":  204,
+        "cue":  "JELLY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F205",
+        "side":  "front",
+        "number":  205,
+        "cue":  "DRAW ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F206",
+        "side":  "front",
+        "number":  206,
+        "cue":  "CANDLE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F207",
+        "side":  "front",
+        "number":  207,
+        "cue":  "NO ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F208",
+        "side":  "front",
+        "number":  208,
+        "cue":  "PIG ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F209",
+        "side":  "front",
+        "number":  209,
+        "cue":  "PERFECT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F210",
+        "side":  "front",
+        "number":  210,
+        "cue":  "NORTH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F211",
+        "side":  "front",
+        "number":  211,
+        "cue":  "FLOWER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F212",
+        "side":  "front",
+        "number":  212,
+        "cue":  "MOVING ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F213",
+        "side":  "front",
+        "number":  213,
+        "cue":  "NEVER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F214",
+        "side":  "front",
+        "number":  214,
+        "cue":  "BUSINESS ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F215",
+        "side":  "front",
+        "number":  215,
+        "cue":  "COW ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F216",
+        "side":  "front",
+        "number":  216,
+        "cue":  "MASTER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F217",
+        "side":  "front",
+        "number":  217,
+        "cue":  "DOOR ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F218",
+        "side":  "front",
+        "number":  218,
+        "cue":  "MID ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F219",
+        "side":  "front",
+        "number":  219,
+        "cue":  "HYPER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F220",
+        "side":  "front",
+        "number":  220,
+        "cue":  "COLD ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F221",
+        "side":  "front",
+        "number":  221,
+        "cue":  "GOLDEN ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F222",
+        "side":  "front",
+        "number":  222,
+        "cue":  "SCREW ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F223",
+        "side":  "front",
+        "number":  223,
+        "cue":  "FOOD ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F224",
+        "side":  "front",
+        "number":  224,
+        "cue":  "PAY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F225",
+        "side":  "front",
+        "number":  225,
+        "cue":  "SHORT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F226",
+        "side":  "front",
+        "number":  226,
+        "cue":  "CHERRY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F227",
+        "side":  "front",
+        "number":  227,
+        "cue":  "ROCK ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F228",
+        "side":  "front",
+        "number":  228,
+        "cue":  "CHICKEN ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F229",
+        "side":  "front",
+        "number":  229,
+        "cue":  "SEA ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F230",
+        "side":  "front",
+        "number":  230,
+        "cue":  "JUST ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F231",
+        "side":  "front",
+        "number":  231,
+        "cue":  "CHAIN ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F232",
+        "side":  "front",
+        "number":  232,
+        "cue":  "MOUTH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F233",
+        "side":  "front",
+        "number":  233,
+        "cue":  "HOLD ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F234",
+        "side":  "front",
+        "number":  234,
+        "cue":  "SHOE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F235",
+        "side":  "front",
+        "number":  235,
+        "cue":  "SHOPPING ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F236",
+        "side":  "front",
+        "number":  236,
+        "cue":  "EVENING ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F237",
+        "side":  "front",
+        "number":  237,
+        "cue":  "FULL ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F238",
+        "side":  "front",
+        "number":  238,
+        "cue":  "CAT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F239",
+        "side":  "front",
+        "number":  239,
+        "cue":  "GREAT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F240",
+        "side":  "front",
+        "number":  240,
+        "cue":  "FRENCH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F241",
+        "side":  "front",
+        "number":  241,
+        "cue":  "PICNIC ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F242",
+        "side":  "front",
+        "number":  242,
+        "cue":  "ODD ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F243",
+        "side":  "front",
+        "number":  243,
+        "cue":  "BEST ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F244",
+        "side":  "front",
+        "number":  244,
+        "cue":  "FLASH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F245",
+        "side":  "front",
+        "number":  245,
+        "cue":  "JET ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F246",
+        "side":  "front",
+        "number":  246,
+        "cue":  "SEARCH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F247",
+        "side":  "front",
+        "number":  247,
+        "cue":  "NOSE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F248",
+        "side":  "front",
+        "number":  248,
+        "cue":  "MICRO ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F249",
+        "side":  "front",
+        "number":  249,
+        "cue":  "EGG ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "F250",
+        "side":  "front",
+        "number":  250,
+        "cue":  "FINE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B001",
+        "side":  "back",
+        "number":  1,
+        "cue":  "____ GUARD",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B002",
+        "side":  "back",
+        "number":  2,
+        "cue":  "____ SILENT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B003",
+        "side":  "back",
+        "number":  3,
+        "cue":  "____ COURT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B004",
+        "side":  "back",
+        "number":  4,
+        "cue":  "____ LANGUAGE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B005",
+        "side":  "back",
+        "number":  5,
+        "cue":  "____ STORM",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B006",
+        "side":  "back",
+        "number":  6,
+        "cue":  "____ POTATO",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B007",
+        "side":  "back",
+        "number":  7,
+        "cue":  "____ POWDER",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B008",
+        "side":  "back",
+        "number":  8,
+        "cue":  "SOUTH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B009",
+        "side":  "back",
+        "number":  9,
+        "cue":  "____ WATER",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B010",
+        "side":  "back",
+        "number":  10,
+        "cue":  "____ CHIP",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B011",
+        "side":  "back",
+        "number":  11,
+        "cue":  "____ DOLLAR",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B012",
+        "side":  "back",
+        "number":  12,
+        "cue":  "____ GEAR",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B013",
+        "side":  "back",
+        "number":  13,
+        "cue":  "SOCIAL ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B014",
+        "side":  "back",
+        "number":  14,
+        "cue":  "TIME ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B015",
+        "side":  "back",
+        "number":  15,
+        "cue":  "TOOTH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B016",
+        "side":  "back",
+        "number":  16,
+        "cue":  "____ WASH",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B017",
+        "side":  "back",
+        "number":  17,
+        "cue":  "____ CHILD",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B018",
+        "side":  "back",
+        "number":  18,
+        "cue":  "SPOILED ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B019",
+        "side":  "back",
+        "number":  19,
+        "cue":  "____ MEAT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B020",
+        "side":  "back",
+        "number":  20,
+        "cue":  "TRUCK ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B021",
+        "side":  "back",
+        "number":  21,
+        "cue":  "TAX ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B022",
+        "side":  "back",
+        "number":  22,
+        "cue":  "WILD ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B023",
+        "side":  "back",
+        "number":  23,
+        "cue":  "____ BREAK",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B024",
+        "side":  "back",
+        "number":  24,
+        "cue":  "____ FLOOR",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B025",
+        "side":  "back",
+        "number":  25,
+        "cue":  "SUN ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B026",
+        "side":  "back",
+        "number":  26,
+        "cue":  "SURE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B027",
+        "side":  "back",
+        "number":  27,
+        "cue":  "____ DANCE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B028",
+        "side":  "back",
+        "number":  28,
+        "cue":  "____ WINE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B029",
+        "side":  "back",
+        "number":  29,
+        "cue":  "____ LESS",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B030",
+        "side":  "back",
+        "number":  30,
+        "cue":  "TAIL ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B031",
+        "side":  "back",
+        "number":  31,
+        "cue":  "____ AGE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B032",
+        "side":  "back",
+        "number":  32,
+        "cue":  "____ POT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B033",
+        "side":  "back",
+        "number":  33,
+        "cue":  "SWEET ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B034",
+        "side":  "back",
+        "number":  34,
+        "cue":  "____ FATHER",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B035",
+        "side":  "back",
+        "number":  35,
+        "cue":  "STOCK ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B036",
+        "side":  "back",
+        "number":  36,
+        "cue":  "SUPER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B037",
+        "side":  "back",
+        "number":  37,
+        "cue":  "____ NAME",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B038",
+        "side":  "back",
+        "number":  38,
+        "cue":  "____ WEIGHT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B039",
+        "side":  "back",
+        "number":  39,
+        "cue":  "TENNIS ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B040",
+        "side":  "back",
+        "number":  40,
+        "cue":  "____ MATE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B041",
+        "side":  "back",
+        "number":  41,
+        "cue":  "TOP ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B042",
+        "side":  "back",
+        "number":  42,
+        "cue":  "____ BLUE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B043",
+        "side":  "back",
+        "number":  43,
+        "cue":  "____ DUTY",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B044",
+        "side":  "back",
+        "number":  44,
+        "cue":  "____ CUP",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B045",
+        "side":  "back",
+        "number":  45,
+        "cue":  "____ EVER",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B046",
+        "side":  "back",
+        "number":  46,
+        "cue":  "WHITE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B047",
+        "side":  "back",
+        "number":  47,
+        "cue":  "____ FRY",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B048",
+        "side":  "back",
+        "number":  48,
+        "cue":  "____ PAPER",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B049",
+        "side":  "back",
+        "number":  49,
+        "cue":  "____ OIL",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B050",
+        "side":  "back",
+        "number":  50,
+        "cue":  "SUB ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B051",
+        "side":  "back",
+        "number":  51,
+        "cue":  "SPIT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B052",
+        "side":  "back",
+        "number":  52,
+        "cue":  "____ PIT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B053",
+        "side":  "back",
+        "number":  53,
+        "cue":  "____ BUG",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B054",
+        "side":  "back",
+        "number":  54,
+        "cue":  "STRIP ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B055",
+        "side":  "back",
+        "number":  55,
+        "cue":  "SMOOTH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B056",
+        "side":  "back",
+        "number":  56,
+        "cue":  "____ WELL",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B057",
+        "side":  "back",
+        "number":  57,
+        "cue":  "SWEAT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B058",
+        "side":  "back",
+        "number":  58,
+        "cue":  "SIDE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B059",
+        "side":  "back",
+        "number":  59,
+        "cue":  "TEAM ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B060",
+        "side":  "back",
+        "number":  60,
+        "cue":  "SOUND ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B061",
+        "side":  "back",
+        "number":  61,
+        "cue":  "STRAIGHT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B062",
+        "side":  "back",
+        "number":  62,
+        "cue":  "SNOW ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B063",
+        "side":  "back",
+        "number":  63,
+        "cue":  "____ DRUM",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B064",
+        "side":  "back",
+        "number":  64,
+        "cue":  "BALL ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B065",
+        "side":  "back",
+        "number":  65,
+        "cue":  "____ BRUSH",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B066",
+        "side":  "back",
+        "number":  66,
+        "cue":  "WATER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B067",
+        "side":  "back",
+        "number":  67,
+        "cue":  "SPARE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B068",
+        "side":  "back",
+        "number":  68,
+        "cue":  "____ LOAD",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B069",
+        "side":  "back",
+        "number":  69,
+        "cue":  "STRING ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B070",
+        "side":  "back",
+        "number":  70,
+        "cue":  "____ ROOM",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B071",
+        "side":  "back",
+        "number":  71,
+        "cue":  "____ CHOCOLATE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B072",
+        "side":  "back",
+        "number":  72,
+        "cue":  "TIGHT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B073",
+        "side":  "back",
+        "number":  73,
+        "cue":  "____ BODY",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B074",
+        "side":  "back",
+        "number":  74,
+        "cue":  "____ BEAN",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B075",
+        "side":  "back",
+        "number":  75,
+        "cue":  "SHAKE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B076",
+        "side":  "back",
+        "number":  76,
+        "cue":  "____ GREEN",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B077",
+        "side":  "back",
+        "number":  77,
+        "cue":  "THANK ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B078",
+        "side":  "back",
+        "number":  78,
+        "cue":  "____ GLOVE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B079",
+        "side":  "back",
+        "number":  79,
+        "cue":  "____ POLE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B080",
+        "side":  "back",
+        "number":  80,
+        "cue":  "____ PARTY",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B081",
+        "side":  "back",
+        "number":  81,
+        "cue":  "____ AID",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B082",
+        "side":  "back",
+        "number":  82,
+        "cue":  "____ DOG",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B083",
+        "side":  "back",
+        "number":  83,
+        "cue":  "____ CORN",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B084",
+        "side":  "back",
+        "number":  84,
+        "cue":  "____ BITE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B085",
+        "side":  "back",
+        "number":  85,
+        "cue":  "____ STORY",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B086",
+        "side":  "back",
+        "number":  86,
+        "cue":  "____ CLASS",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B087",
+        "side":  "back",
+        "number":  87,
+        "cue":  "____ PAD",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B088",
+        "side":  "back",
+        "number":  88,
+        "cue":  "____ MARK",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B089",
+        "side":  "back",
+        "number":  89,
+        "cue":  "____ TANK",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B090",
+        "side":  "back",
+        "number":  90,
+        "cue":  "____ BELLY",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B091",
+        "side":  "back",
+        "number":  91,
+        "cue":  "____ LIMIT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B092",
+        "side":  "back",
+        "number":  92,
+        "cue":  "____ BERRY",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B093",
+        "side":  "back",
+        "number":  93,
+        "cue":  "____ BREAD",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B094",
+        "side":  "back",
+        "number":  94,
+        "cue":  "____ CAKE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B095",
+        "side":  "back",
+        "number":  95,
+        "cue":  "____ BAG",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B096",
+        "side":  "back",
+        "number":  96,
+        "cue":  "____ CASE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B097",
+        "side":  "back",
+        "number":  97,
+        "cue":  "____ CLUB",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B098",
+        "side":  "back",
+        "number":  98,
+        "cue":  "VEGETABLE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B099",
+        "side":  "back",
+        "number":  99,
+        "cue":  "____ FRAME",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B100",
+        "side":  "back",
+        "number":  100,
+        "cue":  "____ PIE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B101",
+        "side":  "back",
+        "number":  101,
+        "cue":  "____ PRINT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B102",
+        "side":  "back",
+        "number":  102,
+        "cue":  "____ SHOWER",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B103",
+        "side":  "back",
+        "number":  103,
+        "cue":  "____ BLOCK",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B104",
+        "side":  "back",
+        "number":  104,
+        "cue":  "____ LIGHT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B105",
+        "side":  "back",
+        "number":  105,
+        "cue":  "SHOW ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B106",
+        "side":  "back",
+        "number":  106,
+        "cue":  "____ FLY",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B107",
+        "side":  "back",
+        "number":  107,
+        "cue":  "____ BOOK",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B108",
+        "side":  "back",
+        "number":  108,
+        "cue":  "____ HOUSE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B109",
+        "side":  "back",
+        "number":  109,
+        "cue":  "SOFT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B110",
+        "side":  "back",
+        "number":  110,
+        "cue":  "____ FEE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B111",
+        "side":  "back",
+        "number":  111,
+        "cue":  "____ BUSINESS",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B112",
+        "side":  "back",
+        "number":  112,
+        "cue":  "____ BURN",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B113",
+        "side":  "back",
+        "number":  113,
+        "cue":  "____ BIRD",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B114",
+        "side":  "back",
+        "number":  114,
+        "cue":  "____ PAINT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B115",
+        "side":  "back",
+        "number":  115,
+        "cue":  "____ BONE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B116",
+        "side":  "back",
+        "number":  116,
+        "cue":  "____ LIFE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B117",
+        "side":  "back",
+        "number":  117,
+        "cue":  "____ FRIEND",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B118",
+        "side":  "back",
+        "number":  118,
+        "cue":  "SOUL ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B119",
+        "side":  "back",
+        "number":  119,
+        "cue":  "SO ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B120",
+        "side":  "back",
+        "number":  120,
+        "cue":  "____ DONE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B121",
+        "side":  "back",
+        "number":  121,
+        "cue":  "TEA ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B122",
+        "side":  "back",
+        "number":  122,
+        "cue":  "TEST ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B123",
+        "side":  "back",
+        "number":  123,
+        "cue":  "____ JAM",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B124",
+        "side":  "back",
+        "number":  124,
+        "cue":  "TRAIN ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B125",
+        "side":  "back",
+        "number":  125,
+        "cue":  "TOILET ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B126",
+        "side":  "back",
+        "number":  126,
+        "cue":  "____ BED",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B127",
+        "side":  "back",
+        "number":  127,
+        "cue":  "____ HARD",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B128",
+        "side":  "back",
+        "number":  128,
+        "cue":  "____ KEY",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B129",
+        "side":  "back",
+        "number":  129,
+        "cue":  "____ WORD",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B130",
+        "side":  "back",
+        "number":  130,
+        "cue":  "____ BAND",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B131",
+        "side":  "back",
+        "number":  131,
+        "cue":  "____ BAR",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B132",
+        "side":  "back",
+        "number":  132,
+        "cue":  "____ FIGHT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B133",
+        "side":  "back",
+        "number":  133,
+        "cue":  "SPRING ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B134",
+        "side":  "back",
+        "number":  134,
+        "cue":  "____ WORK",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B135",
+        "side":  "back",
+        "number":  135,
+        "cue":  "TOUGH ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B136",
+        "side":  "back",
+        "number":  136,
+        "cue":  "____ CUT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B137",
+        "side":  "back",
+        "number":  137,
+        "cue":  "SMALL ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B138",
+        "side":  "back",
+        "number":  138,
+        "cue":  "____ GOOD",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B139",
+        "side":  "back",
+        "number":  139,
+        "cue":  "____ SAUCE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B140",
+        "side":  "back",
+        "number":  140,
+        "cue":  "____ FISH",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B141",
+        "side":  "back",
+        "number":  141,
+        "cue":  "____ COAT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B142",
+        "side":  "back",
+        "number":  142,
+        "cue":  "____ DRIVER",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B143",
+        "side":  "back",
+        "number":  143,
+        "cue":  "____ HORSE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B144",
+        "side":  "back",
+        "number":  144,
+        "cue":  "____ GUESS",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B145",
+        "side":  "back",
+        "number":  145,
+        "cue":  "____ BEER",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B146",
+        "side":  "back",
+        "number":  146,
+        "cue":  "____ TIME",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B147",
+        "side":  "back",
+        "number":  147,
+        "cue":  "____ MARKET",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B148",
+        "side":  "back",
+        "number":  148,
+        "cue":  "____ FAIR",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B149",
+        "side":  "back",
+        "number":  149,
+        "cue":  "____ HOUR",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B150",
+        "side":  "back",
+        "number":  150,
+        "cue":  "WELCOME ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B151",
+        "side":  "back",
+        "number":  151,
+        "cue":  "____ SPOT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B152",
+        "side":  "back",
+        "number":  152,
+        "cue":  "STAR ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B153",
+        "side":  "back",
+        "number":  153,
+        "cue":  "____ DUCK",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B154",
+        "side":  "back",
+        "number":  154,
+        "cue":  "____ SUIT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B155",
+        "side":  "back",
+        "number":  155,
+        "cue":  "____ PICK",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B156",
+        "side":  "back",
+        "number":  156,
+        "cue":  "____ FIELD",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B157",
+        "side":  "back",
+        "number":  157,
+        "cue":  "____ STOOL",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B158",
+        "side":  "back",
+        "number":  158,
+        "cue":  "____ SKATE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B159",
+        "side":  "back",
+        "number":  159,
+        "cue":  "UPPER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B160",
+        "side":  "back",
+        "number":  160,
+        "cue":  "____ REST",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B161",
+        "side":  "back",
+        "number":  161,
+        "cue":  "____ CHANCE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B162",
+        "side":  "back",
+        "number":  162,
+        "cue":  "____ BOARD",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B163",
+        "side":  "back",
+        "number":  163,
+        "cue":  "SLOW ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B164",
+        "side":  "back",
+        "number":  164,
+        "cue":  "____ DATE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B165",
+        "side":  "back",
+        "number":  165,
+        "cue":  "WHAT\u0027S ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B166",
+        "side":  "back",
+        "number":  166,
+        "cue":  "____ JOB",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B167",
+        "side":  "back",
+        "number":  167,
+        "cue":  "____ DOOR",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B168",
+        "side":  "back",
+        "number":  168,
+        "cue":  "____ DRIVE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B169",
+        "side":  "back",
+        "number":  169,
+        "cue":  "____ BEE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B170",
+        "side":  "back",
+        "number":  170,
+        "cue":  "____ CLOCK",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B171",
+        "side":  "back",
+        "number":  171,
+        "cue":  "____ FEET",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B172",
+        "side":  "back",
+        "number":  172,
+        "cue":  "____ BALL",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B173",
+        "side":  "back",
+        "number":  173,
+        "cue":  "____ PEN",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B174",
+        "side":  "back",
+        "number":  174,
+        "cue":  "____ SHRINE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B175",
+        "side":  "back",
+        "number":  175,
+        "cue":  "____ BEAR",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B176",
+        "side":  "back",
+        "number":  176,
+        "cue":  "SPOT ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B177",
+        "side":  "back",
+        "number":  177,
+        "cue":  "____ TAG",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B178",
+        "side":  "back",
+        "number":  178,
+        "cue":  "____ CREAM",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B179",
+        "side":  "back",
+        "number":  179,
+        "cue":  "____ JUICE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B180",
+        "side":  "back",
+        "number":  180,
+        "cue":  "____ POWER",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B181",
+        "side":  "back",
+        "number":  181,
+        "cue":  "____ ACHE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B182",
+        "side":  "back",
+        "number":  182,
+        "cue":  "____ HOLE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B183",
+        "side":  "back",
+        "number":  183,
+        "cue":  "____ CONTROL",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B184",
+        "side":  "back",
+        "number":  184,
+        "cue":  "____ TABLE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B185",
+        "side":  "back",
+        "number":  185,
+        "cue":  "____ SEAT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B186",
+        "side":  "back",
+        "number":  186,
+        "cue":  "____ OFFICE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B187",
+        "side":  "back",
+        "number":  187,
+        "cue":  "____ FLOW",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B188",
+        "side":  "back",
+        "number":  188,
+        "cue":  "WINE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B189",
+        "side":  "back",
+        "number":  189,
+        "cue":  "____ DOWN",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B190",
+        "side":  "back",
+        "number":  190,
+        "cue":  "____ FLAKES",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B191",
+        "side":  "back",
+        "number":  191,
+        "cue":  "STIFF ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B192",
+        "side":  "back",
+        "number":  192,
+        "cue":  "____ BASKET",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B193",
+        "side":  "back",
+        "number":  193,
+        "cue":  "____ FACE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B194",
+        "side":  "back",
+        "number":  194,
+        "cue":  "____ STOP",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B195",
+        "side":  "back",
+        "number":  195,
+        "cue":  "____ STAR",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B196",
+        "side":  "back",
+        "number":  196,
+        "cue":  "____ STATION",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B197",
+        "side":  "back",
+        "number":  197,
+        "cue":  "SUMMER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B198",
+        "side":  "back",
+        "number":  198,
+        "cue":  "____ FREE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B199",
+        "side":  "back",
+        "number":  199,
+        "cue":  "____ BLANKET",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B200",
+        "side":  "back",
+        "number":  200,
+        "cue":  "____ NIGHT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B201",
+        "side":  "back",
+        "number":  201,
+        "cue":  "____ SALAD",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B202",
+        "side":  "back",
+        "number":  202,
+        "cue":  "____ RING",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B203",
+        "side":  "back",
+        "number":  203,
+        "cue":  "SPEED ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B204",
+        "side":  "back",
+        "number":  204,
+        "cue":  "____ SHOP",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B205",
+        "side":  "back",
+        "number":  205,
+        "cue":  "____ GUN",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B206",
+        "side":  "back",
+        "number":  206,
+        "cue":  "TOO ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B207",
+        "side":  "back",
+        "number":  207,
+        "cue":  "SILVER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B208",
+        "side":  "back",
+        "number":  208,
+        "cue":  "____ HAND",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B209",
+        "side":  "back",
+        "number":  209,
+        "cue":  "SOUR ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B210",
+        "side":  "back",
+        "number":  210,
+        "cue":  "SITTING ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B211",
+        "side":  "back",
+        "number":  211,
+        "cue":  "____ BELL",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B212",
+        "side":  "back",
+        "number":  212,
+        "cue":  "____ FIRE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B213",
+        "side":  "back",
+        "number":  213,
+        "cue":  "____ FRONT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B214",
+        "side":  "back",
+        "number":  214,
+        "cue":  "THIRD ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B215",
+        "side":  "back",
+        "number":  215,
+        "cue":  "____ EGG",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B216",
+        "side":  "back",
+        "number":  216,
+        "cue":  "____ TICKET",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B217",
+        "side":  "back",
+        "number":  217,
+        "cue":  "____ FOOD",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B218",
+        "side":  "back",
+        "number":  218,
+        "cue":  "____ WALK",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B219",
+        "side":  "back",
+        "number":  219,
+        "cue":  "____ CYCLE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B220",
+        "side":  "back",
+        "number":  220,
+        "cue":  "____ DROP",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B221",
+        "side":  "back",
+        "number":  221,
+        "cue":  "____ ORDER",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B222",
+        "side":  "back",
+        "number":  222,
+        "cue":  "TRAINING ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B223",
+        "side":  "back",
+        "number":  223,
+        "cue":  "____ BENCH",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B224",
+        "side":  "back",
+        "number":  224,
+        "cue":  "____ GROWN",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B225",
+        "side":  "back",
+        "number":  225,
+        "cue":  "WIDE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B226",
+        "side":  "back",
+        "number":  226,
+        "cue":  "TREE ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B227",
+        "side":  "back",
+        "number":  227,
+        "cue":  "____ LAND",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B228",
+        "side":  "back",
+        "number":  228,
+        "cue":  "TROPICAL ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B229",
+        "side":  "back",
+        "number":  229,
+        "cue":  "UNDER ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B230",
+        "side":  "back",
+        "number":  230,
+        "cue":  "____ DOLL",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B231",
+        "side":  "back",
+        "number":  231,
+        "cue":  "____ COURSE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B232",
+        "side":  "back",
+        "number":  232,
+        "cue":  "____ FINGER",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B233",
+        "side":  "back",
+        "number":  233,
+        "cue":  "____ COW",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B234",
+        "side":  "back",
+        "number":  234,
+        "cue":  "WET ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B235",
+        "side":  "back",
+        "number":  235,
+        "cue":  "____ SERVICE",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B236",
+        "side":  "back",
+        "number":  236,
+        "cue":  "WORLD ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B237",
+        "side":  "back",
+        "number":  237,
+        "cue":  "____ NECK",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B238",
+        "side":  "back",
+        "number":  238,
+        "cue":  "TRAFFIC ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B239",
+        "side":  "back",
+        "number":  239,
+        "cue":  "____ BOWL",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B240",
+        "side":  "back",
+        "number":  240,
+        "cue":  "____ MOUTH",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B241",
+        "side":  "back",
+        "number":  241,
+        "cue":  "____ GUY",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B242",
+        "side":  "back",
+        "number":  242,
+        "cue":  "____ GLASS",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B243",
+        "side":  "back",
+        "number":  243,
+        "cue":  "____ BOAT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B244",
+        "side":  "back",
+        "number":  244,
+        "cue":  "____ LUCK",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B245",
+        "side":  "back",
+        "number":  245,
+        "cue":  "____ SHOT",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B246",
+        "side":  "back",
+        "number":  246,
+        "cue":  "UP ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B247",
+        "side":  "back",
+        "number":  247,
+        "cue":  "SKY ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B248",
+        "side":  "back",
+        "number":  248,
+        "cue":  "____ TOWN",
+        "blankPosition":  "before"
+    },
+    {
+        "id":  "B249",
+        "side":  "back",
+        "number":  249,
+        "cue":  "WINDOW ____",
+        "blankPosition":  "after"
+    },
+    {
+        "id":  "B250",
+        "side":  "back",
+        "number":  250,
+        "cue":  "____ KEEPER",
+        "blankPosition":  "before"
+    }
+]
