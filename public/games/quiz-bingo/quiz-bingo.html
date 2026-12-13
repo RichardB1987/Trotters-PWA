@@ -481,7 +481,7 @@
         /* One accent per modifier */
         .modifier-callout.token-rush { border-left-color: var(--mod-rush); background: #fff3bf; }
         .modifier-callout.danger-zone { border-left-color: var(--mod-danger); background: #ffe3e0; }
-        .modifier-callout.double-or-nothing { border-left-color: var(--mod-double); background: #ece5ff; }
+        .modifier-callout.double-mark { border-left-color: var(--mod-double); background: #ece5ff; }
 
         .controls {
             display: grid;
@@ -554,7 +554,7 @@
             background: var(--paper);
             color: var(--ink);
         }
-        /* Respin: a physical-token action, only live before the question is revealed */
+        /* Respin: a host/round re-spin, only live before the question is revealed */
         .btn-respin {
             background: var(--cat-2);
             color: #ffffff;
@@ -803,11 +803,10 @@
             <!-- 1. Spending Tokens -->
             <section class="guide-section">
                 <div class="guide-heading">Spending Tokens</div>
-                <p class="guide-text">Start with <strong>2 tokens</strong>. Earn <strong>+1 token</strong> for a completed line or answering right on an already-completed category colour.</p>
+                <p class="guide-text">Start with <strong>2 tokens</strong>. Earn <strong>+1 token</strong> for a completed line or answering right on an already-completed category colour (plus any tokens won from Token Rush).</p>
                 <ul class="guide-list">
-                    <li><span class="guide-item-name">Respin · 1 Token (first come, first served)</span> — spin again for a new category. Unrevealed question goes back in the pool; locked modifier stays.</li>
-                    <li><span class="guide-item-name">Wild Colour · 2 Tokens (first come, first served)</span> — counts the spun category as any colour on your card.</li>
-                    <li><span class="guide-item-name">Mute · 3 Tokens</span> — mute one opponent for the round. No back-to-back mutes on the same player.</li>
+                    <li><span class="guide-item-name">Wild Square · 1 Token</span> — mark any single square on your card instead of the spun colour.</li>
+                    <li><span class="guide-item-name">Block / Freeze · 2 Tokens</span> — pick one opponent: even if they answer the next question right, they cannot mark a square this round.</li>
                 </ul>
             </section>
 
@@ -816,9 +815,9 @@
                 <div class="guide-heading">Modifiers</div>
                 <p class="guide-text">Triggers every <strong>4–6 new spins</strong> (respins don't count), with on-screen and voice callouts. Clears on Next Round; stays locked across a Respin.</p>
                 <ul class="guide-list">
-                    <li><span class="guide-item-name">Token Rush</span> — right = <strong>+2 tokens</strong> &amp; mark square.</li>
-                    <li><span class="guide-item-name">Danger Zone</span> — right = mark square; wrong = <strong>−1 token</strong> (or <strong>−1 square</strong> if at 0 tokens).</li>
-                    <li><span class="guide-item-name">Double or Nothing</span> — right = <strong>+2 tokens</strong> &amp; mark square; wrong = lose all tokens (squares safe).</li>
+                    <li><span class="guide-item-name">Double Mark</span> — right = mark <strong>2 squares</strong> (1 matching + 1 bonus); wrong = nothing happens.</li>
+                    <li><span class="guide-item-name">Token Rush</span> — right = <strong>+2 tokens</strong> &amp; mark your square; wrong = nothing happens.</li>
+                    <li><span class="guide-item-name">Danger Zone</span> — right = mark your square; wrong = <strong>−1 token</strong> (minimum 0 — a marked square is never removed).</li>
                 </ul>
             </section>
 
@@ -832,7 +831,7 @@
             <div class="top-banner-header">
                 <div class="category-title" id="bannerTitle">🎯 Quiz Bingo Wheel</div>
                 <div class="banner-actions">
-                    <button id="modifierToggle" class="mode-btn modifier-toggle" onclick="toggleModifiers()" aria-pressed="true" title="Modifier rounds are ON — click to turn off">Modifiers:<span class="mod-state">ON</span></button>
+                    <button id="modifierToggle" class="mode-btn modifier-toggle is-off" onclick="toggleModifiers()" aria-pressed="false" title="Modifier rounds are OFF — click to turn on">Modifiers:<span class="mod-state">OFF</span></button>
                     <button id="resetBtn" class="mode-btn" onclick="resetProgress()">Fresh Deck</button>
                 </div>
             </div>
@@ -868,7 +867,7 @@
                 <button id="spinBtn" class="btn-wheel" onclick="spinWheel()">🎡 Spin Category Wheel</button>
                 <button id="revealQuestionBtn" class="btn-primary" onclick="revealQuestion()" disabled>Reveal Question</button>
                 <button id="revealAnswerBtn" class="btn-gold" onclick="revealAnswer()" disabled>Reveal Answer</button>
-                <button id="respinBtn" class="btn-respin" onclick="respinWheel()" disabled>🔁 Respin · 1 Token</button>
+                <button id="respinBtn" class="btn-respin" onclick="respinWheel()" disabled>🔁 Respin</button>
                 <button id="repeatBtn" class="btn-ghost" onclick="repeatReading()" disabled>🔊 Repeat</button>
                 <button id="nextRoundBtn" class="btn-ghost" onclick="nextRound()" disabled>Next Round</button>
                 <a href="/game-hub.html" class="btn-link btn-back">Back to Games Hub</a>
@@ -910,22 +909,22 @@
         const MODIFIER_SPIN_MAX = 6;
         const MODIFIERS = [
             {
+                id: 'double-mark',
+                name: 'Double Mark',
+                rule: 'Answer correctly to mark 2 squares — your matching square plus 1 bonus. Get it wrong and nothing happens.',
+                speech: 'Modifier round. Double Mark. Answer correctly to mark two squares, your matching square plus one bonus. Get it wrong and nothing happens.'
+            },
+            {
                 id: 'token-rush',
                 name: 'Token Rush',
-                rule: 'Answer correctly to earn +2 tokens and mark your square.',
-                speech: 'Modifier round. Token Rush. Answer correctly to earn two extra tokens and mark your square.'
+                rule: 'Answer correctly to earn +2 tokens and mark your square. Get it wrong and nothing happens.',
+                speech: 'Modifier round. Token Rush. Answer correctly to earn two extra tokens and mark your square. Get it wrong and nothing happens.'
             },
             {
                 id: 'danger-zone',
                 name: 'Danger Zone',
-                rule: 'Answer correctly to stay safe and mark your square. Get it wrong and you lose 1 token — or unmark 1 square if you hold none.',
-                speech: 'Modifier round. Danger Zone. Answer correctly to stay safe and mark your square. Answer incorrectly and you lose one token, or unmark one square if you have no tokens.'
-            },
-            {
-                id: 'double-or-nothing',
-                name: 'Double or Nothing',
-                rule: 'Answer correctly to earn +2 tokens and mark your square. Get it wrong and you lose every token you hold.',
-                speech: 'Modifier round. Double or Nothing. Answer correctly to earn two extra tokens and mark your square. Answer incorrectly and you lose all of your tokens.'
+                rule: 'Answer correctly to mark your square. Get it wrong and you lose 1 token — you never lose a marked square.',
+                speech: 'Modifier round. Danger Zone. Answer correctly to mark your square. Answer incorrectly and you lose one token. You never lose a marked square.'
             }
         ];
 
@@ -960,7 +959,7 @@
         let preferredSpeechVoice = null;
         let lastDrawReshuffled = false;
         let speechTimer = null;  // pending lead-in timer for the next utterance
-        let modifiersEnabled = true;          // main-screen toggle, defaults ON
+        let modifiersEnabled = false;         // main-screen toggle, defaults OFF
         let activeModifier = null;            // modifier locked onto the current round
         let lastModifierId = null;            // avoids the same modifier twice in a row
         let spinsSinceModifier = 0;
@@ -1344,10 +1343,10 @@
             startSpin(false);
         }
 
-        // A respin costs one physical token and is only allowed before the
-        // question is revealed. It re-spins the wheel, keeps the locked modifier,
-        // does NOT advance the modifier countdown, and puts the unrevealed
-        // question back into the pool so no question is ever burned.
+        // A respin is just a host/round re-spin, only allowed before the question
+        // is revealed. It re-spins the wheel, keeps the locked modifier, does NOT
+        // advance the modifier countdown, and puts the unrevealed question back
+        // into the pool so no question is ever burned.
         function respinWheel() {
             if (stage !== STAGE.LANDED) return;
             if (drawSnapshot) {
@@ -1419,7 +1418,7 @@
                 return;
             }
             if (isRespin) {
-                setStatus('Respin spent 1 token — the locked modifier still stands');
+                setStatus('Respun — the locked modifier still stands');
             } else if (lastDrawReshuffled) {
                 setStatus(`Every ${currentCategory} question has been used — that category was reshuffled`);
             }
@@ -1536,7 +1535,8 @@
             window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
         }
 
-        // Modifiers start ON with a fresh 4-6 spin countdown.
+        // Modifiers start OFF; the toggle turns modifier rounds on. The 4-6 spin
+        // countdown is still armed so it is ready the moment they are switched on.
         updateModifierToggle();
         resetModifierCountdown();
 
