@@ -124,6 +124,123 @@
         }
         .uno-spin-card:hover .card-footer { color: #ffffff; }
 
+        /* LCR Wild tile only: colourful lime/emerald spiral under a psychedelic
+           rainbow swirl, brushed-silver bezel, blue/red/black L-C-R dice and a
+           rainbow WILD wordmark (from the LCR Wild tin art). Colours mirror
+           games/lcr-wild so the tile can't drift; the hub links no shared
+           stylesheet. */
+        .lcr-wild-card {
+            --lcr-lime: #8ccf0b;
+            --lcr-emerald: #0f7a3f;
+            --lcr-red: #e63329;
+            --lcr-blue: #175fd6;
+            --lcr-gold: #f7b500;
+            --lcr-ink: #14210c;
+            position: relative;
+            overflow: hidden;
+            padding: 1.5rem 1.8rem 1.9rem;
+            color: #ffffff;
+            border: 3px solid var(--lcr-ink);
+            background-color: #5fbf2e;
+            background-image:
+                repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, 0) 0deg 9deg, rgba(255, 255, 255, 0.10) 9deg 18deg),
+                repeating-radial-gradient(circle at 50% 50%, rgba(164, 217, 74, 0.32) 0 18px, rgba(15, 122, 63, 0.42) 18px 36px),
+                conic-gradient(from 90deg at 50% 50%, #a4d94a, #1faa59, #109a9a, #175fd6, #7a2ff2, #d81c8a, #f7b500, #8ccf0b, #a4d94a);
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35), 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+        .lcr-wild-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: conic-gradient(from 210deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0.16) 40%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.2) 80%, rgba(255, 255, 255, 0) 100%);
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .lcr-wild-card > * { position: relative; z-index: 1; }
+        .lcr-wild-card .icon-box {
+            flex: 0 0 auto;
+            width: 52px;
+            height: 52px;
+            padding: 0;
+            background: radial-gradient(circle at 50% 40%, #f6f8f6, #aab2ab);
+            border: 3px solid var(--lcr-ink);
+            border-radius: 50%;
+            box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.6);
+        }
+        .lcr-wild-card .icon-box svg { width: 100%; height: 100%; }
+        .lcr-wild-card h2 {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.3rem;
+            font-family: 'Arial Black', Impact, system-ui, sans-serif;
+            font-weight: 900;
+            font-size: 1.55rem;
+            line-height: 1;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .lcr-wild-card .lcr-dice { display: inline-flex; gap: 0.2rem; }
+        .lcr-wild-card .lcr-dice span {
+            padding: 0.06em 0.24em;
+            border: 2px solid var(--lcr-ink);
+            border-radius: 0.24rem;
+            background: linear-gradient(#ffffff, #dfe4df);
+            font-size: 0.66em;
+            box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.28);
+        }
+        .lcr-wild-card .die-l { color: var(--lcr-blue); }
+        .lcr-wild-card .die-c { color: var(--lcr-red); }
+        .lcr-wild-card .die-r { color: var(--lcr-ink); }
+        .lcr-wild-card .wild {
+            color: var(--lcr-gold);
+            text-shadow: -1px -1px 0 var(--lcr-ink), 1px -1px 0 var(--lcr-ink), -1px 1px 0 var(--lcr-ink), 1px 1px 0 var(--lcr-ink), 0 3px 0 #0f7a3f;
+        }
+        @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+            .lcr-wild-card .wild {
+                text-shadow: none;
+                background: linear-gradient(100deg, #d81c8a 0%, #e63329 20%, #f7b500 44%, #8ccf0b 68%, #109a9a 84%, #175fd6 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+                color: var(--lcr-gold);
+                filter:
+                    drop-shadow(1px 0 0 var(--lcr-ink))
+                    drop-shadow(-1px 0 0 var(--lcr-ink))
+                    drop-shadow(0 1px 0 var(--lcr-ink))
+                    drop-shadow(0 -1px 0 var(--lcr-ink))
+                    drop-shadow(0 3px 0 rgba(20, 33, 12, 0.5));
+            }
+        }
+        .lcr-wild-card p {
+            color: #f2fff2;
+            font-weight: 700;
+            text-shadow: 0 1px 0 rgba(16, 33, 12, 0.5);
+        }
+        .lcr-wild-card .card-footer {
+            align-self: flex-start;
+            padding: 0.25rem 0.9rem 0.3rem;
+            color: var(--lcr-ink);
+            background: linear-gradient(#f6f8f6, #c9d0ca);
+            border: 3px solid var(--lcr-ink);
+            border-radius: 999px;
+            box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+            font-family: 'Arial Black', Impact, system-ui, sans-serif;
+            font-weight: 900;
+            font-size: 0.95rem;
+            line-height: 1.2;
+        }
+        .lcr-wild-card:hover {
+            border-color: var(--lcr-ink);
+            box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.4), 0 15px 30px -5px rgba(0, 0, 0, 0.45), 0 0 22px rgba(140, 207, 11, 0.6);
+        }
+        .lcr-wild-card:hover .card-footer { background: #ffffff; }
+        /* Keep the tile legible on a 390px phone */
+        @media (max-width: 420px) {
+            .lcr-wild-card { padding: 1.4rem 1.2rem 1.8rem; }
+            .lcr-wild-card h2 { font-size: 1.35rem; }
+        }
+
         /* Herd Mentality tile only: themed to match games/herd-mentality
            (teal sky, green pasture hill, grass tufts, picket fence, pink + yellow accents). */
         .herd-card {
@@ -1382,6 +1499,25 @@
                 <p>The classic UNO spin wheel of fate. Spin for action cards and change the game's momentum.</p>
             </div>
             <div class="card-footer">Play UNO Spin &rarr;</div>
+        </a>
+
+        <!-- LCR Wild -->
+        <a href="games/lcr-wild/index.html" class="hub-card lcr-wild-card">
+            <div>
+                <div class="card-header">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 48 48" aria-hidden="true">
+                            <circle cx="24" cy="25" r="16" fill="none" stroke="#14210c" stroke-width="3"></circle>
+                            <circle cx="24" cy="25" r="11" fill="none" stroke="#14210c" stroke-width="2"></circle>
+                            <path d="M24 25V9M24 25l13-6" fill="none" stroke="#14210c" stroke-width="2.4" stroke-linecap="round"></path>
+                            <path d="M24 3l4.4 7.4H19.6z" fill="#e63329" stroke="#14210c" stroke-width="1.6" stroke-linejoin="round"></path>
+                        </svg>
+                    </div>
+                    <h2><span class="lcr-dice"><span class="die-l">L</span><span class="die-c">C</span><span class="die-r">R</span></span> <span class="wild">WILD</span></h2>
+                </div>
+                <p>Roll the L-C-R dice and the wild dots, then spin the WILD wheel.</p>
+            </div>
+            <div class="card-footer">Play LCR Wild &rarr;</div>
         </a>
 
         <!-- Dumb Dumber Dumbest -->

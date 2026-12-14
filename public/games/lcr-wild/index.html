@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LCR Wild</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="lcr-bg" aria-hidden="true"></div>
+
+  <a href="../../game-hub.html" class="back-link">Back to Games Hub</a>
+
+  <button id="rules-btn" class="rules-btn" type="button" aria-haspopup="dialog" aria-controls="rules-modal" aria-expanded="false">RULES</button>
+
+  <div class="game-container">
+    <h1 class="title">
+      <span class="title-dice" aria-hidden="true"><span class="die die-l">L</span><span class="die die-c">C</span><span class="die die-r">R</span></span>
+      <span class="title-wild">WILD</span>
+    </h1>
+    <p class="subtitle">Roll the dice, watch the dots, then spin the wheel.</p>
+
+    <div class="wheel-wrapper">
+      <div class="pointer" aria-hidden="true"></div>
+      <div class="wheel-frame">
+        <svg id="wheel-svg" viewBox="-200 -200 400 400" role="img" aria-label="LCR Wild wheel"></svg>
+      </div>
+      <button id="spin-btn" class="spin-btn" type="button">SPIN</button>
+    </div>
+
+    <button id="result-box" class="result-box" type="button" aria-haspopup="dialog">Press SPIN to play!</button>
+  </div>
+
+  <div id="result-modal" class="lcr-modal" aria-hidden="true">
+    <div class="lcr-modal-backdrop" data-close="result"></div>
+    <div class="lcr-modal-card" role="dialog" aria-modal="true" aria-labelledby="result-title" aria-describedby="result-text">
+      <button id="result-close" class="lcr-modal-close" type="button" aria-label="Close result">&times;</button>
+      <span id="result-icon" class="lcr-modal-icon"></span>
+      <h2 id="result-title" class="lcr-modal-title">RESULT</h2>
+      <p id="result-text" class="lcr-modal-text"></p>
+      <p id="result-x2" class="lcr-modal-x2"></p>
+      <button id="result-done" class="lcr-modal-done" type="button">GOT IT</button>
+    </div>
+  </div>
+
+  <div id="rules-modal" class="lcr-modal rules-modal" aria-hidden="true">
+    <div class="lcr-modal-backdrop" data-close="rules"></div>
+    <div class="lcr-modal-card rules-modal-card" role="dialog" aria-modal="true" aria-labelledby="rules-title" aria-describedby="rules-sub">
+      <button id="rules-close" class="lcr-modal-close" type="button" aria-label="Close rules">&times;</button>
+      <div class="rules-modal-head">
+        <h2 id="rules-title" class="rules-modal-title">LCR WILD RULES</h2>
+        <p id="rules-sub" class="rules-modal-sub">Roll the dice, watch the dots, then spin the WILD wheel.</p>
+      </div>
+      <div class="rules-modal-body" tabindex="0">
+        <section class="rules-section">
+          <h3 class="rules-heading">The Dice &amp; The Dots</h3>
+          <div class="legend">
+            <div class="legend-item">
+              <svg class="die" viewBox="0 0 44 44" aria-hidden="true"><rect class="die-face" x="3" y="3" width="38" height="38" rx="8"></rect><text class="die-letter l" x="22" y="30" text-anchor="middle">L</text></svg>
+              <p>Pass <strong>1 chip</strong> to the player on your <strong>Left</strong>.</p>
+            </div>
+            <div class="legend-item">
+              <svg class="die" viewBox="0 0 44 44" aria-hidden="true"><rect class="die-face" x="3" y="3" width="38" height="38" rx="8"></rect><text class="die-letter c" x="22" y="30" text-anchor="middle">C</text></svg>
+              <p>Put <strong>1 chip</strong> into the <strong>Centre</strong> pot.</p>
+            </div>
+            <div class="legend-item">
+              <svg class="die" viewBox="0 0 44 44" aria-hidden="true"><rect class="die-face" x="3" y="3" width="38" height="38" rx="8"></rect><text class="die-letter r" x="22" y="30" text-anchor="middle">R</text></svg>
+              <p>Pass <strong>1 chip</strong> to the player on your <strong>Right</strong>.</p>
+            </div>
+            <div class="legend-item">
+              <svg class="die" viewBox="0 0 44 44" aria-hidden="true"><rect class="die-face" x="3" y="3" width="38" height="38" rx="8"></rect><path class="die-star" d="M22 9l3.2 7.4 7.6.7-5.8 5.1 1.7 7.5L22 25.9 15.3 29.7l1.7-7.5-5.8-5.1 7.6-.7z"></path></svg>
+              <p>The <strong>&#9733; face</strong> also puts <strong>1 chip</strong> into the Centre pot.</p>
+            </div>
+            <div class="legend-item">
+              <svg class="die" viewBox="0 0 44 44" aria-hidden="true"><rect class="die-face" x="3" y="3" width="38" height="38" rx="8"></rect><circle class="die-dot-black" cx="22" cy="22" r="6"></circle></svg>
+              <p>A <strong>black dot</strong> means <strong>keep</strong> your chips &mdash; do nothing.</p>
+            </div>
+            <div class="legend-item">
+              <svg class="die" viewBox="0 0 44 44" aria-hidden="true"><rect class="die-face" x="3" y="3" width="38" height="38" rx="8"></rect><circle class="die-dot-colour" cx="22" cy="22" r="6.5"></circle></svg>
+              <p>A <strong>coloured dot</strong> means <strong>spin the WILD wheel</strong>.</p>
+            </div>
+          </div>
+          <ul class="rules-list">
+            <li><strong>2 Coloured Dots:</strong> perform the wheel result <strong>&times;2</strong>.</li>
+            <li><strong>3 Coloured Dots:</strong> take <strong>every chip</strong> in the Centre pot.</li>
+          </ul>
+        </section>
+        <section class="rules-section">
+          <h3 class="rules-heading">The 9 WILD Wedges</h3>
+          <ul id="wedge-list" class="rules-list wedge-list"></ul>
+        </section>
+        <section class="rules-section">
+          <h3 class="rules-heading">How a Turn Works</h3>
+          <ol class="rules-list">
+            <li>Roll the L-C-R dice (or the WILD dice).</li>
+            <li>Resolve each face: <strong>L</strong> and <strong>R</strong> pass chips, <strong>C</strong> and <strong>&#9733;</strong> feed the Centre pot, a <strong>black dot</strong> keeps your chips.</li>
+            <li>Rolled a <strong>coloured dot</strong>? Press <strong>SPIN</strong> and follow the WILD wedge (do it twice for two dots, or scoop the whole Centre pot for three).</li>
+            <li>Pass the dice on. When the chips run out, the player holding the most chips wins.</li>
+          </ol>
+        </section>
+      </div>
+      <div class="rules-modal-foot">
+        <button id="rules-done" class="lcr-modal-done" type="button">GOT IT</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
