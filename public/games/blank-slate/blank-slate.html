@@ -202,6 +202,26 @@
         }
         .count-btn:disabled { opacity: 0.4; cursor: default; }
 
+        /* ---------- Spin Rounds toggle (lobby) ---------- */
+        .spin-row { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+        .spin-toggle {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            background: var(--chalk); color: var(--ink);
+            border: 3px solid var(--ink); border-radius: 999px;
+            padding: 0.35rem 1rem 0.35rem 0.45rem; min-height: 46px;
+            font-weight: 900; font-size: 1rem;
+        }
+        .spin-toggle .spin-knob {
+            width: 28px; height: 28px; border-radius: 50%; flex: 0 0 auto;
+            background: var(--muted); border: 3px solid var(--ink);
+            transition: background 0.15s ease;
+        }
+        .spin-toggle .spin-text b { color: var(--muted); }
+        .spin-toggle.on { background: var(--yellow); }
+        .spin-toggle.on .spin-knob { background: var(--green); }
+        .spin-toggle.on .spin-text b { color: var(--ink); }
+        .spin-note { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+
         .player-row { display: grid; grid-template-columns: 46px 1fr; gap: 0.6rem; align-items: center; margin-bottom: 0.45rem; }
         .seat { width: 46px; height: 46px; border-radius: 50%; border: 4px solid var(--rim, var(--ink)); background: var(--rim, var(--chalk)); }
         .name-input {
@@ -345,6 +365,12 @@
         }
         .gen-btn:disabled { opacity: 0.45; cursor: default; }
 
+        /* ---------- Standard mode (Spin Rounds OFF): cue card keeps its natural card
+           size (never stretched full-height), centred in the centre column ---------- */
+        body.spin-off .rule-gen { display: none; }
+        body.spin-off .centre { justify-content: center; align-items: center; }
+        body.spin-off .centre .cue-card { flex: 0 0 auto; width: min(100%, 420px); }
+
         /* ---------- Modals ---------- */
         .modal { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.65); z-index: 100; padding: 1rem; }
         .modal.open { display: flex; }
@@ -397,6 +423,13 @@
                     <b id="countNum">4</b>
                     <button class="count-btn" type="button" id="plusBtn" aria-label="More players">+</button>
                     <span style="font-size:0.8rem;color:var(--muted);">(4&ndash;8)</span>
+                </div>
+                <div class="spin-row">
+                    <button class="spin-toggle" type="button" id="spinToggle" aria-pressed="false" aria-label="Toggle Spin Rounds">
+                        <span class="spin-knob" aria-hidden="true"></span>
+                        <span class="spin-text">Spin Rounds: <b id="spinState">OFF</b></span>
+                    </button>
+                    <span class="spin-note">Optional special rules on some rounds</span>
                 </div>
                 <div id="playerRows"></div>
                 <div class="setup-actions">
@@ -619,6 +652,9 @@
         // Setup screen (4-8 players, editable names, seat colours)
         // ---------------------------------------------------------------
         let setup = loadSetup();
+        // Spin Rounds is a lobby choice (memory only). It always starts OFF and is wiped
+        // with the rest of the lobby setup, so a fresh visit is a standard game.
+        let spinEnabled = false;
 
         function loadSetup() {
             const d = { count: 4, names: Array(MAX_PLAYERS).fill('') };
@@ -641,6 +677,8 @@
         // and on a bfcache restore, so names never linger from a previous run.
         function clearSetup() {
             setup = { count: 4, names: Array(MAX_PLAYERS).fill('') };
+            spinEnabled = false;                 // a fresh lobby always starts with Spin Rounds OFF
+            document.body.classList.remove('spin-off');   // drop the Standard-mode layout class too
             try { localStorage.removeItem(SETUP_KEY); } catch (e) { /* ignore */ }
             renderSetup();
         }
@@ -670,6 +708,16 @@
                 row.appendChild(input);
                 wrap.appendChild(row);
             }
+            renderSpinToggle();
+        }
+
+        // Spin Rounds toggle: keeps the button label + aria state in sync with the choice.
+        function renderSpinToggle() {
+            const btn = $('spinToggle');
+            if (!btn) return;
+            btn.classList.toggle('on', spinEnabled);
+            btn.setAttribute('aria-pressed', spinEnabled ? 'true' : 'false');
+            $('spinState').textContent = spinEnabled ? 'ON' : 'OFF';
         }
 
         function changeCount(delta) {
@@ -689,6 +737,7 @@
         let announced = '';      // which winner(s) we already showed the modal for
 
         function rollRule() {
+            if (!spinEnabled) return null;                     // Spin Rounds OFF: never a badge
             if (Math.random() >= SPIN_CHANCE) return null;     // standard round, no badge
             return RULES[Math.floor(Math.random() * RULES.length)].id;
         }
@@ -713,6 +762,7 @@
         }
 
         function isDoubleRound() {
+            if (!game || !game.spin) return false;             // spin modifiers never fire in Standard mode
             const r = activeRule();
             return !!r && r.id === 'double';
         }
@@ -726,7 +776,10 @@
                     score: 0
                 });
             }
-            game = { players: players, deck: buildDeck(), pos: 0 };
+            game = { players: players, deck: buildDeck(), pos: 0, spin: spinEnabled };
+            // Standard mode (Spin Rounds OFF) hides the Wheel panel so the cue card keeps
+            // its natural card size, centred; Spin mode keeps the two-row cue card + wheel layout.
+            document.body.classList.toggle('spin-off', !spinEnabled);
             history = [];
             announced = '';
             showScreen('gameScreen');
@@ -997,6 +1050,10 @@
         // ---------------------------------------------------------------
         $('minusBtn').addEventListener('click', () => changeCount(-1));
         $('plusBtn').addEventListener('click', () => changeCount(1));
+        $('spinToggle').addEventListener('click', () => {
+            spinEnabled = !spinEnabled;
+            renderSpinToggle();
+        });
         $('startBtn').addEventListener('click', async () => {
             await cuesReady;
             startGame();
