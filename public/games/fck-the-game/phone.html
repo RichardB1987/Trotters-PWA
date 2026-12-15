@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0F1117">
+  <title>F**k The Game - Phone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="phone">
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- The shared table flipper: scanning the QR lands straight here. No name, no join step,
+       and nothing but FLIP CARD, so the phone can rest in the middle of the table without
+       anyone knocking a mistake button by accident. -->
+  <section id="pad" class="p-screen p-pad">
+    <div class="p-status" id="padStatus">Connecting&hellip;</div>
+    <button id="flipBtn" class="pad-flip" type="button" disabled><span>FLIP CARD</span></button>
+  </section>
+
+  <script src="phone.js"></script>
+</body>
+</html>

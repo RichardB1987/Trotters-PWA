@@ -241,6 +241,64 @@
             .lcr-wild-card h2 { font-size: 1.35rem; }
         }
 
+        /* F*CK: THE GAME tile only: deep charcoal card table with a rainbow strip and the
+           brain speech-bubble mark from the box art. Colours mirror games/fck-the-game so
+           the tile can't drift; the hub links no shared stylesheet. */
+        .fck-card {
+            position: relative;
+            overflow: hidden;
+            padding: 1.5rem 1.8rem 1.9rem;
+            color: #ffffff;
+            border: 3px solid #000000;
+            background-color: #0F1117;
+            background-image:
+                radial-gradient(ellipse 120% 80% at 50% -20%, rgba(255, 255, 255, 0.10) 0%, rgba(0, 0, 0, 0) 62%),
+                linear-gradient(165deg, #1a1f2b 0%, #0b0d13 100%);
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35), 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+        .fck-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #E53935 0 12.5%, #1E88E5 12.5% 25%, #43A047 25% 37.5%, #FDD835 37.5% 50%, #FB8C00 50% 62.5%, #EC407A 62.5% 75%, #8E24AA 75% 87.5%, #6D4C41 87.5% 100%);
+        }
+        .fck-card .icon-box {
+            flex: 0 0 auto;
+            width: 56px;
+            height: 56px;
+            padding: 0;
+            background: transparent;
+            border: 0;
+        }
+        .fck-card .icon-box svg { width: 100%; height: 100%; }
+        .fck-card h2 {
+            font-family: 'Arial Black', Impact, system-ui, sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 1.5rem;
+            line-height: 1;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 3px 0 #E53935;
+        }
+        .fck-card h2 .tbg {
+            display: inline-block;
+            font-size: 0.6em;
+            letter-spacing: 0.12em;
+            color: #ffd54a;
+        }
+        .fck-card p { color: #c7cee0; font-weight: 600; }
+        .fck-card .card-footer { color: #ffd54a; }
+        .fck-card:hover {
+            border-color: #000000;
+            box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.45), 0 15px 30px -5px rgba(0, 0, 0, 0.5), 0 0 22px rgba(229, 57, 53, 0.5);
+        }
+        .fck-card:hover .card-footer { color: #ffffff; }
+
+
         /* Herd Mentality tile only: themed to match games/herd-mentality
            (teal sky, green pasture hill, grass tufts, picket fence, pink + yellow accents). */
         .herd-card {
@@ -1638,6 +1696,36 @@
             </div>
             <div class="card-footer">Play Colour Brain &rarr;</div>
         </a>
+        <!-- F*CK: THE GAME -->
+        <a href="games/fck-the-game/index.html" class="hub-card fck-card">
+            <div>
+                <div class="card-header">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 120 120" aria-hidden="true">
+                            <path d="M62 12h32a17 17 0 0 1 17 17v20a17 17 0 0 1-17 17H80l-13 15 2-15h-7a17 17 0 0 1-17-17V29a17 17 0 0 1 17-17z" fill="#23262b" stroke="#0b0d11" stroke-width="3" stroke-linejoin="round"></path>
+                            <text x="78" y="41" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-size="20" font-weight="900" fill="#ffffff">F**k</text>
+                            <text x="78" y="53" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-size="8" letter-spacing="1.5" fill="#ffffff">THE GAME</text>
+                            <circle cx="67" cy="60" r="3" fill="#E53935"></circle>
+                            <circle cx="75" cy="60" r="3" fill="#1E88E5"></circle>
+                            <circle cx="83" cy="60" r="3" fill="#43A047"></circle>
+                            <circle cx="91" cy="60" r="3" fill="#FDD835"></circle>
+                            <g fill="#ffffff" stroke="#111111" stroke-width="3">
+                                <ellipse cx="40" cy="90" rx="22" ry="17"></ellipse>
+                                <ellipse cx="62" cy="86" rx="19" ry="16"></ellipse>
+                            </g>
+                            <g fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round">
+                                <path d="M28 92q6-6 12 0M36 82q6-6 12 0M50 96q6-6 12 0M54 84q6-6 12 0M62 96q5-5 11 0"></path>
+                            </g>
+                        </svg>
+                    </div>
+                    <h2>F*CK <span class="tbg">THE GAME</span></h2>
+                </div>
+                <p>Rapid-Fire Stroop Colour &amp; Word Party Game.</p>
+            </div>
+            <div class="card-footer">Play F*CK: The Game &rarr;</div>
+        </a>
+
+
 
 
 

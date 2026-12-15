@@ -86,6 +86,82 @@ io.on('connection', (socket) => {
   });
 });
 
+// ---- F*CK: THE GAME lobby roster (room 'fck') ----
+// A second, self-contained connection handler, so the Countdown events above are untouched.
+// The server only keeps the live lobby list (so a "clear lobby" really wipes server state)
+// and relays messages; the host page owns the game itself.
+const fckRoom = 'fck';
+let fckPlayers = []; // { id, name, source: 'phone' | 'host' }
+const fckRoster = () => fckPlayers.map((p) => ({ id: p.id, name: p.name, source: p.source }));
+const fckEmitRoster = () => io.to(fckRoom).emit('fck:roster', fckRoster());
+
+io.on('connection', (socket) => {
+  // The 15.6" host display registers here and gets the current lobby back.
+  socket.on('fck:host', () => {
+    socket.fckRole = 'host';
+    socket.join(fckRoom);
+    socket.emit('fck:roster', fckRoster());
+  });
+
+  // A phone used purely as the shared table flipper (a big FLIP / SLAP pad, no name)
+  // still needs the host's live state, so it can sit in the room as a watcher without
+  // ever appearing in the player roster.
+  socket.on('fck:watch', () => {
+    if (!socket.fckRole) socket.fckRole = 'flipper';
+    socket.join(fckRoom);
+  });
+
+  // A phone joins the lobby with a name (the socket id becomes the player id).
+  socket.on('fck:join', (name) => {
+    const nm = String(name || '').trim().slice(0, 20) || 'Player';
+    const existing = fckPlayers.find((p) => p.id === socket.id);
+    if (existing) existing.name = nm;
+    else fckPlayers.push({ id: socket.id, name: nm, source: 'phone' });
+    socket.fckRole = 'phone';
+    socket.join(fckRoom);
+    fckEmitRoster();
+  });
+
+  // The host can add a player straight on the touchscreen. The updated roster goes straight
+  // back to the adder (so its own screen updates immediately, with no round-trip wait) and is
+  // broadcast to everyone else in the room.
+  socket.on('fck:add', (name) => {
+    const nm = String(name || '').trim().slice(0, 20) || 'Player';
+    socket.join(fckRoom);
+    fckPlayers.push({ id: 'screen-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7), name: nm, source: 'host' });
+    socket.emit('fck:roster', fckRoster());
+    socket.to(fckRoom).emit('fck:roster', fckRoster());
+  });
+
+  // Remove a player (the x button); the matching phone is told so it can show "removed".
+  socket.on('fck:remove', (id) => {
+    fckPlayers = fckPlayers.filter((p) => p.id !== id);
+    io.to(fckRoom).emit('fck:removed', { id });
+    fckEmitRoster();
+  });
+
+  // Clean lobby reset: wipe every name on the server, then tell the host and the phones.
+  socket.on('fck:reset', () => {
+    fckPlayers = [];
+    io.to(fckRoom).emit('fck:reset');
+    fckEmitRoster();
+  });
+
+  // Game traffic is relayed, never interpreted: the host owns the game state.
+  socket.on('fck:started', (payload) => socket.to(fckRoom).emit('fck:started', payload || {}));
+  socket.on('fck:action', (payload) => socket.to(fckRoom).emit('fck:action', payload || {}));
+  socket.on('fck:state', (payload) => socket.to(fckRoom).emit('fck:state', payload || {}));
+
+  // A phone that drops out leaves the lobby automatically.
+  socket.on('disconnect', () => {
+    if (socket.fckRole !== 'phone') return;
+    const before = fckPlayers.length;
+    fckPlayers = fckPlayers.filter((p) => p.id !== socket.id);
+    if (fckPlayers.length !== before) fckEmitRoster();
+  });
+});
+
+
 server.listen(PORT, () => {
   console.log(`Server running successfully at: http://localhost:${PORT}`);
 });

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0F1117">
+  <title>F**k The Game - Host</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="host">
+
+  <!-- ============================ LOBBY ============================ -->
+  <section id="lobby" class="screen">
+    <div class="lobby-topbar">
+      <a class="back-link" href="../../game-hub.html" id="lobbyHubLink">&larr; Back to Games Hub</a>
+      <button class="btn btn-ghost" id="lobbyRulesBtn" type="button">Rules</button>
+    </div>
+
+    <header class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M62 12h32a17 17 0 0 1 17 17v20a17 17 0 0 1-17 17H80l-13 15 2-15h-7a17 17 0 0 1-17-17V29a17 17 0 0 1 17-17z" fill="#23262b" stroke="#0b0d11" stroke-width="3" stroke-linejoin="round"></path>
+          <text x="78" y="41" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-size="20" font-weight="900" fill="#ffffff">F**k</text>
+          <text x="78" y="53" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-size="8" letter-spacing="1.5" fill="#ffffff">THE GAME</text>
+          <circle cx="67" cy="60" r="3" fill="#E53935"></circle>
+          <circle cx="75" cy="60" r="3" fill="#1E88E5"></circle>
+          <circle cx="83" cy="60" r="3" fill="#43A047"></circle>
+          <circle cx="91" cy="60" r="3" fill="#FDD835"></circle>
+          <g fill="#ffffff" stroke="#111111" stroke-width="3">
+            <ellipse cx="40" cy="90" rx="22" ry="17"></ellipse>
+            <ellipse cx="62" cy="86" rx="19" ry="16"></ellipse>
+          </g>
+          <g fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round">
+            <path d="M28 92q6-6 12 0M36 82q6-6 12 0M50 96q6-6 12 0M54 84q6-6 12 0M62 96q5-5 11 0"></path>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <h1 class="wordmark">
+          <span class="wm-f">F</span><span class="wm-star">**</span><span class="wm-k">k</span>
+          <span class="wm-sub">THE GAME</span>
+          <span class="dots" aria-hidden="true">
+            <i style="background:#E53935"></i><i style="background:#1E88E5"></i><i style="background:#43A047"></i><i style="background:#FDD835"></i><i style="background:#FB8C00"></i><i style="background:#EC407A"></i><i style="background:#8E24AA"></i><i style="background:#6D4C41"></i>
+          </span>
+        </h1>
+        <p class="tagline">Rapid-Fire Stroop Colour &amp; Word Party Game</p>
+      </div>
+    </header>
+
+    <div class="lobby-grid">
+      <div class="panel">
+        <h2 class="panel-title">Scan to join</h2>
+        <div id="qrBox" class="qr-box"></div>
+        <p class="qr-url" id="qrUrl">&mdash;</p>
+        <div class="ip-row" id="ipRow" hidden>
+          <label for="hostIp">Host IP</label>
+          <input id="hostIp" type="text" inputmode="decimal" autocomplete="off" placeholder="192.168.0.242">
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">Players <span class="count" id="playerCount">0</span></h2>
+        <p class="conn-status" id="connStatus">Connecting to the game server&hellip;</p>
+        <ul class="roster" id="roster"></ul>
+        <p class="roster-empty" id="rosterEmpty">No players yet &mdash; scan the QR, or add one below.</p>
+        <form class="add-row" id="addForm" autocomplete="off">
+          <input id="addName" type="text" maxlength="20" placeholder="Add a player on this screen">
+          <button class="btn btn-ghost" type="submit">Add</button>
+        </form>
+      </div>
+
+      <div class="panel settings-panel">
+        <h2 class="panel-title">Setup</h2>
+        <div class="setting">
+          <span class="setting-label">Mode</span>
+          <div class="seg" id="modeSeg" role="group" aria-label="Mode">
+            <button type="button" class="seg-btn is-on" data-mode="pub" aria-pressed="true">Pub Mode</button>
+            <button type="button" class="seg-btn" data-mode="family" aria-pressed="false">Family Mode</button>
+          </div>
+        </div>
+        <div class="setting">
+          <span class="setting-label">Card prompts</span>
+          <div class="seg" id="promptSeg" role="group" aria-label="Card prompts">
+            <button type="button" class="seg-btn is-on" data-prompt="on" aria-pressed="true">On</button>
+            <button type="button" class="seg-btn" data-prompt="off" aria-pressed="false">Off</button>
+          </div>
+        </div>
+        <div class="setting">
+          <span class="setting-label">Starting hand</span>
+          <div class="seg" id="handSeg" role="group" aria-label="Starting hand size">
+            <button type="button" class="seg-btn" data-hand="8" aria-pressed="false">8</button>
+            <button type="button" class="seg-btn" data-hand="12" aria-pressed="false">12</button>
+            <button type="button" class="seg-btn is-on" data-hand="15" aria-pressed="true">15</button>
+            <button type="button" class="seg-btn" data-hand="custom" aria-pressed="false">Custom</button>
+          </div>
+          <input id="customHand" class="custom-hand" type="number" inputmode="numeric" min="1" max="99" step="1" value="15" aria-label="Custom starting hand size" hidden>
+        </div>
+        <button id="startBtn" class="btn btn-primary" type="button" disabled>Start Game</button>
+        <p class="hint" id="startHint">Add at least 2 players to start.</p>
+      </div>
+    </div>
+  </section>
+  <!-- ============================ GAME BOARD ============================ -->
+  <section id="board" class="screen" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn btn-ghost" id="backLobbyBtn" type="button">&larr; Back to Lobby</button>
+        <button class="btn btn-ghost" id="boardRulesBtn" type="button">Rules</button>
+      </div>
+      <div class="topbar-meta">
+        <span class="chip" id="modeChip">PUB MODE</span>
+        <span class="chip" id="handChip">HAND 15</span>
+      </div>
+      <button class="btn btn-danger" id="exitClearBtn" type="button">Exit / Clear Lobby</button>
+    </header>
+
+    <div class="stage">
+      <div class="turn-line" id="turnLine">&nbsp;</div>
+      <div class="players-row" id="playersRow"></div>
+      <div class="card-row">
+        <div class="fck-card" id="fckCard">
+          <span class="card-badge" id="cardBadge">BLACK TEXT</span>
+          <span class="fck-word" id="cardWord">GREEN</span>
+        </div>
+        <div class="pile" id="pileBadge" role="status" aria-label="Centre pile">
+          <span class="pile-label">CENTRE<br>PILE</span>
+          <span class="pile-count" id="pileCount">0</span>
+        </div>
+      </div>
+      <div class="answer-line" id="answerLine" hidden></div>
+      <div class="board-btns">
+        <button class="btn btn-primary" id="flipBtn" type="button">Flip Card</button>
+        <button class="btn btn-danger" id="mistakeBtn" type="button">Mistake / Slap!</button>
+      </div>
+    </div>
+
+    <div class="rules-strip">
+      BLACK TEXT = Background Colour &nbsp;|&nbsp; COLOURED TEXT = Text Colour &nbsp;|&nbsp; SWEAR/SILLY WORD = Say the Word &nbsp;|&nbsp; F*CK / NOPE! = Follow Colour Rule
+    </div>
+  </section>
+
+  <!-- ============================ RESOLVE MODAL ============================ -->
+  <div class="modal" id="resolveModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resolveTitle">
+      <button class="modal-x" id="resolveCloseBtn" type="button" aria-label="Cancel and resume play" title="Cancel and resume play">&times;</button>
+      <h2 class="modal-title" id="resolveTitle">Resolve the Slap!</h2>
+      <div id="step1">
+        <p class="modal-sub">Step 1 &mdash; who won the physical slap race?</p>
+        <div class="pick-row" id="slapPicks"></div>
+        <p class="modal-sub" id="giveSub" hidden>Give 2 centre cards to&hellip;</p>
+        <div class="pick-row" id="givePicks" hidden></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="skipSlapBtn" type="button">Skip</button>
+        </div>
+      </div>
+      <div id="step2" hidden>
+        <p class="modal-sub">Step 2 &mdash; who made the mistake?</p>
+        <div class="pick-row" id="mistakePicks"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="cancelResolveBtn" type="button">Cancel &mdash; Resume Play</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ WINNER MODAL ============================ -->
+  <div class="modal" id="winnerModal" hidden>
+    <div class="modal-card winner-card" role="dialog" aria-modal="true" aria-labelledby="winnerName">
+      <p class="winner-kicker">WINNER</p>
+      <h2 class="winner-name" id="winnerName">Player</h2>
+      <p class="winner-sub" id="winnerSub">flipped their last card cleanly</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="playAgainBtn" type="button">Play Again (Same Players)</button>
+        <button class="btn btn-danger" id="winExitBtn" type="button">Exit / Clear Lobby</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ RULES MODAL ============================ -->
+  <div class="modal" id="rulesModal" hidden>
+    <div class="modal-card rules-card" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+      <button class="modal-x" id="rulesCloseBtn" type="button" aria-label="Close rules" title="Close">&times;</button>
+      <h2 class="modal-title" id="rulesTitle">How to Play</h2>
+      <ul class="rules-list">
+        <li><span class="rules-key">Black Text</span><span class="rules-val">Say the <b>background colour</b>.</span></li>
+        <li><span class="rules-key">Coloured Text</span><span class="rules-val">Say the <b>text (ink) colour</b>.</span></li>
+        <li><span class="rules-key">Swear / Silly Word</span><span class="rules-val"><b>Shout the word.</b></span></li>
+        <li><span class="rules-key">Trap Card (F*CK / NOPE!)</span><span class="rules-val"><b>Ignore the word</b> and follow the colour rule.</span></li>
+        <li><span class="rules-key">Mistake / Slap!</span><span class="rules-val">The slap-race winner gives 2 centre pile cards (when the pile is 2+), then the mistaken player takes the remaining pile. First to 0 cards wins.</span></li>
+      </ul>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="rulesGotItBtn" type="button">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="qr.js"></script>
+  <script src="host.js"></script>
+
+</body>
+</html>
