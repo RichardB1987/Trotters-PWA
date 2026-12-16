@@ -1430,15 +1430,32 @@
 
 
 
-        // --- Time-up sound: same clip and 0.5 volume as dumb-dumber-dumbest.html.
+        // --- Time-up sound: same clip as dumb-dumber-dumbest.html, at an audible 0.7.
         //     Relative path from /games/ so it resolves whether the app is served from the
         //     site root or from a sub-path (public/sounds/times-up-sound.mp3). ---
+        var TIME_UP_VOLUME = 0.7;
         var timeUpAudio = new Audio('../sounds/times-up-sound.mp3');
-        timeUpAudio.volume = 0.5;
+        timeUpAudio.volume = TIME_UP_VOLUME;
+        timeUpAudio.muted = false;
         timeUpAudio.preload = 'auto';
+        // Per-turn guard: the time-up sound may only play ONCE per turn, so the main
+        // countdown timer (handleTimeout) and the Web Audio clock can never both fire it.
+        // startTimer() and doReset() clear it at the start of every turn.
+        var timeUpPlayed = false;
+        // The clip only ever needs to be unlocked once, on the first user gesture. A single
+        // prime guard stops the overlapping primes - the document pointerdown/keydown listener
+        // AND the Start Game / PASS & PLAY tap all fire on one gesture - from racing each other
+        // and leaving the element permanently muted (which is what made the clip silent).
+        var timeUpPrimed = false;
         function playTimeUp() {
+            if (timeUpPlayed) return;   // already played this turn - never double-fire
+            timeUpPlayed = true;
             try {
                 if (timeUpAudio.error) { try { timeUpAudio.load(); } catch (e) { /* ignore */ } }
+                // Always assert an audible state: a stale muted flag left by an earlier prime
+                // must never be able to silence the clip.
+                timeUpAudio.muted = false;
+                timeUpAudio.volume = TIME_UP_VOLUME;
                 timeUpAudio.currentTime = 0;
                 var p = timeUpAudio.play();
                 if (p && p.catch) p.catch(function () { /* ignore */ });
@@ -1448,24 +1465,22 @@
             try { timeUpAudio.pause(); timeUpAudio.currentTime = 0; } catch (e) { /* ignore */ }
         }
         // Browsers only allow sound after the user has interacted with the page. Prime the clip
-        // silently (muted) on the first tap/keypress and again when a game or round starts, so the
-        // time-up sound is allowed to play later without a fresh tap.
+        // silently (muted) on the FIRST gesture only, then always leave it unmuted, so the
+        // time-up sound is allowed to play later without a fresh tap and can never stay muted.
         function primeTimeUpSound() {
+            if (timeUpPrimed) return;   // already unlocked: never prime (or mute) a second time
+            timeUpPrimed = true;
+            var restore = function () {
+                try { timeUpAudio.pause(); timeUpAudio.currentTime = 0; } catch (e) { /* ignore */ }
+                timeUpAudio.muted = false;   // always leave it audible, never restore a stale true
+            };
             try {
-                var wasMuted = timeUpAudio.muted;
                 timeUpAudio.muted = true;
                 timeUpAudio.currentTime = 0;
                 var p = timeUpAudio.play();
-                if (p && p.then) {
-                    p.then(function () {
-                        try { timeUpAudio.pause(); timeUpAudio.currentTime = 0; } catch (e) { /* ignore */ }
-                        timeUpAudio.muted = wasMuted;
-                    }).catch(function () { timeUpAudio.muted = wasMuted; });
-                } else {
-                    timeUpAudio.pause();
-                    timeUpAudio.muted = wasMuted;
-                }
-            } catch (e) { /* ignore */ }
+                if (p && p.then) { p.then(restore).catch(restore); }
+                else { restore(); }
+            } catch (e) { try { timeUpAudio.muted = false; } catch (e2) { /* ignore */ } }
         }
         document.addEventListener('pointerdown', primeTimeUpSound, { once: true });
         document.addEventListener('keydown', primeTimeUpSound, { once: true });
@@ -1692,6 +1707,7 @@
             if (gameRunning) return; // Don't reset if already running
             gameRunning = true;
             stopTimeUp();          // new round: drop any time-up sound still ringing
+            timeUpPlayed = false;  // new turn: allow the time-up sound to play again
             timeLeft = turnDuration;   // turn length picked in the lobby (default 60s)
             updateTimerDisplay();
             // Clear any existing interval first
@@ -1896,6 +1912,7 @@
 
         function doReset() {
             clearEndTurnLock();                    // new round: release the end-of-turn lock
+            timeUpPlayed = false;                  // new turn: allow the time-up sound to play again
             stopTicking();                         // new turn: silence the clock (it restarts below)
             stopTimeUp();
             score = 0;
@@ -2386,6 +2403,7 @@
                     timerInterval = null;
                 }
                 // Leaving the game screen: no clock, no time-up sound, no end-of-turn lock
+                timeUpPlayed = false;
                 stopTicking();
                 stopTimeUp();
                 clearEndTurnLock();
@@ -2598,6 +2616,7 @@
             gameRunning = false;
             stopTicking();       // fresh load: no clock running
             turnDuration = 60;   // a fresh page load always starts on the 60s option
+            timeUpPlayed = false; // fresh load: allow the time-up sound on the first turn
             timeLeft = turnDuration;
             isInGameSession = false;
             gameBoardLive = false;
