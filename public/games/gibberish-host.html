@@ -381,6 +381,8 @@
         .btn-skip { background-color: var(--pass-color); }
         .btn-correct { background-color: var(--correct-color); }
         .btn-start { background-color: var(--correct-color); }
+        /* End-of-turn recap button: a warm yellow pill so it stands out beside Play Again. */
+        .btn-recap { background-color: var(--yellow); color: var(--ink); }
         .btn-back {
             background-color: #fff;
             color: var(--ink);
@@ -449,6 +451,50 @@
             text-align: left;
             width: 100%;
             margin-bottom: 0.8rem;
+        }
+        /* --- End-of-turn Turn Recap modal: warm cream card, bold black outlines, hard offset
+           shadows and rounded pill badges, matching the rest of Gibberish Party. Correct cards
+           are green-accented, passed cards red-accented (and always show the answer). --- */
+        .recap-panel {
+            background: #fff7e6;
+            border: 4px solid var(--ink);
+            border-radius: 22px;
+            box-shadow: 6px 8px 0 var(--red);
+            max-width: 560px;
+            text-align: left;
+        }
+        .recap-sub { margin: 0 0 0.7rem; text-align: center; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+        .recap-body { display: flex; flex-direction: column; gap: 0.9rem; max-height: min(58vh, 440px); overflow-y: auto; overscroll-behavior: contain; padding-right: 0.15rem; }
+        .recap-section { border: 3px solid var(--ink); border-radius: 16px; background: #fff; padding: 0.6rem 0.7rem 0.75rem; }
+        .recap-section.recap-correct { box-shadow: 0 4px 0 var(--correct-color); }
+        .recap-section.recap-passed { box-shadow: 0 4px 0 var(--pass-color); }
+        .recap-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.55rem; }
+        .recap-badge { font-family: var(--font); text-transform: uppercase; font-size: 0.95rem; color: #fff; border: 3px solid var(--ink); border-radius: 999px; padding: 0.15rem 0.95rem; }
+        .recap-correct .recap-badge { background: var(--correct-color); }
+        .recap-passed .recap-badge { background: var(--pass-color); }
+        .recap-count { font-family: var(--font); font-size: 1.3rem; color: var(--ink); }
+        .recap-list { display: flex; flex-direction: column; gap: 0.5rem; }
+        .recap-empty { font-size: 0.9rem; font-style: italic; color: var(--text-muted); padding: 0.1rem 0 0.2rem; }
+        .recap-item { border: 2px solid var(--ink); border-left-width: 8px; border-radius: 12px; background: #fffdf7; padding: 0.45rem 0.7rem; }
+        .recap-correct .recap-item { border-left-color: var(--correct-color); }
+        .recap-passed .recap-item { border-left-color: var(--pass-color); }
+        .recap-phrase { font-family: var(--font); font-size: 1.05rem; line-height: 1.15; color: var(--ink); word-break: break-word; overflow-wrap: anywhere; }
+        .recap-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.7rem; margin-top: 0.3rem; }
+        .recap-cat { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+        .recap-ans { font-size: 0.9rem; font-weight: 800; color: var(--correct-color); }
+        .recap-passed .recap-ans { color: var(--pass-color); }
+        .recap-panel .btn { margin-top: 1rem; }
+        /* The Turn Recap pill is fixed to the bottom-right corner so it never changes the
+           board's layout (it is only shown once the turn's timer runs out). */
+        #recap-btn {
+            position: fixed;
+            right: 1.1rem;
+            bottom: 1.1rem;
+            z-index: 40;
+            width: auto;
+            padding: 0.85rem 1.4rem;
+            font-size: 1rem;
+            box-shadow: 0 5px 0 var(--ink);
         }
         /* Active game: the whole layout is centred vertically in the viewport (auto margins inside the flex column) */
         #game-screen { width: 100%; flex-direction: column; gap: 0.6rem; margin-top: auto; margin-bottom: auto; }
@@ -713,6 +759,30 @@
             </div>
         </div>
 
+        <!-- End-of-turn Turn Recap modal (host only): what the player got Correct and Passed -->
+        <div id="recapModal" class="overlay" hidden>
+            <div class="panel recap-panel" role="dialog" aria-modal="true" aria-labelledby="recap-title">
+                <h2 class="panelTitle" id="recap-title">Turn Recap</h2>
+                <p class="recap-sub" id="recap-player">Player</p>
+                <div class="recap-body">
+                    <div class="recap-section recap-correct">
+                        <div class="recap-head">
+                            <span class="recap-badge">Correct</span>
+                            <span class="recap-count" id="recap-correct-count">0</span>
+                        </div>
+                        <div class="recap-list" id="recap-correct-list"></div>
+                    </div>
+                    <div class="recap-section recap-passed">
+                        <div class="recap-head">
+                            <span class="recap-badge">Passed</span>
+                            <span class="recap-count" id="recap-passed-count">0</span>
+                        </div>
+                        <div class="recap-list" id="recap-passed-list"></div>
+                    </div>
+                </div>
+                <button id="recapClose" class="btn" type="button">Close</button>
+            </div>
+        </div>
         <!-- Active Game Screen -->
         <div id="game-screen" style="display: none; width: 100%; flex-direction: column;">
             <div class="game-head">
@@ -759,6 +829,8 @@
                 </div>
             </div>
         </div>
+        <!-- End-of-turn Turn Recap pill: fixed to the bottom-right so it never affects the board layout -->
+        <button id="recap-btn" class="btn btn-recap" type="button" style="display: none;" onclick="openRecapModal()">Turn Recap</button>
     </div>
     <script>
         // Visual only: Judge Phone QR modal + card colour (Encrypted-style red / black / orange card per category)
@@ -834,6 +906,90 @@
         let roundDeckIndex = 0;    // current position within roundDeck
         // peer is already declared in first script block
         let currentPeerId = '';
+
+        // --- Turn recap ------------------------------------------------------------------
+        // currentCard is the card on the table right now (set by showCurrentCard) so the
+        // Correct / Passed log always records the card that was actually marked. turnLog is
+        // cleared at the start of every turn, so a previous player's cards never bleed over.
+        let currentCard = null;
+        let turnLog = { correct: [], passed: [] };
+        function resetTurnLog() { turnLog = { correct: [], passed: [] }; }
+        function recordTurnCard(outcome) {
+            if (!gameRunning || !currentCard) return;   // only during a live turn
+            const entry = {
+                gibberish: currentCard.gibberish || currentCard.phrase || currentCard.text || currentCard.question || '',
+                category: currentCard.category || currentCard.genre || 'Gibberish Party',
+                answer: currentCard.answer || currentCard.translation || 'N/A'
+            };
+            if (outcome === 'correct') turnLog.correct.push(entry);
+            else turnLog.passed.push(entry);
+        }
+        // The Turn Recap pill is hidden during play and shown only when the turn's timer runs
+        // out. show/hideEndTurnControls() toggle the Play Again button with it (hidden during
+        // play, shown on time-up) and hideEndTurnControls() also dismisses the recap modal.
+        function showEndTurnControls() {
+            const recap = document.getElementById('recap-btn');
+            if (recap) recap.style.display = 'block';
+            const btn = document.getElementById('play-again-btn');
+            if (btn) btn.style.display = 'block';
+        }
+        function hideEndTurnControls() {
+            const recap = document.getElementById('recap-btn');
+            if (recap) recap.style.display = 'none';
+            const btn = document.getElementById('play-again-btn');
+            if (btn) btn.style.display = 'none';
+            closeRecapModal();
+        }
+        function openRecapModal() {
+            const modal = document.getElementById('recapModal');
+            if (!modal) return;
+            renderRecapModal();
+            modal.hidden = false;
+        }
+        function closeRecapModal() {
+            const modal = document.getElementById('recapModal');
+            if (modal) modal.hidden = true;
+        }
+        function recapItemHtml(item) {
+            const answer = item.answer ? escapeHtml(item.answer) : 'N/A';
+            return '<div class="recap-item">' +
+                '<div class="recap-phrase">' + escapeHtml(item.gibberish || '') + '</div>' +
+                '<div class="recap-meta">' +
+                    '<span class="recap-cat">' + escapeHtml(item.category || '') + '</span>' +
+                    '<span class="recap-ans">Answer: ' + answer + '</span>' +
+                '</div>' +
+            '</div>';
+        }
+        function renderRecapModal() {
+            const playerEl = document.getElementById('recap-player');
+            if (playerEl) playerEl.innerText = getDisplayName(getActivePlayer()) || 'Player';
+            const correctCount = document.getElementById('recap-correct-count');
+            const passedCount = document.getElementById('recap-passed-count');
+            if (correctCount) correctCount.innerText = turnLog.correct.length;
+            if (passedCount) passedCount.innerText = turnLog.passed.length;
+            const correctList = document.getElementById('recap-correct-list');
+            if (correctList) {
+                correctList.innerHTML = turnLog.correct.length
+                    ? turnLog.correct.map(recapItemHtml).join('')
+                    : '<div class="recap-empty">No correct cards this turn.</div>';
+            }
+            const passedList = document.getElementById('recap-passed-list');
+            if (passedList) {
+                passedList.innerHTML = turnLog.passed.length
+                    ? turnLog.passed.map(recapItemHtml).join('')
+                    : '<div class="recap-empty">No cards passed this turn.</div>';
+            }
+        }
+        // Close the recap modal from its Close button, a backdrop tap or Escape. It never
+        // touches game state, so the end-of-turn state (and its button) stays put.
+        (function () {
+            const modal = document.getElementById('recapModal');
+            if (!modal) return;
+            const closeBtn = document.getElementById('recapClose');
+            if (closeBtn) closeBtn.addEventListener('click', closeRecapModal);
+            modal.addEventListener('click', function (e) { if (e.target === modal) closeRecapModal(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeRecapModal(); });
+        })();
 
         // --- Custom inline SVG player icons (visual only; same order/index as ICONS above) ---
         const INK_COL = '#16131b';
@@ -1106,9 +1262,11 @@
                     const active = getActivePlayer();
                     if (active) adjustScore(active, 1);
                     if (gameRunning) playSound('correct');   // judge's Correct! accepted while the round is still live
+                    recordTurnCard('correct');               // log this card for the end-of-turn recap
                     nextCardData();
                 } else if (data.action === 'skip') {
                     if (gameRunning) playSound('skip');      // judge's Skip accepted while the round is still live
+                    recordTurnCard('skip');                  // log this card for the end-of-turn recap
                     nextCardData();
                 } else if (data.action === 'RESET_GAME') {
                     advanceTurnToNextPlayer();
@@ -1365,6 +1523,7 @@
             // Mark the card as shown so it is not dealt again until the deck is used up.
             usedCardKeys.add(cardKey(card));
             currentIndex = roundDeckIndex;
+            currentCard = card;   // remember the card on the table for the end-of-turn recap
 
             
             // Fallback safety to grab text regardless of JSON property names
@@ -1713,6 +1872,7 @@
             gameRunning = true;
             stopTimeUp();          // new round: drop any time-up sound still ringing
             timeUpPlayed = false;  // new turn: allow the time-up sound to play again
+            resetTurnLog();        // new turn: clear the Correct / Passed recap log
             timeLeft = turnDuration;   // turn length picked in the lobby (default 60s)
             updateTimerDisplay();
             // Clear any existing interval first
@@ -1768,6 +1928,7 @@
 
             const playAgainBtn = document.getElementById('play-again-btn');
             if (playAgainBtn) playAgainBtn.style.display = 'block';
+            showEndTurnControls();                 // reveal the end-of-turn row (Play Again + Turn Recap)
             lockEndTurnButton();                   // visible at once, but untappable for 4s
 
             if (conn && conn.open) {
@@ -1924,8 +2085,8 @@
             updateScore();
             const phraseEl = document.getElementById('phrase-val');
             if (phraseEl) phraseEl.innerText = 'Ready?';
-            const playAgainBtn = document.getElementById('play-again-btn');
-            if (playAgainBtn) playAgainBtn.style.display = 'none';
+            hideEndTurnControls();                 // new turn: hide the recap button and close its modal
+            resetTurnLog();                        // new turn: clear the Correct / Passed recap log
             const gameControls = document.getElementById('game-controls');
             if (gameControls) gameControls.style.display = 'flex';
 
@@ -2542,8 +2703,8 @@
                 if (timerEl) timerEl.innerText = turnDuration + 's';
                 setTimerPillLow(false);                // leaving the board: drop any red warning
                 
-                const playAgainBtn = document.getElementById('play-again-btn');
-                if (playAgainBtn) playAgainBtn.style.display = 'none';
+                hideEndTurnControls();                 // leaving the board: hide the recap button + close its modal
+                resetTurnLog();                        // leaving the board: clear the recap log
                 const gameControls = document.getElementById('game-controls');
                 if (gameControls) gameControls.style.display = 'flex';
                 
@@ -2607,6 +2768,7 @@
             // and only while the round is still live (never after the timer has expired).
             if (gameRunning && (action === 'correct' || action === 'skip')) playSound(action);
             updateScore();
+            recordTurnCard(action);   // log this card for the end-of-turn recap
             roundDeckIndex++;
             
             // Note: Round progression is handled by advanceTurnToNextPlayer() when resetting
@@ -2752,6 +2914,8 @@
             if (scoreEl) scoreEl.innerText = '0';
             if (timerEl) timerEl.innerText = turnDuration + 's';
             setTimerPillLow(false);                // fresh load: board starts with no red warning
+            hideEndTurnControls();                 // fresh load: hide the recap button and close its modal
+            resetTurnLog();                        // fresh load: clear the recap log
             
             const playAgainBtn = document.getElementById('play-again-btn');
             if (playAgainBtn) playAgainBtn.style.display = 'none';
