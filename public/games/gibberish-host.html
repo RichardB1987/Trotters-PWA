@@ -297,18 +297,19 @@
         .order-name-input {
             width: 100%;
             max-width: 100%;
-            margin-top: 0.1rem;
+            margin-top: 0.15rem;
             font-family: inherit;
-            font-size: 0.72rem;
+            font-size: 1.05rem;
             font-weight: 700;
-            line-height: 1.15;
+            line-height: 1.2;
             text-align: center;
             text-transform: uppercase;
             color: var(--ink);
             background: #fff;
             border: 2px solid var(--ink);
-            border-radius: 0.45rem;
-            padding: 0.12rem 0.25rem;
+            border-radius: 0.55rem;
+            padding: 0.4rem 0.5rem;
+            min-height: 2.6rem;
             user-select: text;
             -webkit-user-select: text;
         }
@@ -636,19 +637,19 @@
             .lockup { margin-top: 0; }
             .title { font-size: clamp(1.8rem, 5.2vw, 3rem); }
             .tagline { margin-top: 0.35rem; font-size: clamp(0.85rem, 2.2vw, 1.15rem); }
-            .sub { margin: 0.35rem 0 0.2rem; font-size: 0.92rem; }
+            .sub { margin: 0.2rem 0 0.1rem; font-size: 0.92rem; }
             #setup-screen { max-width: 960px; }
-            .order-selector-panel { padding: 0.45rem 0.85rem 0.6rem; gap: 0.3rem; }
+            .order-selector-panel { padding: 0.4rem 0.85rem 0.5rem; gap: 0.25rem; }
             .order-head-title { font-size: 0.78rem; }
             .order-token-wrap { width: clamp(64px, 7.4vw, 84px); }
             .order-grid { flex-wrap: nowrap; gap: 0.4rem 0.9rem; padding-top: 0.25rem; }
             .order-label { font-size: 0.72rem; }
-            .order-name-input { font-size: 0.64rem; padding: 0.08rem 0.2rem; }
+            .order-name-input { font-size: 0.95rem; padding: 0.32rem 0.45rem; min-height: 2.4rem; }
             .duration-row { gap: 0.5rem 0.7rem; padding-top: 0.05rem; }
             .duration-title { font-size: 0.66rem; }
             .duration-wrap { width: clamp(46px, 4.8vw, 62px); }
-            .session-info { margin: 0.25rem 0 0; font-size: 0.75rem; }
-            .lobbyBtns { margin-top: 0.45rem; gap: 0.7rem; }
+            .session-info { margin: 0.15rem 0 0; font-size: 0.75rem; }
+            .lobbyBtns { margin-top: 0.3rem; gap: 0.7rem; }
             .lobbyBtns .btn, .lobbyBtns .qrBtn { padding: 0.6rem 1.15rem; font-size: 0.9rem; }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -691,7 +692,6 @@
                     <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#07202b" d="M3 3h10v10H3zM19 3h10v10H19zM3 19h10v10H3zM19 19h4v4h-4zM25 19h4v4h-4zM19 25h4v4h-4zM25 25h4v4h-4z"/><path fill="#19b4e6" d="M6 6h4v4H6zM22 6h4v4h-4zM6 22h4v4H6z"/></svg>
                     <span>Judge Phone QR</span>
                 </button>
-                <button class="btn btn-pass" type="button" onclick="startPassAndPlay()">Pass &amp; Play (Single Screen)</button>
                 <!-- Shown once the judge phone has paired (Ready / Standby): starts the first turn. -->
                 <button id="hostStartBtn" class="btn btn-start" type="button" style="display: none;" onclick="beginRoundFromLobby()">Start Game</button>
             </div>
@@ -1212,6 +1212,11 @@
             gameBoardLive = true;
             isInGameSession = true;
             score = 0;
+            // Typing a name is enough to join: make sure the roster (and its active player)
+            // exists before the first turn and the judge sync are built, so the board can
+            // never open on an empty scoreboard with TURN "-" and UP NEXT "None".
+            adoptNamedSlotsIfEmpty();
+            ensureActivePlayer();
             if (conn && conn.open) {
                 try { conn.send({ type: 'GAME_STARTED', timeLeft: turnDuration, playerName: getDisplayName(getActivePlayer()) }); } catch (e) { /* ignore */ }
             }
@@ -2010,8 +2015,17 @@
                     ['click', 'pointerdown', 'mousedown', 'touchstart', 'dblclick'].forEach(ev => {
                         nameInput.addEventListener(ev, e => e.stopPropagation());
                     });
-                    nameInput.addEventListener('input', () => onNameInput(idx, nameInput.value));
-                    nameInput.addEventListener('change', () => onNameInput(idx, nameInput.value));
+                    // Blank the PLAYER N placeholder the instant the box is tapped or focused, so
+                    // it never lingers under the caret while typing. On blur, restore it only when
+                    // nothing was typed - a blank box still falls back to PLAYER N.
+                    const clearPlaceholder = () => { if (!nameInput.value.trim()) nameInput.placeholder = ''; };
+                    nameInput.addEventListener('pointerdown', clearPlaceholder);
+                    nameInput.addEventListener('focus', clearPlaceholder);
+                    nameInput.addEventListener('blur', () => {
+                        if (!nameInput.value.trim()) nameInput.placeholder = slotPlaceholderLabel(idx);
+                    });
+                    nameInput.addEventListener('input', () => onNameInput(idx, nameInput.value, nameInput));
+                    nameInput.addEventListener('change', () => onNameInput(idx, nameInput.value, nameInput));
                 }
 
                 grid.appendChild(wrap);
@@ -2189,16 +2203,95 @@
             });
         }
 
-        // Handle a keystroke in a lobby name box: save the name and, if a game is already
-        // on screen, refresh the board/judge so the new name shows everywhere at once.
-        function onNameInput(slotIdx, value) {
+        // The fallback label a blank lobby name box shows: the player's turn slot once the
+        // icon is selected, otherwise its default PLAYER N. Read live so it stays right after
+        // the player is added to the order by typing.
+        function slotPlaceholderLabel(slotIdx) {
+            const orderIdx = getPlayerSlots().findIndex(s => s.slotIndex === slotIdx);
+            return orderIdx !== -1 ? `Player ${orderIdx + 1}` : `Player ${slotIdx + 1}`;
+        }
+
+        // Add a lobby icon to the turn order (idempotent). Used when a name is typed, so
+        // naming a player is enough to put them in the game - typing a name without tapping
+        // the icon must never leave the board on "No players selected in Play Order".
+        // Returns the 1-based turn order number when the player is actually added, else null.
+        function ensurePlayerSlotSelected(slotIdx) {
+            const slots = getPlayerSlots();
+            if (slots.findIndex(s => s.slotIndex === slotIdx) !== -1) return null;
+
+            slots.push({ slotIndex: slotIdx });
+            slots.forEach((s, i) => { s.name = `Player ${i + 1}`; });
+            savePlayerSlots(slots);
+
+            // The first player added becomes the active player (matches togglePlayerSlot).
+            if (!getActivePlayer()) safeSetItem(ACTIVE_PLAYER_KEY, slots[0].name);
+
+            const scores = getScores();
+            slots.forEach(s => { if (scores[s.name] === undefined) scores[s.name] = 0; });
+            const scoresJson = safeStringifyJSON(scores);
+            if (scoresJson) safeSetItem(SCOREBOARD_KEY, scoresJson);
+
+            return slots.length;   // 1-based turn order number of the newly added player
+        }
+
+        // Reflect a newly added player on its lobby icon straight away (active ring +
+        // turn-order badge) WITHOUT re-rendering the grid, so the caret never jumps out of
+        // the name box being typed in. The badge colour matches renderTapOrderSelector().
+        function markOrderWrapSelected(wrap, slotIdx, assignedNum) {
+            if (!wrap || !assignedNum) return;
+            wrap.classList.add('active');
+            if (assignedNum === 1) wrap.classList.add('first-active');
+            const btn = wrap.querySelector('.order-token-btn');
+            if (btn && !btn.querySelector('.order-badge')) {
+                const badge = document.createElement('span');
+                badge.className = 'order-badge';
+                badge.textContent = String(assignedNum);
+                badge.style.background = (assignedNum === 1) ? 'var(--correct-color)' : COLORS[slotIdx % COLORS.length];
+                btn.insertBefore(badge, btn.firstChild);
+            }
+            wrap.title = `Player ${assignedNum}: Turn #${assignedNum} (Tap to remove)`;
+        }
+
+        // Safety net for Start Game: if nobody was tapped into the order but names were typed,
+        // adopt every named icon (in icon order) so the first turn can never open on an empty
+        // scoreboard with TURN "-" and UP NEXT "None". A deliberate selection is untouched.
+        function adoptNamedSlotsIfEmpty() {
+            if (getPlayerSlots().length > 0) return;
+            const named = [];
+            for (let i = 0; i < ALL_SLOT_PLAYERS.length; i++) {
+                if (getSlotCustomName(i).trim()) named.push(i);
+            }
+            named.forEach(i => ensurePlayerSlotSelected(i));
+        }
+
+        // Make sure a selected roster always has an active player (first in turn order), so
+        // TURN and the judge's Turn pill can never fall back to "-" while players exist.
+        function ensureActivePlayer() {
+            const players = getPlayers();
+            if (players.length > 0 && !getActivePlayer()) {
+                safeSetItem(ACTIVE_PLAYER_KEY, players[0]);
+            }
+        }
+
+        // Handle a keystroke in a lobby name box: save the name, put that player into the turn
+        // order (typing a name is enough to join the game), then refresh the scoreboard, Turn
+        // pill, UP NEXT and - once a game is live - the judge, so a name shows everywhere at once.
+        function onNameInput(slotIdx, value, inputEl) {
             const cleaned = String(value == null ? '' : value).replace(/\s+/g, ' ').trim().slice(0, 16);
             setSlotCustomName(slotIdx, cleaned);
-            if (gameBoardLive || isInGameSession) {
-                renderScoreboard();
-                updateActiveNameDisplay();
-                sendGameState();
+
+            // A non-empty name means this player is playing: add the icon to the order if it is
+            // not already selected. A blank box never removes a player who tapped their icon.
+            if (cleaned && ensurePlayerSlotSelected(slotIdx)) {
+                const orderIdx = getPlayerSlots().findIndex(s => s.slotIndex === slotIdx);
+                const wrap = inputEl ? inputEl.closest('.order-token-wrap') : null;
+                markOrderWrapSelected(wrap, slotIdx, orderIdx + 1);
             }
+
+            // Names feed the scoreboard, TURN pill, UP NEXT and the judge, so refresh them now
+            // (renderScoreboard also repaints UP NEXT and the Turn pill).
+            renderScoreboard();
+            if (gameBoardLive || isInGameSession) sendGameState();
         }
 
         // The active player's display name, shown in the board's Turn pill.
@@ -2541,7 +2634,11 @@
             
             // Reset local game score counter to 0 for fresh start
             score = 0;
-            
+            // Typing a name is enough to join: make sure the roster (and its active player)
+            // exists before a fresh single-screen game starts.
+            adoptNamedSlotsIfEmpty();
+            ensureActivePlayer();
+
             const setupScreen = document.getElementById('setup-screen');
             const gameScreen = document.getElementById('game-screen');
             const roundBadge = document.getElementById('round-badge');
