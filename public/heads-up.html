@@ -408,6 +408,28 @@
             background: rgba(255, 255, 255, 0.12);
         }
 
+        /* Final 10 seconds of an active round: a high-contrast red low-time state on the Time
+           pill (solid red fill, white text and a soft red glow), mirroring the Gibberish Party
+           host/judge low-time warning. Only colours and box-shadow change - padding and border
+           width are untouched - so the header never shifts. Cleared the instant a round starts,
+           a new length is picked or the game resets. */
+        #timer-display.low {
+            background: var(--pass-color);
+            border-color: #fecaca;
+            color: #ffffff;
+            box-shadow: 0 0 16px rgba(239, 68, 68, 0.85);
+            animation: timeLowPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes timeLowPulse {
+            0%, 100% { box-shadow: 0 0 12px rgba(239, 68, 68, 0.6); }
+            50% { box-shadow: 0 0 22px rgba(239, 68, 68, 1); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #timer-display.low { animation: none; }
+        }
+
         .head-btn {
             padding: 0.45rem 0.9rem;
             font-size: 0.95rem;
@@ -899,7 +921,12 @@
         // ---- Browsers only allow sound after the user has interacted with the page. On the first tap /
         //      keypress, play one pooled cue silently (muted) so a cue fired later by the countdown
         //      timer is allowed to play without a fresh tap. One muted play unlocks audio for the page.
+        //      The prime runs ONCE (a one-shot guard) and its restore always leaves the player UNMUTED,
+        //      so a duplicate prime can never leave a pooled player - or the time-up cue - silenced.
+        let audioPrimed = false;
         function primeAudio() {
+            if (audioPrimed) return;   // already unlocked: never prime (or mute) a second time
+            audioPrimed = true;
             try {
                 const names = Object.keys(SOUND_FILES);
                 if (!names.length) return;
@@ -915,18 +942,15 @@
                     soundPools[name] = pool;
                 }
                 const p = pool.players[0];
-                const wasMuted = p.muted;
                 p.muted = true;
                 try { p.currentTime = 0; } catch (e) { /* ignore */ }
+                const restore = function () {
+                    try { p.pause(); p.currentTime = 0; } catch (e) { /* ignore */ }
+                    p.muted = false;   // always leave the player audible, never restore a stale true
+                };
                 const played = p.play();
-                if (played && played.then) {
-                    played.then(() => {
-                        try { p.pause(); p.currentTime = 0; } catch (e) { /* ignore */ }
-                        p.muted = wasMuted;
-                    }).catch(() => { p.muted = wasMuted; });
-                } else {
-                    p.muted = wasMuted;
-                }
+                if (played && played.then) { played.then(restore).catch(restore); }
+                else { restore(); }
             } catch (e) { /* ignore */ }
         }
         document.addEventListener('pointerdown', primeAudio, { once: true });
@@ -937,10 +961,13 @@
         //      round start and kept for the session; each tick is a short burst of band-passed
         //      white noise (the "clack") plus a subtle sine body (the "thock"), run through a
         //      master gain and a compressor so it sits under the Correct / Pass / Time's Up cues.
-        //      Ticks alternate and sharpen slightly in the final three seconds. ----
+        //      The clock is steady (once per second) while more than 10 seconds remain, then
+        //      accelerates as the Time pill goes red: ~500ms from 10s down to 4s, then ~250ms in
+        //      the final 3 seconds. Ticks alternate and sharpen slightly in that last stretch. ----
         let tickAudio = null;      // { ctx, master, noiseBuffer } once built
         let tickAlternate = 0;     // even = tick, odd = tock
         let tickRunning = false;   // true only while a round is actively counting down
+        let tickTimer = null;      // the self-rescheduling setTimeout handle
 
         // Build the shared context, noise buffer, band-pass noise voice, sine body and master
         // chain on first use; returns null (and the countdown just stays silent) without Web Audio.
@@ -976,8 +1003,37 @@
             return tickAudio;
         }
 
+        // How long until the next tick, based on the seconds left in the round: steady once per
+        // second, then ~500ms (10s down to 4s) and ~250ms in the final 3 seconds. Driven by the
+        // remaining time alone, so every selectable round length (30s / 60s / 90s) behaves the
+        // same once the final 10 seconds begin.
+        function tickIntervalMs() {
+            if (timeLeft > 10) return 1000;
+            if (timeLeft >= 4) return 500;
+            return 250;
+        }
+
+        function clearTickTimer() {
+            if (tickTimer) { clearTimeout(tickTimer); tickTimer = null; }
+        }
+
+        // Play a tick now, then schedule the next one from the current timeLeft. Stops itself the
+        // moment the round is no longer running, so a tick can never leak past 0s or into the
+        // summary / a later round.
+        function scheduleNextTick(delay) {
+            clearTickTimer();
+            tickTimer = setTimeout(function () {
+                tickTimer = null;
+                if (!tickRunning || !gameActive || timeLeft <= 0) { stopTicking(); return; }
+                playTick(timeLeft <= 10 ? 1 : 0);
+                scheduleNextTick(tickIntervalMs());
+            }, delay);
+        }
+
         // Start the clock (called from the Start Game tap, so the context can resume). The
         // context is reused for the whole session and only resumed if the browser suspended it.
+        // The clock runs in its own self-rescheduling loop so its cadence can accelerate as the
+        // Time pill goes red, independently of the once-per-second countdown interval.
         function startTicking() {
             tickRunning = true;
             tickAlternate = 0;
@@ -985,16 +1041,18 @@
             if (a && a.ctx.state === 'suspended') {
                 try { a.ctx.resume(); } catch (e) { /* ignore */ }
             }
+            scheduleNextTick(0);   // tick straight away, then follow timeLeft
         }
 
-        // Silence the clock. Called on time-up (before the fanfare), when a round ends and when
-        // returning to the lobby/category screen, so a tick never leaks onto the summary or into
-        // a later round.
+        // Silence the clock and drop any pending tick. Called at 0s (before the time-up sound),
+        // when a round ends and when returning to the lobby/category screen, so no tick is ever
+        // left running.
         function stopTicking() {
             tickRunning = false;
+            clearTickTimer();
         }
 
-        // One mechanical click. `accent` (0..1) scales sharpness/loudness: the final three
+        // One mechanical click. `accent` (0..1) scales sharpness/loudness: the final ten
         // seconds pass 1, so the clock feels more urgent as time runs out.
         function playTick(accent) {
             if (!tickRunning) return;
@@ -1044,6 +1102,29 @@
             } catch (e) { /* audio must never break the game */ }
         }
 
+        // Mirror the Gibberish Party host/judge low-time warning on the host's Time pill: only an
+        // active round can go red, and only while there is still time left (so 0s / an idle board
+        // never lights it).
+        function setTimerPillLow(isLow) {
+            const el = document.getElementById('timer-display');
+            if (el) el.classList.toggle('low', !!isLow);
+        }
+
+        function updateTimerDisplay() {
+            const el = document.getElementById('timer-display');
+            if (el) el.innerText = `Time: ${timeLeft}s`;
+            setTimerPillLow(gameActive && timeLeft > 0 && timeLeft <= 10);
+        }
+
+        // Hand off to the existing timer-end sound exactly once per round. A single guard flag
+        // (cleared when a length is chosen, a round starts and the game resets / restarts) means
+        // the once-per-second countdown and the accelerating clock can never both fire it.
+        function playTimeUp() {
+            if (timeUpPlayed) return;   // already played this round - never double-fire
+            timeUpPlayed = true;
+            playSound('timesUp');
+        }
+
         // ---- Game state ----
         let selectedCat = 'celebs';
         let selectedTime = 60;
@@ -1057,6 +1138,7 @@
         let timeLeft = 60;
         let timerInterval = null;
         let gameActive = false;
+        let timeUpPlayed = false;  // once-per-round guard for the time-up sound
 
         function shuffle(arr) {
             return arr.slice().sort(() => Math.random() - 0.5);
@@ -1154,12 +1236,20 @@
 
         function backToCategories() {
             stopTicking();
+            setTimerPillLow(false);
+            timeUpPlayed = false;
             document.getElementById('timer-screen').classList.remove('active');
             document.getElementById('category-screen').classList.add('active');
         }
 
         function selectTimer(seconds) {
             selectedTime = seconds;
+            // A new length: drop any clock, clear the red low-time state and re-arm the
+            // once-per-round time-up guard, so the next round starts clean whatever length it is.
+            timeLeft = seconds;
+            timeUpPlayed = false;
+            stopTicking();
+            setTimerPillLow(false);
             document.querySelectorAll('.timer-btn').forEach(b => b.classList.remove('selected'));
             event.target.classList.add('selected');
         }
@@ -1192,26 +1282,31 @@
             document.getElementById('timer-screen').classList.remove('active');
             document.getElementById('game-screen').classList.add('active');
             document.getElementById('score-display').innerText = `Score: ${score}`;
-            document.getElementById('timer-display').innerText = `Time: ${timeLeft}s`;
 
             gameActive = true;
+            timeUpPlayed = false;   // new round: allow the time-up sound to play again
+            stopTicking();          // fresh round: drop any stale clock before restarting
+            updateTimerDisplay();   // paint the fresh time and clear any red low-time state
             startTicking();
             nextWord();
 
-            // Start countdown clock
+            // Start the countdown clock. The mechanical tick runs in its own self-rescheduling
+            // loop (startTicking / scheduleNextTick), so its cadence can accelerate in the final
+            // seconds; this interval only advances the numbers, the red pill and the time-up.
+            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
             timerInterval = setInterval(() => {
                 timeLeft--;
-                document.getElementById('timer-display').innerText = `Time: ${timeLeft}s`;
+                updateTimerDisplay();
                 if (timeLeft <= 0) {
-                    // Silence the clock before the fanfare so no tick leaks onto the summary.
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    // At 0s: stop the clock so no tick leaks onto the summary, then hand off to
+                    // the time-up sound exactly once for this round.
                     stopTicking();
-                    // Host cue: only on natural time-up, never when leaving early via Menu/Hub.
-                    playSound('timesUp');
+                    playTimeUp();
                     endGame();
                     return;
                 }
-                // One mechanical tick per countdown second, sharper in the final three seconds.
-                playTick(timeLeft <= 3 ? 1 : 0);
             }, 1000);
         }
 
@@ -1283,6 +1378,8 @@
             gameActive = false;
             stopTicking();
             clearInterval(timerInterval);
+            timerInterval = null;
+            setTimerPillLow(false);   // round over: drop the red low-time state at once
 
             document.getElementById('game-screen').classList.remove('active');
             document.getElementById('summary-screen').classList.add('active');
@@ -1293,6 +1390,8 @@
 
         function resetToMenu() {
             stopTicking();
+            setTimerPillLow(false);
+            timeUpPlayed = false;
             document.getElementById('summary-screen').classList.remove('active');
             document.getElementById('category-screen').classList.add('active');
         }
