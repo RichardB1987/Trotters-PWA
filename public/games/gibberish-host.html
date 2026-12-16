@@ -18,9 +18,22 @@
         let SCOREBOARD_KEY = 'gibberish_scoreboard';
         let PLAYERS_KEY = 'gibberish_players';
         let ACTIVE_PLAYER_KEY = 'gibberish_active_player';
+        // Custom names typed under the lobby icons, stored per icon slot. The player's
+        // canonical name (Player 1..8 by turn order) never changes - it stays the score
+        // key, the active-player key and the judge sync id - so a blank name always
+        // falls back to PLAYER N.
+        let PLAYER_NAMES_KEY = 'gibberish_player_names';
         // Turn length picked in the lobby, in seconds. Kept in memory only, so every
         // fresh page load starts on 60s and the lobby Clear button never changes it.
         let turnDuration = 60;
+        // After the lobby QR is scanned the judge phone is paired but Round 1 must NOT
+        // start on its own: the host waits on the lobby in a Ready / Standby state until
+        // Start Game is tapped (host button or the judge phone). Between-turn "Next Turn"
+        // keeps using resetGame() / doReset() exactly as before.
+        let awaitingGameStart = false;
+        // True once the board is live (Start Game started it), so a judge phone that
+        // (re)connects mid-game goes back onto the board instead of the lobby.
+        let gameBoardLive = false;
         
         const COLORS = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16'];
         const ICONS = ['👤', '🎭', '#️⃣', '⭐', '🚀', '⚽', '🎯', '🔥'];
@@ -29,6 +42,7 @@
         
         // --- In-memory fallback for localStorage blocking ---
         let fallbackPlayerSlots = [];
+        let fallbackPlayerNames = {};   // slot index -> typed name, used if localStorage is blocked
         
         // --- Tap-Order Selector Logic (Pre-game 8-icon setup) ---
         const ALL_SLOT_PLAYERS = ['Player 1', 'Player 2', 'Player 3', 'Player 4', 'Player 5', 'Player 6', 'Player 7', 'Player 8'];
@@ -276,6 +290,30 @@
             text-transform: uppercase;
         }
         .order-token-wrap.active .order-label { color: var(--ink); }
+        /* Compact name box under each player circle. Typing a name here is optional: a
+           blank box falls back to PLAYER N. user-select is re-enabled (the wrap disables
+           it) so the text can be selected, and the input's own events are stopped in JS
+           so tapping/typing never toggles the turn order. */
+        .order-name-input {
+            width: 100%;
+            max-width: 100%;
+            margin-top: 0.1rem;
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 700;
+            line-height: 1.15;
+            text-align: center;
+            text-transform: uppercase;
+            color: var(--ink);
+            background: #fff;
+            border: 2px solid var(--ink);
+            border-radius: 0.45rem;
+            padding: 0.12rem 0.25rem;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .order-name-input::placeholder { color: var(--text-muted); opacity: 1; text-transform: uppercase; }
+        .order-name-input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
         /* Turn-length selector: a centred row of round duration buttons sitting directly
            beneath the row of player circles. Same circle styling as the player avatars
            (ink rim + colour ring + white face) and the same dashed rotating highlight as
@@ -341,6 +379,7 @@
         .btn-pass { background-color: #7a2fc0; }
         .btn-skip { background-color: var(--pass-color); }
         .btn-correct { background-color: var(--correct-color); }
+        .btn-start { background-color: var(--correct-color); }
         .btn-back {
             background-color: #fff;
             color: var(--ink);
@@ -446,6 +485,14 @@
         .pill b { font-size: 1.7rem; line-height: 1.1; }
         .pill-score b { color: #d9215f; }
         .pill-time b { color: var(--primary); }
+        /* Final 10 seconds of an active turn: mirror the judge phone's red urgency state
+           (label, readout and pill highlight) so both screens warn together. */
+        .pill-time.low { background: #fde6e9; border-color: var(--pass-color); color: var(--pass-color); }
+        .pill-time.low b { color: var(--pass-color); }
+        /* Active player's name (custom name or PLAYER N): a third HUD pill so the room can
+           always see whose turn it is. Truncates instead of overflowing on a long name. */
+        .pill-turn { min-width: 0; }
+        .pill-turn b { font-size: 1.15rem; color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .gcard {
             position: relative;
             width: 100%;
@@ -458,52 +505,44 @@
             flex-direction: column;
             transition: background-color 0.3s;
         }
+        /* Bigger white category tab so the category reads across a table/room. */
         .gcard-tab {
             align-self: center;
             background: #fff;
             color: var(--ink);
             font-family: var(--font);
             text-transform: uppercase;
-            letter-spacing: 0.08em;
-            font-size: 0.85rem;
-            padding: 0.35rem 1.4rem 0.5rem;
-            border-radius: 0 0 16px 16px;
-            max-width: 90%;
+            letter-spacing: 0.06em;
+            font-size: clamp(1.05rem, 2.4vw, 1.55rem);
+            line-height: 1.15;
+            padding: 0.45rem 1.9rem 0.6rem;
+            border-radius: 0 0 18px 18px;
+            max-width: 92%;
             text-align: center;
         }
+        /* The gibberish phrase: much bigger than before so it reads across a table.
+           The old bottom "GIBBERISH" strip and its frilly border were removed, so the
+           card body now owns the whole card and the text can grow. */
         .phrase-display {
             font-family: var(--font);
-            font-size: clamp(2rem, 4.6vw, 3.3rem);
+            font-size: clamp(2.7rem, 5.8vw, 4.5rem);
             line-height: 1.08;
             color: #fff;
             text-align: left;
-            padding: 1.4rem 1.4rem 2rem;
-            min-height: clamp(11rem, 30vh, 17rem);
+            padding: 1.3rem 1.4rem 1.8rem;
+            /* Fixed card height so every phrase sits on the same steady card instead of
+               shrinking flat on short phrases and growing on long ones. The 18:7 ratio
+               scales with the card's width and matches the tallest card the board already
+               had room for, so it never adds page overflow. fitPhrase() then shrinks the
+               type to fit this fixed box. */
+            aspect-ratio: 18 / 7;
+            overflow: hidden;
             display: block;
             word-break: break-word;
+            overflow-wrap: anywhere;
             transform: rotate(-2deg);
             transform-origin: 20% 50%;
             text-shadow: 2px 3px 0 rgba(0, 0, 0, 0.25);
-        }
-        .gcard-foot {
-            position: relative;
-            background: #fff;
-            color: var(--ink);
-            text-align: center;
-            font-family: var(--font);
-            font-size: 0.8rem;
-            letter-spacing: 0.22em;
-            padding: 0.55rem 0 0.65rem;
-            margin-top: 12px;
-            text-transform: uppercase;
-        }
-        .gcard-foot::before {
-            content: "";
-            position: absolute;
-            left: 0; right: 0;
-            top: -11px;
-            height: 12px;
-            background: radial-gradient(circle at 12px 12px, #fff 12.5px, transparent 13px) 0 0 / 24px 12px repeat-x;
         }
         #game-controls { display: flex; gap: 0.75rem; width: 100%; }
         #game-controls .btn { padding: 1rem 0.5rem; font-size: 1.1rem; }
@@ -604,6 +643,7 @@
             .order-token-wrap { width: clamp(64px, 7.4vw, 84px); }
             .order-grid { flex-wrap: nowrap; gap: 0.4rem 0.9rem; padding-top: 0.25rem; }
             .order-label { font-size: 0.72rem; }
+            .order-name-input { font-size: 0.64rem; padding: 0.08rem 0.2rem; }
             .duration-row { gap: 0.5rem 0.7rem; padding-top: 0.05rem; }
             .duration-title { font-size: 0.66rem; }
             .duration-wrap { width: clamp(46px, 4.8vw, 62px); }
@@ -652,6 +692,8 @@
                     <span>Judge Phone QR</span>
                 </button>
                 <button class="btn btn-pass" type="button" onclick="startPassAndPlay()">Pass &amp; Play (Single Screen)</button>
+                <!-- Shown once the judge phone has paired (Ready / Standby): starts the first turn. -->
+                <button id="hostStartBtn" class="btn btn-start" type="button" style="display: none;" onclick="beginRoundFromLobby()">Start Game</button>
             </div>
 
             <!-- QR modal: the QR, session text and IP box live here so they don't dominate the lobby -->
@@ -684,12 +726,12 @@
                     <div class="hud">
                         <div class="pill pill-score">Score <b id="score-val">0</b></div>
                         <div class="pill pill-time">Time <b id="timer-val">60s</b></div>
+                        <div class="pill pill-turn">Turn <b id="active-name">-</b></div>
                     </div>
 
                     <div class="gcard">
                         <div class="gcard-tab"><span id="category-val">Category</span></div>
                         <div class="phrase-display" id="phrase-val">Ready?</div>
-                        <div class="gcard-foot">Gibberish</div>
                     </div>
 
                     <div style="width: 100%; display: flex; flex-direction: column; gap: 0.6rem;">
@@ -1014,9 +1056,9 @@
                     correctLevel: QRCode.CorrectLevel.M
                 });
                 
-                // Update session info text
+                // Update session info text (never while the Ready / Standby message is showing)
                 const sessionInfo = document.getElementById('session-info');
-                if (sessionInfo) {
+                if (sessionInfo && !awaitingGameStart) {
                     sessionInfo.textContent = `Session ID: ${currentPeerId.substring(0, 8)}...`;
                 }
                 
@@ -1029,63 +1071,35 @@
 
         function setupConnection() {
             console.log('Judge connected!');
-            // Mark that we're now in a game session
-            isInGameSession = true;
-            
             // Reset local game score counter to 0 for fresh start
             score = 0;
-            
-            // Force immediate screen transition - hide setup screen and show game screen
-            const setupScreen = document.getElementById('setup-screen');
-            const gameScreen = document.getElementById('game-screen');
-            const roundBadge = document.getElementById('round-badge');
-            
-            if (setupScreen) setupScreen.style.display = 'none';
-            if (gameScreen) gameScreen.style.display = 'flex';
-            if (roundBadge) {
-                roundBadge.style.display = 'block';
-                roundBadge.innerText = `Round ${roundNumber}`;
-            }
 
-            // FORCE SYNCHRONOUS LAYOUT UPDATE - Critical fix for QR code scanning lag
-            if (gameScreen) {
-                // Force immediate style recalculation and layout flush
-                gameScreen.getBoundingClientRect();
-                // Force browser to paint immediately
-                gameScreen.style.transform = 'translateZ(0)'; // GPU acceleration hint
-                // Force reflow to ensure immediate visual update
-                gameScreen.offsetHeight;
-            }
-            
-            // Initialize all player scores to 0 for a fresh game session
-            initializeZeroScores(true); // Force reset all scores to 0
-
-            // Send current game state immediately upon connection
-            sendGameState();
-
-            // Load cards and start game 
-            loadCardsAndStart();
-            
-            // Force immediate comprehensive render with guaranteed synchronous update
-            renderAllUIElements();
-            
-            // Force immediate layout calculation and paint
-            if (gameScreen) {
-                gameScreen.offsetHeight; // Force reflow
-                // Schedule guaranteed repaint
-                requestAnimationFrame(() => {
-                    renderAllUIElements();
-                    gameScreen.offsetHeight; // Force another reflow in next frame
-                });
-            }
-
+            // Wire the connection ONCE. The handlers mirror the old ones apart from the
+            // START_GAME branch and the Ready / Standby handling added below.
             conn.on('open', () => {
-                console.log('Connection opened - sending game state');
-                // Send current game state
-                sendGameState();
+                console.log('Connection opened');
+                if (!(conn && conn.open)) return;
+                try {
+                    if (gameBoardLive || isInGameSession) {
+                        // The judge (re)connected while a game is running: put it back on the board.
+                        conn.send({ type: 'GAME_STARTED', timeLeft: timeLeft, playerName: getDisplayName(getActivePlayer()) });
+                        sendGameState();
+                    } else {
+                        // First lobby scan: just tell the phone we are paired and standing by.
+                        conn.send({ type: 'READY' });
+                    }
+                } catch (e) { /* ignore */ }
             });
 
             conn.on('data', (data) => {
+                if (!data) return;
+                if (data.action === 'START_GAME') {
+                    // The judge phone's START GAME button: open the first turn on the board.
+                    beginRoundFromLobby();
+                    return;
+                }
+                if (awaitingGameStart) return;   // paired but no round yet: ignore game actions
+
                 if (data.action === 'correct') {
                     score++;
                     updateScore();
@@ -1130,14 +1144,105 @@
             conn.on('close', () => {
                 console.log('Judge disconnected');
                 isInGameSession = false;
-                // Optionally show a message or revert to setup screen
+                if (awaitingGameStart) leaveReadyState();
             });
 
             // Handle connection errors
             conn.on('error', (err) => {
                 console.error('Connection error:', err);
                 isInGameSession = false;
+                if (awaitingGameStart) leaveReadyState();
             });
+
+            if (gameBoardLive || isInGameSession) {
+                // A judge that connects while a game is already running goes straight back
+                // onto the live board - no fresh round, no score reset.
+                if (conn && conn.open) {
+                    try { conn.send({ type: 'GAME_STARTED', timeLeft: timeLeft, playerName: getDisplayName(getActivePlayer()) }); } catch (e) { /* ignore */ }
+                    sendGameState();
+                }
+                return;
+            }
+
+            // First scan in the lobby: pair in a Ready / Standby state. Stay on the lobby
+            // screen, deal nothing and do not start the turn timer until Start Game.
+            enterReadyState();
+        }
+
+        // --- Ready / Standby state (after the lobby QR is scanned) -------------------
+        // Scanning the QR pairs the judge phone but must NOT start Round 1: the host
+        // stays on the lobby, shows a clear connected/ready message and reveals the
+        // Start Game button. beginRoundFromLobby() is the only way out of this state.
+        function enterReadyState() {
+            awaitingGameStart = true;
+            setLobbyStatus('Judge phone connected - Ready. Tap Start Game when everyone is set.', '#138a3a');
+            const startBtn = document.getElementById('hostStartBtn');
+            if (startBtn) startBtn.style.display = '';
+            // Guarantee the lobby (not the board) is what the room can see.
+            const setupScreen = document.getElementById('setup-screen');
+            const gameScreen = document.getElementById('game-screen');
+            const roundBadge = document.getElementById('round-badge');
+            if (setupScreen) setupScreen.style.display = 'block';
+            if (gameScreen) gameScreen.style.display = 'none';
+            if (roundBadge) roundBadge.style.display = 'none';
+        }
+
+        function leaveReadyState() {
+            awaitingGameStart = false;
+            const startBtn = document.getElementById('hostStartBtn');
+            if (startBtn) startBtn.style.display = 'none';
+            if (!gameBoardLive) {
+                setLobbyStatus('Judge phone disconnected - scan the QR to reconnect.', '#a5470f');
+            }
+        }
+
+        function setLobbyStatus(text, colour) {
+            const el = document.getElementById('session-info');
+            if (!el) return;
+            el.innerText = text;
+            el.style.color = colour || '';
+        }
+
+        // Start Game (host button OR the judge phone's START GAME) -> the first turn.
+        // The round itself starts through the SAME loadCardsAndStart() path a
+        // between-turn "Next Turn" uses, so that flow is untouched.
+        function beginRoundFromLobby() {
+            if (!awaitingGameStart) return;   // not waiting, or already started
+            awaitingGameStart = false;
+            gameBoardLive = true;
+            isInGameSession = true;
+            score = 0;
+            if (conn && conn.open) {
+                try { conn.send({ type: 'GAME_STARTED', timeLeft: turnDuration, playerName: getDisplayName(getActivePlayer()) }); } catch (e) { /* ignore */ }
+            }
+            primeTimeUpSound();    // this tap doubles as the audio-unlock gesture
+
+            const setupScreen = document.getElementById('setup-screen');
+            const gameScreen = document.getElementById('game-screen');
+            const roundBadge = document.getElementById('round-badge');
+            if (setupScreen) setupScreen.style.display = 'none';
+            if (gameScreen) gameScreen.style.display = 'flex';
+            if (roundBadge) {
+                roundBadge.style.display = 'block';
+                roundBadge.innerText = `Round ${roundNumber}`;
+            }
+            const startBtn = document.getElementById('hostStartBtn');
+            if (startBtn) startBtn.style.display = 'none';
+
+            // Initialise scores, then start the first turn (selected 45/60/90/120s timer).
+            initializeZeroScores(true);
+            loadCardsAndStart();
+            renderAllUIElements();
+
+            if (gameScreen) {
+                gameScreen.getBoundingClientRect();
+                gameScreen.style.transform = 'translateZ(0)';
+                gameScreen.offsetHeight;
+                requestAnimationFrame(() => {
+                    renderAllUIElements();
+                    gameScreen.offsetHeight;
+                });
+            }
         }
 
         function renderAllUIElements() {
@@ -1154,6 +1259,9 @@
             if (upNextEl) {
                 upNextEl.innerText = getNextPlayerName();
             }
+
+            // Update the active-player Turn pill
+            updateActiveNameDisplay();
         }
 
         // Removed duplicate state block
@@ -1267,6 +1375,7 @@
             if (phraseEl) phraseEl.innerText = phraseText;
             if (categoryEl) categoryEl.innerText = categoryText;
             if (scoreEl) scoreEl.innerText = score !== undefined ? score : '0';
+            scheduleFit();   // shrink the type only if this card's phrase is very long
 
             // Sync to judge with valid non-undefined fields
             if (conn && conn.open) {
@@ -1278,6 +1387,7 @@
                     hint: hintText,
                     score: score !== undefined ? score : 0,
                     timeLeft: timeLeft,
+                    playerName: getDisplayName(getActivePlayer()),
                     isTickUpdate: false,
                     revealed: false,
                     isGameOver: false
@@ -1287,6 +1397,34 @@
             // Also update timer display
             updateTimerDisplay();
         }
+
+        // The card body is deliberately large so the phrase reads across a table, but a very
+        // long card would then push the board past the screen. scheduleFit()/fitPhrase() shrink
+        // the type for that card only (typical cards keep the full size). Display-only: it never
+        // touches the card, its text, the deck or any game state.
+        let phraseFitRaf = null;
+        function scheduleFit() {
+            if (phraseFitRaf) cancelAnimationFrame(phraseFitRaf);
+            phraseFitRaf = requestAnimationFrame(function () { phraseFitRaf = null; fitPhrase(); });
+        }
+        function fitPhrase() {
+            const el = document.getElementById('phrase-val');
+            if (!el) return;
+            el.style.fontSize = '';                        // start from the CSS clamp size
+            // The card body now has a fixed height (aspect-ratio), so shrink the type
+            // until this card's text fits inside that box. clientHeight is 0 while the
+            // board is hidden, which simply leaves the CSS size in place.
+            const max = el.clientHeight;
+            if (!max || !el.scrollHeight || el.scrollHeight <= max) return;
+            let size = parseFloat(getComputedStyle(el).fontSize) || 42;
+            let guard = 0;
+            while (el.scrollHeight > max && size > 16 && guard < 48) {
+                size -= 2;
+                el.style.fontSize = size + 'px';
+                guard++;
+            }
+        }
+        window.addEventListener('resize', scheduleFit);
 
         // Removed local duplicate declarations below.
 
@@ -1368,6 +1506,156 @@
             } catch (e) { /* ignore */ }
         }
 
+        // --- Mechanical clock: a Web Audio tick generated in the browser, so the host
+        //     countdown needs no extra .mp3. One shared AudioContext is created lazily and
+        //     kept for the session; each tick is a short burst of band-passed white noise
+        //     (the "clack") plus a subtle sine body (the "thock"), run through a master gain
+        //     and a compressor so it sits under the Correct / Skip / Time's Up cues.
+        //     The clock is steady (once per second) while more than 10 seconds remain, then
+        //     accelerates to add tension as the TIME pill goes red: ~500ms from 10s down to
+        //     4s, then ~250ms in the final 3 seconds. ---
+        let tickAudio = null;      // { ctx, master, noiseBuffer } once built
+        let tickAlternate = 0;     // even = tick, odd = tock
+        let tickRunning = false;   // true only while a round is actively counting down
+        let tickTimer = null;      // the self-rescheduling setTimeout handle
+
+        // Build the shared context, noise buffer and master chain on first use; returns null
+        // (and the clock just stays silent) without Web Audio, so nothing ever throws.
+        function ensureTickAudio() {
+            if (tickAudio) return tickAudio;
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            try {
+                const ctx = new Ctx();
+                // One short, decaying white-noise buffer reused for every tick.
+                const len = Math.max(1, Math.floor(ctx.sampleRate * 0.09));
+                const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < len; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4);
+                }
+                const master = ctx.createGain();
+                master.gain.value = 0.5;
+                const comp = ctx.createDynamicsCompressor();
+                comp.threshold.value = -22;
+                comp.knee.value = 12;
+                comp.ratio.value = 6;
+                comp.attack.value = 0.002;
+                comp.release.value = 0.12;
+                master.connect(comp);
+                comp.connect(ctx.destination);
+                tickAudio = { ctx: ctx, master: master, noiseBuffer: buffer };
+            } catch (e) {
+                tickAudio = null;   // no Web Audio: the clock simply stays silent
+            }
+            return tickAudio;
+        }
+
+        // How long until the next tick, based on the time left in the turn: steady once per
+        // second, then ~500ms (10s down to 4s) and ~250ms in the final 3 seconds.
+        function tickIntervalMs() {
+            if (timeLeft > 10) return 1000;
+            if (timeLeft >= 4) return 500;
+            return 250;
+        }
+
+        function clearTickTimer() {
+            if (tickTimer) { clearTimeout(tickTimer); tickTimer = null; }
+        }
+
+        // Play a tick now, then schedule the next one from the current timeLeft. Stops itself
+        // the moment the turn is no longer running, so a tick can never leak across turns.
+        function scheduleNextTick(delay) {
+            clearTickTimer();
+            tickTimer = setTimeout(function () {
+                tickTimer = null;
+                if (!tickRunning || !gameRunning || timeLeft <= 0) { stopTicking(); return; }
+                playTick(timeLeft <= 10 ? 1 : 0);
+                scheduleNextTick(tickIntervalMs());
+            }, delay);
+        }
+
+        // Start the clock (called from the Start Game / PASS & PLAY / Next Turn tap, so the
+        // context can resume). The context is reused for the session and only resumed if the
+        // browser suspended it.
+        function startTicking() {
+            tickRunning = true;
+            tickAlternate = 0;
+            const a = ensureTickAudio();
+            if (a && a.ctx.state === 'suspended') {
+                try { a.ctx.resume(); } catch (e) { /* ignore */ }
+            }
+            scheduleNextTick(0);   // tick straight away, then follow timeLeft
+        }
+
+        // Silence the clock and drop any pending tick. Called on time-up, on a turn reset and
+        // when leaving the board, so no tick is ever left running.
+        function stopTicking() {
+            tickRunning = false;
+            clearTickTimer();
+        }
+
+        // One mechanical click. `accent` (0..1) scales sharpness/loudness: the final ten
+        // seconds pass 1, so the clock feels more urgent as time runs out.
+        function playTick(accent) {
+            if (!tickRunning) return;
+            const a = ensureTickAudio();
+            if (!a) return;
+            try {
+                const ctx = a.ctx;
+                if (ctx.state === 'suspended') {
+                    try { ctx.resume(); } catch (e) { /* ignore */ }
+                }
+                const now = ctx.currentTime;
+                const isTock = (tickAlternate % 2) === 1;
+                tickAlternate++;
+
+                // 1) Noise transient through a band-pass: the mechanical "clack".
+                const src = ctx.createBufferSource();
+                src.buffer = a.noiseBuffer;
+                const bp = ctx.createBiquadFilter();
+                bp.type = 'bandpass';
+                bp.frequency.value = (isTock ? 2600 : 3600) + accent * 1300;
+                bp.Q.value = 1.2 + accent * 1.8;
+                const noiseGain = ctx.createGain();
+                const noisePeak = (isTock ? 0.5 : 0.72) * (0.85 + accent * 0.35);
+                noiseGain.gain.setValueAtTime(0.0001, now);
+                noiseGain.gain.exponentialRampToValueAtTime(noisePeak, now + 0.004);
+                noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+                src.connect(bp);
+                bp.connect(noiseGain);
+                noiseGain.connect(a.master);
+                src.start(now);
+                src.stop(now + 0.12);
+
+                // 2) Subtle sine body: a low "thock" that gives the tick its weight.
+                const osc = ctx.createOscillator();
+                osc.type = 'sine';
+                const bodyFreq = (isTock ? 190 : 260) + accent * 40;
+                osc.frequency.setValueAtTime(bodyFreq, now);
+                osc.frequency.exponentialRampToValueAtTime(bodyFreq * 0.72, now + 0.07);
+                const oscGain = ctx.createGain();
+                oscGain.gain.setValueAtTime(0.0001, now);
+                oscGain.gain.exponentialRampToValueAtTime((isTock ? 0.1 : 0.14) * (0.8 + accent * 0.4), now + 0.006);
+                oscGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+                osc.connect(oscGain);
+                oscGain.connect(a.master);
+                osc.start(now);
+                osc.stop(now + 0.13);
+            } catch (e) { /* audio must never break the game */ }
+        }
+
+        // Prime the clock on the first tap/keypress so the context is unlocked before a tick is
+        // ever needed (the ticks fire from a timer, not a fresh tap).
+        function primeTickAudio() {
+            try {
+                const a = ensureTickAudio();
+                if (a && a.ctx.state === 'suspended') { try { a.ctx.resume(); } catch (e) { /* ignore */ } }
+            } catch (e) { /* ignore */ }
+        }
+        document.addEventListener('pointerdown', primeTickAudio, { once: true });
+        document.addEventListener('keydown', primeTickAudio, { once: true });
+
         // --- 4-second lockout on the end-of-turn button --------------------------------
         // Shown immediately when time runs out, but disabled, dimmed and untappable for 4
         // seconds (with a (4s) -> (1s) countdown) so nobody taps it by accident.
@@ -1422,6 +1710,16 @@
                     syncState();
                 }
             }, 1000);
+            startTicking();   // mechanical Web Audio clock for this turn
+        }
+
+        // Mirror the judge phone's final-10-seconds red warning on the host TIME pill.
+        // Only an active turn can go red, so a stale timeLeft while the board is idle or
+        // between turns never lights it.
+        function setTimerPillLow(isLow) {
+            const el = document.getElementById('timer-val');
+            const pill = el && el.closest ? el.closest('.pill-time') : null;
+            if (pill) pill.classList.toggle('low', !!isLow);
         }
 
         function updateTimerDisplay() {
@@ -1429,13 +1727,16 @@
             if (el) {
                 el.innerText = timeLeft + 's';
             }
+            setTimerPillLow(gameRunning && timeLeft <= 10);
         }
 
         function handleTimeout() {
+            stopTicking();                         // turn over: silence the mechanical clock
             playTimeUp();                          // the turn timer has just hit zero
             const el = document.getElementById('phrase-val');
             if (el) {
                 el.innerText = 'TIME IS UP!';
+                scheduleFit();                     // short text: drop any shrink from the last card
             }
             
             // UI cleanup for host
@@ -1458,6 +1759,7 @@
                 timerInterval = null;
             }
             gameRunning = false;
+            setTimerPillLow(false);                // turn over: drop the red warning
         }
 
         function sendGameState() {
@@ -1477,6 +1779,7 @@
                             hint: hintText,
                             score: score !== undefined ? score : 0,
                             timeLeft: timeLeft,
+                            playerName: getDisplayName(getActivePlayer()),
                             isTickUpdate: false,
                             revealed: false,
                             isGameOver: false
@@ -1509,7 +1812,7 @@
         function resetGame() {
             advanceTurnToNextPlayer();
             if (conn && conn.open) {
-                conn.send({ type: 'RESET_GAME', timeLeft: turnDuration });
+                conn.send({ type: 'RESET_GAME', timeLeft: turnDuration, playerName: getDisplayName(getActivePlayer()) });
             }
             doReset();
         }
@@ -1524,7 +1827,7 @@
             updateRoundBadge();
             initializeZeroScores(true);
             if (conn && conn.open) {
-                try { conn.send({ type: 'RESET_GAME', timeLeft: turnDuration }); } catch (e) { /* ignore */ }
+                try { conn.send({ type: 'RESET_GAME', timeLeft: turnDuration, playerName: getDisplayName(getActivePlayer()) }); } catch (e) { /* ignore */ }
             }
             doReset();
         }
@@ -1576,16 +1879,16 @@
             try {
                 const players = getPlayers();
                 if (!players || players.length === 0) return 'None';
-                if (players.length === 1) return players[0];
+                if (players.length === 1) return getDisplayName(players[0]);
 
                 const current = getActivePlayer();
-                if (!current) return players[0];
+                if (!current) return getDisplayName(players[0]);
 
                 const currentIdx = players.indexOf(current);
-                if (currentIdx === -1) return players[0];
+                if (currentIdx === -1) return getDisplayName(players[0]);
 
                 const nextIdx = (currentIdx + 1) % players.length;
-                return players[nextIdx];
+                return getDisplayName(players[nextIdx]);
             } catch (e) {
                 return 'None';
             }
@@ -1593,6 +1896,7 @@
 
         function doReset() {
             clearEndTurnLock();                    // new round: release the end-of-turn lock
+            stopTicking();                         // new turn: silence the clock (it restarts below)
             stopTimeUp();
             score = 0;
             updateScore();
@@ -1609,7 +1913,8 @@
                 timerInterval = null;
             }
             gameRunning = false;
-            
+            setTimerPillLow(false);                // new turn: clear the red warning
+
             // Next turn: keep the session's used-card set so no card repeats until the
             // whole deck has been shown (prepareRoundDeck() deals only unused cards).
             // Note: roundNumber is managed by advanceTurnToNextPlayer()
@@ -1661,6 +1966,7 @@
                 const isFirst = orderIdx === 0;
                 const assignedNum = orderIdx !== -1 ? (orderIdx + 1) : null;
                 const labelText = isSelected ? `Player ${assignedNum}` : `Player ${idx + 1}`;
+                const customName = getSlotCustomName(idx);
 
                 const wrap = document.createElement('div');
                 wrap.className = `order-token-wrap ${isSelected ? 'active' : ''} ${isFirst ? 'first-active' : ''}`;
@@ -1677,8 +1983,19 @@
                         ${badgeHtml}
                         ${tokenSvg(color, idx)}
                     </div>
-                    <span class="order-label">${labelText}</span>
+                    <input class="order-name-input" type="text" maxlength="16" value="${escapeHtml(customName)}" placeholder="${escapeHtml(labelText)}" aria-label="Name for ${escapeHtml(labelText)}" />
                 `;
+
+                // The name box must never count as a tap on the icon: stop its own events from
+                // bubbling up to the wrap (which toggles the turn order), and save on keystroke.
+                const nameInput = wrap.querySelector('.order-name-input');
+                if (nameInput) {
+                    ['click', 'pointerdown', 'mousedown', 'touchstart', 'dblclick'].forEach(ev => {
+                        nameInput.addEventListener(ev, e => e.stopPropagation());
+                    });
+                    nameInput.addEventListener('input', () => onNameInput(idx, nameInput.value));
+                    nameInput.addEventListener('change', () => onNameInput(idx, nameInput.value));
+                }
 
                 grid.appendChild(wrap);
             });
@@ -1797,6 +2114,82 @@
             }
         }
 
+        // --- Custom player names (typed under the lobby icons) -------------------------
+        // Names are stored per icon slot, so one can be typed before or after the icon is
+        // picked. The player's canonical name (Player 1..8 by turn order) is untouched - it
+        // is still the score key, the active-player key and the judge sync id - so a blank
+        // name always falls back to PLAYER N.
+        function getPlayerNames() {
+            const raw = safeGetItem(PLAYER_NAMES_KEY);
+            const parsed = safeParseJSON(raw, null);
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                fallbackPlayerNames = parsed;
+                return parsed;
+            }
+            return fallbackPlayerNames || {};
+        }
+
+        function setSlotCustomName(slotIdx, value) {
+            const names = Object.assign({}, getPlayerNames());
+            const key = String(slotIdx);
+            if (value) {
+                names[key] = value;
+            } else {
+                delete names[key];
+            }
+            fallbackPlayerNames = names;
+            const namesJson = safeStringifyJSON(names);
+            if (namesJson) {
+                safeSetItem(PLAYER_NAMES_KEY, namesJson);
+            }
+        }
+
+        function getSlotCustomName(slotIdx) {
+            const names = getPlayerNames();
+            const v = names[String(slotIdx)];
+            return (typeof v === 'string') ? v : '';
+        }
+
+        // The name shown for a canonical player (Player 1..8): the typed name for that
+        // player's icon if one was given, otherwise the canonical name itself.
+        function getDisplayName(canonicalName) {
+            if (!canonicalName) return '';
+            try {
+                const slots = getPlayerSlots();
+                const slot = slots.find(s => s.name === canonicalName);
+                if (slot && slot.slotIndex !== undefined) {
+                    const custom = getSlotCustomName(slot.slotIndex).trim();
+                    if (custom) return custom;
+                }
+            } catch (e) { /* ignore - fall back to the canonical name */ }
+            return canonicalName;
+        }
+
+        // Escape user-typed text before it goes into innerHTML (names are free text).
+        function escapeHtml(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        // Handle a keystroke in a lobby name box: save the name and, if a game is already
+        // on screen, refresh the board/judge so the new name shows everywhere at once.
+        function onNameInput(slotIdx, value) {
+            const cleaned = String(value == null ? '' : value).replace(/\s+/g, ' ').trim().slice(0, 16);
+            setSlotCustomName(slotIdx, cleaned);
+            if (gameBoardLive || isInGameSession) {
+                renderScoreboard();
+                updateActiveNameDisplay();
+                sendGameState();
+            }
+        }
+
+        // The active player's display name, shown in the board's Turn pill.
+        function updateActiveNameDisplay() {
+            const el = document.getElementById('active-name');
+            if (el) el.innerText = getDisplayName(getActivePlayer()) || '-';
+        }
+
         function getScores() {
             const raw = safeGetItem(SCOREBOARD_KEY);
             return safeParseJSON(raw, {});
@@ -1878,8 +2271,10 @@
                 safeRemoveItem(PLAYERS_KEY);
                 safeRemoveItem('gibberish_player_slots');
                 safeRemoveItem(ACTIVE_PLAYER_KEY);
+                safeRemoveItem(PLAYER_NAMES_KEY);
                 // Clear in-memory fallback
                 fallbackPlayerSlots = [];
+                fallbackPlayerNames = {};
                 renderTapOrderSelector();
                 renderScoreboard();
             } catch (e) {
@@ -1904,6 +2299,7 @@
             players.forEach((p, idx) => {
                 const isSelected = (p === activePlayer);
                 const color = COLORS[idx % COLORS.length];
+                const display = getDisplayName(p);
                 
                 // Get the actual icon from the selected slot, not the default ICONS array
                 let icon = '👤'; // Default fallback
@@ -1919,7 +2315,7 @@
 
                 const div = document.createElement('div');
                 div.className = `score-token-row ${isSelected ? 'active' : ''}`;
-                div.title = isSelected ? `${p}: Currently active (click to deselect)` : `${p}: Click to make active`;
+                div.title = isSelected ? `${display}: Currently active (click to deselect)` : `${display}: Click to make active`;
                 div.onclick = () => setActivePlayer(p);
 
                 div.innerHTML = `
@@ -1928,7 +2324,7 @@
                         ${tokenSvg(color, iconIdx)}
                     </div>
                     <div class="score-token-info">
-                        <div class="score-token-name">${p} ${isSelected ? '<span style="color: #60a5fa; font-size: 0.8rem;">★ ACTIVE</span>' : ''}</div>
+                        <div class="score-token-name">${escapeHtml(display)} ${isSelected ? '<span style="color: #60a5fa; font-size: 0.8rem;">★ ACTIVE</span>' : ''}</div>
                     </div>
                     <div class="score-token-val" id="player-score-${idx}">${scores[p] || 0}</div>
                 `;
@@ -1940,6 +2336,9 @@
             if (upNextEl) {
                 upNextEl.innerText = getNextPlayerName();
             }
+
+            // Update the active-player Turn pill
+            updateActiveNameDisplay();
         }
 
         function exitToGameHub(e) {
@@ -1962,6 +2361,7 @@
                 safeRemoveItem('gibberish_player_slots');
                 safeRemoveItem(PLAYERS_KEY);
                 safeRemoveItem(ACTIVE_PLAYER_KEY);
+                safeRemoveItem(PLAYER_NAMES_KEY);
                 try {
                     sessionStorage.removeItem('gibberish_session_active');
                 } catch (e) {
@@ -1971,16 +2371,22 @@
                 
                 // Clear in-memory fallback
                 fallbackPlayerSlots = [];
+                fallbackPlayerNames = {};
                 
                 // Reset game session flag
                 isInGameSession = false;
+                gameBoardLive = false;
+                awaitingGameStart = false;
+                const hubStartBtn = document.getElementById('hostStartBtn');
+                if (hubStartBtn) hubStartBtn.style.display = 'none';
                 
                 // Also clear any active timers
                 if (timerInterval) {
                     clearInterval(timerInterval);
                     timerInterval = null;
                 }
-                // Leaving the game screen: no time-up sound, no end-of-turn lock
+                // Leaving the game screen: no clock, no time-up sound, no end-of-turn lock
+                stopTicking();
                 stopTimeUp();
                 clearEndTurnLock();
                 
@@ -2023,6 +2429,7 @@
                 if (phraseEl) phraseEl.innerText = 'Ready?';
                 if (scoreEl) scoreEl.innerText = '0';
                 if (timerEl) timerEl.innerText = turnDuration + 's';
+                setTimerPillLow(false);                // leaving the board: drop any red warning
                 
                 const playAgainBtn = document.getElementById('play-again-btn');
                 if (playAgainBtn) playAgainBtn.style.display = 'none';
@@ -2177,9 +2584,11 @@
             safeRemoveItem(ACTIVE_PLAYER_KEY);
             safeRemoveItem('gibberish_round_number');
             safeRemoveItem(SCOREBOARD_KEY); // Clear scoreboard data
+            safeRemoveItem(PLAYER_NAMES_KEY);
             
             // Clear in-memory fallback
             fallbackPlayerSlots = [];
+            fallbackPlayerNames = {};
             
             // Reset all game state variables to initial values
             roundNumber = 1;
@@ -2187,9 +2596,19 @@
             currentIndex = 0;
             resetCardPool();
             gameRunning = false;
+            stopTicking();       // fresh load: no clock running
             turnDuration = 60;   // a fresh page load always starts on the 60s option
             timeLeft = turnDuration;
             isInGameSession = false;
+            gameBoardLive = false;
+            awaitingGameStart = false;
+
+            // Fresh load: no judge paired yet, so the Ready-state Start Game button stays hidden
+            // and the lobby status line goes back to its neutral colour.
+            const hostStartBtn = document.getElementById('hostStartBtn');
+            if (hostStartBtn) hostStartBtn.style.display = 'none';
+            const sessionInfo = document.getElementById('session-info');
+            if (sessionInfo) sessionInfo.style.color = '';
             
             // Ensure proper initial screen states
             const setupScreen = document.getElementById('setup-screen');
@@ -2216,6 +2635,7 @@
             if (phraseEl) phraseEl.innerText = 'Ready?';
             if (scoreEl) scoreEl.innerText = '0';
             if (timerEl) timerEl.innerText = turnDuration + 's';
+            setTimerPillLow(false);                // fresh load: board starts with no red warning
             
             const playAgainBtn = document.getElementById('play-again-btn');
             if (playAgainBtn) playAgainBtn.style.display = 'none';
