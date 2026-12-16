@@ -885,12 +885,52 @@
                 }
                 const player = pool.players[pool.next];
                 pool.next = (pool.next + 1) % pool.players.length;
+                // If this pooled player is stuck in an error state (an errored <audio> never retries its
+                // own fetch), calling load() re-fetches the clip so the next tap plays instead of reusing
+                // a dead player.
+                if (player.error) { try { player.load(); } catch (e) { /* ignore */ } }
                 player.volume = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.6;
                 try { player.currentTime = 0; } catch (e) { /* not seekable yet - ignore */ }
                 const played = player.play();
                 if (played && typeof played.catch === 'function') played.catch(() => { /* blocked or interrupted - ignore */ });
             } catch (e) { /* audio must never break the game */ }
         }
+
+        // ---- Browsers only allow sound after the user has interacted with the page. On the first tap /
+        //      keypress, play one pooled cue silently (muted) so a cue fired later by the countdown
+        //      timer is allowed to play without a fresh tap. One muted play unlocks audio for the page.
+        function primeAudio() {
+            try {
+                const names = Object.keys(SOUND_FILES);
+                if (!names.length) return;
+                const name = names[0];
+                let pool = soundPools[name];
+                if (!pool) {
+                    pool = { players: [], next: 0, src: SOUND_FILES[name] };
+                    for (let i = 0; i < SOUND_POOL_SIZE; i++) {
+                        const a = new Audio(SOUND_FILES[name]);
+                        a.preload = 'auto';
+                        pool.players.push(a);
+                    }
+                    soundPools[name] = pool;
+                }
+                const p = pool.players[0];
+                const wasMuted = p.muted;
+                p.muted = true;
+                try { p.currentTime = 0; } catch (e) { /* ignore */ }
+                const played = p.play();
+                if (played && played.then) {
+                    played.then(() => {
+                        try { p.pause(); p.currentTime = 0; } catch (e) { /* ignore */ }
+                        p.muted = wasMuted;
+                    }).catch(() => { p.muted = wasMuted; });
+                } else {
+                    p.muted = wasMuted;
+                }
+            } catch (e) { /* ignore */ }
+        }
+        document.addEventListener('pointerdown', primeAudio, { once: true });
+        document.addEventListener('keydown', primeAudio, { once: true });
 
         // ---- Mechanical clock: a Web Audio tick/tock generated in the browser, so the
         //      countdown needs no extra .mp3. One shared AudioContext is created lazily at

@@ -1,4 +1,4 @@
-const CACHE = 'trotters-shell-v5';
+const CACHE = 'trotters-shell-v6';
 const ASSETS = ['/', '/index.html', '/style.css', '/client.js', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -29,7 +29,7 @@ self.addEventListener('fetch', (event) => {
   // can also leave a pooled <audio> player stuck in its error state so the sound is dropped on every
   // later tap. A media request's Range header is not always visible in the fetch event, so we guard three
   // ways: the request destination (audio/video), a Range header, and the media file extension.
-  const isMedia = /\.(mp3|m4a|wav|ogg|mp4|webm)$/i.test(url.pathname);
+  const isMedia = /\.(mp3|m4a|wav|ogg|aac|mp4|webm)$/i.test(url.pathname);
   if (request.destination === 'audio' || request.destination === 'video' || request.headers.has('range') || isMedia) {
     event.respondWith(fetch(request));
     return;

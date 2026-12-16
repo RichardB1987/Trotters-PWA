@@ -560,6 +560,10 @@
                 }
                 const audio = pool.players[pool.next];
                 pool.next = (pool.next + 1) % pool.players.length;
+                // If this pooled player is stuck in an error state (an errored <audio> never retries its
+                // own fetch), calling load() re-fetches the clip so the next tap plays instead of reusing
+                // a dead player.
+                if (audio.error) { try { audio.load(); } catch (e) { /* ignore */ } }
                 audio.volume = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.7;
                 try { audio.currentTime = 0; } catch (e) { /* not seekable yet - ignore */ }
                 const played = audio.play();

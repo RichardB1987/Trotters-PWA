@@ -1300,6 +1300,7 @@
         timeUpAudio.preload = 'auto';
         function playTimeUp() {
             try {
+                if (timeUpAudio.error) { try { timeUpAudio.load(); } catch (e) { /* ignore */ } }
                 timeUpAudio.currentTime = 0;
                 var p = timeUpAudio.play();
                 if (p && p.catch) p.catch(function () { /* ignore */ });
@@ -1356,6 +1357,10 @@
                 }
                 var player = pool.players[pool.next];
                 pool.next = (pool.next + 1) % pool.players.length;
+                // If this pooled player is stuck in an error state (an errored <audio> never retries its
+                // own fetch), calling load() re-fetches the clip so the next tap plays instead of reusing
+                // a dead player.
+                if (player.error) { try { player.load(); } catch (e) { /* ignore */ } }
                 player.volume = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.6;
                 try { player.currentTime = 0; } catch (e) { /* not seekable yet - ignore */ }
                 var played = player.play();

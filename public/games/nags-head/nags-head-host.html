@@ -765,6 +765,42 @@
             } catch (e) { /* audio must never break the game */ }
         }
 
+        // Browsers only allow sound after the user has interacted with the page. On the first tap /
+        // keypress, play one pooled cue silently (muted) so a Correct / Wrong fired later by the judge
+        // phone (or a score ding) is allowed without a fresh tap. One muted play unlocks audio.
+        function primeAudio() {
+            try {
+                const names = Object.keys(SOUND_FILES);
+                if (!names.length) return;
+                const name = names[0];
+                let pool = soundPools[name];
+                if (!pool) {
+                    pool = { players: [], next: 0 };
+                    for (let i = 0; i < SOUND_POOL_SIZE; i++) {
+                        const a = new Audio(SOUND_FILES[name]);
+                        a.preload = 'auto';
+                        pool.players.push(a);
+                    }
+                    soundPools[name] = pool;
+                }
+                const p = pool.players[0];
+                const wasMuted = p.muted;
+                p.muted = true;
+                try { p.currentTime = 0; } catch (e) { /* ignore */ }
+                const played = p.play();
+                if (played && played.then) {
+                    played.then(() => {
+                        try { p.pause(); p.currentTime = 0; } catch (e) { /* ignore */ }
+                        p.muted = wasMuted;
+                    }).catch(() => { p.muted = wasMuted; });
+                } else {
+                    p.muted = wasMuted;
+                }
+            } catch (e) { /* ignore */ }
+        }
+        document.addEventListener('pointerdown', primeAudio, { once: true });
+        document.addEventListener('keydown', primeAudio, { once: true });
+
         // ---- Category -> card colour. Same rule on host and judge, so a category always gets the same colour. ----
         const CATEGORY_COLORS = {
             'peckham life': '#b3261e',

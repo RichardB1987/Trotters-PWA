@@ -89,6 +89,7 @@
       }
       var player = pool.players[pool.next];
       pool.next = (pool.next + 1) % pool.players.length;
+      if (player.error) { try { player.load(); } catch (e) { /* ignore */ } }
       player.volume = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.6;
       try { player.currentTime = 0; } catch (e) { /* not seekable yet - ignore */ }
       var played = player.play();

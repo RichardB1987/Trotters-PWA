@@ -446,12 +446,51 @@ function playSound(name) {
         }
         var audio = pool.players[pool.next];
         pool.next = (pool.next + 1) % pool.players.length;
+        // If this pooled player is stuck in an error state (an errored <audio> never retries its own
+        // fetch), calling load() re-fetches the clip so the next tap plays instead of reusing a dead player.
+        if (audio.error) { try { audio.load(); } catch (e) { /* ignore */ } }
         audio.volume = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.7;
         try { audio.currentTime = 0; } catch (e) { /* not seekable yet - ignore */ }
         var played = audio.play();
         if (played && typeof played.catch === 'function') played.catch(function () { /* blocked or interrupted - ignore */ });
     } catch (e) { /* audio must never break the game */ }
 }
+
+/* Browsers only allow sound after the user has interacted with the page. On the first tap /
+   keypress, play one pooled cue silently (muted) so a cue fired later by the countdown timer is
+   allowed to play without a fresh tap. One successful muted play unlocks audio for the whole page. */
+function primeAudio() {
+    try {
+        var names = Object.keys(SOUND_FILES);
+        if (!names.length) return;
+        var name = names[0];
+        var pool = soundPools[name];
+        if (!pool) {
+            pool = { players: [], next: 0 };
+            for (var i = 0; i < SOUND_POOL_SIZE; i++) {
+                var a = new Audio(SOUND_FILES[name]);
+                a.preload = 'auto';
+                pool.players.push(a);
+            }
+            soundPools[name] = pool;
+        }
+        var p = pool.players[0];
+        var wasMuted = p.muted;
+        p.muted = true;
+        try { p.currentTime = 0; } catch (e) { /* ignore */ }
+        var played = p.play();
+        if (played && played.then) {
+            played.then(function () {
+                try { p.pause(); p.currentTime = 0; } catch (e) { /* ignore */ }
+                p.muted = wasMuted;
+            }).catch(function () { p.muted = wasMuted; });
+        } else {
+            p.muted = wasMuted;
+        }
+    } catch (e) { /* ignore */ }
+}
+document.addEventListener('pointerdown', primeAudio, { once: true });
+document.addEventListener('keydown', primeAudio, { once: true });
 
 /* ---------- Brain art (inline SVG, no images) ---------- */
 var LOBES = [[28,42,17],[48,28,19],[70,34,18],[78,56,15],[66,74,17],[42,76,17],[24,62,15],[50,52,24]];
@@ -853,6 +892,7 @@ var timeUpAudio = new Audio('/sounds/times-up-sound.mp3');
 timeUpAudio.volume = 0.5;
 function playTimeUp() {
     try {
+        if (timeUpAudio.error) { try { timeUpAudio.load(); } catch (e) { /* ignore */ } }
         timeUpAudio.currentTime = 0;
         var p = timeUpAudio.play();
         if (p && p.catch) p.catch(function () { /* ignore */ });

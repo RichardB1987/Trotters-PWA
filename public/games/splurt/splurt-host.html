@@ -455,6 +455,10 @@
                 }
                 const audio = pool.players[pool.next];
                 pool.next = (pool.next + 1) % pool.players.length;
+                // If this pooled player is stuck in an error state (an errored <audio> never retries its
+                // own fetch), calling load() re-fetches the clip so the next tap plays instead of reusing
+                // a dead player.
+                if (audio.error) { try { audio.load(); } catch (e) { /* ignore */ } }
                 audio.volume = SOUND_VOLUME[name] !== undefined ? SOUND_VOLUME[name] : 0.6;
                 try { audio.currentTime = 0; } catch (e) { /* not seekable yet - ignore */ }
                 const played = audio.play();
@@ -463,6 +467,42 @@
         }
 
         // ---------------------------------------------------------------
+        // Browsers only allow sound after the user has interacted with the page. On the first tap /
+        // keypress, play one pooled cue silently (muted) so a reveal riffle or score ding fired later
+        // by the remote (or a timer) is allowed without a fresh tap. One muted play unlocks audio.
+        function primeAudio() {
+            try {
+                const names = Object.keys(SOUND_FILES);
+                if (!names.length) return;
+                const name = names[0];
+                let pool = soundPools[name];
+                if (!pool) {
+                    pool = { players: [], next: 0 };
+                    for (let i = 0; i < SOUND_POOL_SIZE; i++) {
+                        const a = new Audio(SOUND_FILES[name]);
+                        a.preload = 'auto';
+                        pool.players.push(a);
+                    }
+                    soundPools[name] = pool;
+                }
+                const p = pool.players[0];
+                const wasMuted = p.muted;
+                p.muted = true;
+                try { p.currentTime = 0; } catch (e) { /* ignore */ }
+                const played = p.play();
+                if (played && played.then) {
+                    played.then(() => {
+                        try { p.pause(); p.currentTime = 0; } catch (e) { /* ignore */ }
+                        p.muted = wasMuted;
+                    }).catch(() => { p.muted = wasMuted; });
+                } else {
+                    p.muted = wasMuted;
+                }
+            } catch (e) { /* ignore */ }
+        }
+        document.addEventListener('pointerdown', primeAudio, { once: true });
+        document.addEventListener('keydown', primeAudio, { once: true });
+
         // Prompt deck: a category (pink card) + a rule (black card)
         // ---------------------------------------------------------------
         let prompts = null;
