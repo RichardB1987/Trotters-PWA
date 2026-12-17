@@ -344,6 +344,79 @@
         .crack-card:hover .card-footer { color: #ffffff; }
 
 
+        /* Flip 7 tile only: themed to match games/flip-7-host.html
+           (deep teal-to-blue arcade table, stepped gold art-deco corners, a cream ribbon
+           carrying chunky yellow FLIP 7 and a fan of mini cards).
+           Colours are copied locally; the hub links no shared stylesheet. */
+        .flip7-card {
+            position: relative;
+            overflow: hidden;
+            padding: 1.2rem 1.7rem 1.4rem;
+            color: #ffffff;
+            border: 3px solid #1d1550;
+            background-color: #0b3b49;
+            background-image:
+                radial-gradient(circle at 50% 0%, #12707f 0 36%, rgba(18, 112, 127, 0) 62%),
+                linear-gradient(165deg, #0d6272 0%, #0b3b49 55%, #072b36 100%);
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35), 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+        .flip7-card::before {
+            content: "";
+            position: absolute;
+            inset: 7px;
+            border: 2px solid #f7c948;
+            border-radius: 6px;
+            pointer-events: none;
+        }
+        .flip7-card::after {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(247, 201, 72, 0.45);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+        .flip7-card > * { position: relative; z-index: 2; }
+        .flip7-card .icon-box {
+            flex: 0 0 auto;
+            width: 54px;
+            height: 54px;
+            padding: 0;
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+        .flip7-card .icon-box svg { width: 100%; height: 100%; }
+        .flip7-card .card-header { margin-bottom: 0.7rem; }
+        .flip7-card h2 {
+            display: inline-block;
+            background: #fdf6e3;
+            border: 3px solid #1d1550;
+            border-radius: 3px;
+            padding: 0.02em 0.6em 0.08em;
+            transform: rotate(-3deg);
+            font-family: 'Arial Black', Impact, system-ui, sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 1.45rem;
+            line-height: 1.06;
+            letter-spacing: 0.02em;
+            color: #ffd23f;
+            -webkit-text-stroke: 1.6px #1d1550;
+            paint-order: stroke fill;
+            text-shadow: 2px 2px 0 #7b3fb0;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
+        }
+        .flip7-card p { color: #d8eef0; font-weight: 700; }
+        .flip7-card .card-footer { color: #ffd23f; font-weight: 900; }
+        .flip7-card:hover {
+            border-color: #1d1550;
+            box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.45), 0 15px 30px -5px rgba(0, 0, 0, 0.5), 0 0 22px rgba(247, 201, 72, 0.55);
+        }
+        .flip7-card:hover .card-footer { color: #ffffff; }
+
+
         /* Herd Mentality tile only: themed to match games/herd-mentality
            (teal sky, green pasture hill, grass tufts, picket fence, pink + yellow accents). */
         .herd-card {
@@ -1796,6 +1869,30 @@
                 <p>The Crack-You-Up Categories Card Game, with phones as hands.</p>
             </div>
             <div class="card-footer">Play Crack List &rarr;</div>
+        </a>
+
+        <!-- Flip 7 -->
+        <a href="games/flip-7-host.html" class="hub-card flip7-card">
+            <div>
+                <div class="card-header">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 120 120" aria-hidden="true">
+                            <g stroke="#1d1550" stroke-width="3.5" stroke-linejoin="round">
+                                <rect x="6" y="44" width="32" height="48" rx="5" fill="#2fa84f" transform="rotate(-20 22 68)"></rect>
+                                <rect x="22" y="32" width="36" height="54" rx="5" fill="#fdf6e3" transform="rotate(-10 40 59)"></rect>
+                                <rect x="40" y="26" width="38" height="56" rx="5" fill="#e2392c" transform="rotate(0 59 54)"></rect>
+                                <rect x="58" y="32" width="38" height="56" rx="5" fill="#ffd23f" transform="rotate(11 77 60)"></rect>
+                                <rect x="76" y="44" width="34" height="48" rx="5" fill="#2a63c9" transform="rotate(23 93 68)"></rect>
+                            </g>
+                            <text x="59" y="68" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-size="30" font-weight="900" fill="#fdf6e3" stroke="#1d1550" stroke-width="2.5" paint-order="stroke fill">7</text>
+                            <path d="M59 18l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#f7c948" stroke="#1d1550" stroke-width="2.5" stroke-linejoin="round"></path>
+                        </svg>
+                    </div>
+                    <h2>Flip 7</h2>
+                </div>
+                <p>Press your luck. Hit, stay and race to 200 &mdash; phones are the hands.</p>
+            </div>
+            <div class="card-footer">Play Flip 7 &rarr;</div>
         </a>
 
 

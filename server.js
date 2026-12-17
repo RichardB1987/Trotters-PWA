@@ -828,6 +828,740 @@ const crackList = makeCrackList(crackRedCards);
 io.on('connection', (socket) => crackList.attach(socket));
 // ---- CRACK LIST ENGINE END ----
 
+
+// ---- FLIP 7 ENGINE BEGIN ----
+// Flip 7: a server-authoritative push-your-luck card game in its own room ('flip7').
+// The server owns the 94-card deck, every player's face-up row, the dealer, the turn order, the
+// turn timer and the Flip Three step timer. Every card in Flip 7 is face up, so each screen may see
+// the whole table; a phone that reloads or locks rebinds to the same seat through its playerId.
+// This is purely additive: the Countdown, F*CK and Crack List handlers are untouched.
+function makeFlip7(opts) {
+  opts = opts || {};
+  const MIN_PLAYERS = 2;
+  const MAX_PLAYERS = 8;
+  const WIN_TARGET = 200;
+  const FLIP7_BONUS = 15;
+  const FT_DELAY = opts.ftDelay != null ? Math.max(0, Number(opts.ftDelay)) : 900;
+  const NUMBER_WORDS = ['ZERO', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'TEN', 'ELEVEN', 'TWELVE'];
+  const ACTION_LABEL = { freeze: 'FREEZE', flipThree: 'FLIP THREE', second: 'SECOND CHANCE' };
+  const conns = new Map(); // socket.id -> { socket, role: 'host' | 'player', pid }
+
+  const shuffle = (arr) => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  };
+
+  // The exact 94-card deck: 79 number cards (0 x1, 1 x1, 2 x2 ... 12 x12), 6 score modifiers
+  // (+2 +4 +6 +8 +10 and x2) and 9 action cards (Freeze x3, Flip Three x3, Second Chance x3).
+  function buildDeck() {
+    const cards = [];
+    let id = 1;
+    cards.push({ id: id++, kind: 'number', value: 0 });
+    for (let n = 1; n <= 12; n++) {
+      for (let i = 0; i < n; i++) cards.push({ id: id++, kind: 'number', value: n });
+    }
+    [2, 4, 6, 8, 10].forEach((v) => { cards.push({ id: id++, kind: 'modifier', mod: 'add', value: v }); });
+    cards.push({ id: id++, kind: 'modifier', mod: 'x2', value: 2 });
+    ['freeze', 'flipThree', 'second'].forEach((a) => {
+      for (let i = 0; i < 3; i++) cards.push({ id: id++, kind: 'action', action: a });
+    });
+    return cards;
+  }
+
+  function cardView(c) {
+    if (!c) return null;
+    if (c.kind === 'number') return { id: c.id, kind: 'number', value: c.value, label: String(c.value), word: NUMBER_WORDS[c.value] };
+    if (c.kind === 'modifier') return { id: c.id, kind: 'modifier', mod: c.mod, value: c.value, label: c.mod === 'x2' ? '\u00D72' : '+' + c.value };
+    return { id: c.id, kind: 'action', action: c.action, label: ACTION_LABEL[c.action] || 'ACTION' };
+  }
+
+  function newPlayer(id, name) {
+    return {
+      id: id, name: name, connected: true,
+      cards: [], numbers: [],
+      stayed: false, busted: false, flip7: false, hasSecond: false,
+      total: 0, roundScore: 0
+    };
+  }
+
+  function newState(keepSettings) {
+    return {
+      phase: 'lobby',        // lobby | dealing | turn | flipThree | target | roundEnd | gameOver
+      settings: keepSettings || { timer: 0 },
+      players: [],
+      round: 0,
+      dealerIdx: 0,
+      turnIdx: 0,
+      dealIdx: 0,
+      draw: [],
+      discard: [],
+      last: null,
+      pending: null,
+      ftStack: [],
+      ftCtx: null,
+      ftHandle: null,
+      ftDeadline: null,
+      timer: { handle: null, deadline: null, remaining: null, total: 0 },
+      rulesPaused: false,
+      rulesTurnRemaining: null,
+      rulesFtRemaining: null,
+      roundResult: null,
+      champions: null,
+      seq: 0
+    };
+  }
+  let S = newState();
+
+  const byId = (id) => S.players.find((p) => p.id === id) || null;
+  const cur = () => S.players[S.turnIdx] || null;
+  const isActive = (p) => !!p && !p.stayed && !p.busted;
+  const activePlayers = () => S.players.filter(isActive);
+
+  function firstActiveFrom(from) {
+    const n = S.players.length;
+    if (!n) return -1;
+    for (let i = 0; i < n; i++) {
+      const idx = ((from + i) % n + n) % n;
+      if (isActive(S.players[idx])) return idx;
+    }
+    return -1;
+  }
+
+  function emitAll(ev, payload) {
+    conns.forEach((c) => { try { c.socket.emit(ev, payload); } catch (e) { /* ignore */ } });
+  }
+  function toast(kind, text, extra) {
+    S.seq++;
+    emitAll('flip7:toast', Object.assign({ kind: kind, text: text, seq: S.seq }, extra || {}));
+  }
+  function fail(pid, text) {
+    conns.forEach((c) => {
+      if (c.pid === pid) { try { c.socket.emit('flip7:notice', { text: text }); } catch (e) { /* ignore */ } }
+    });
+  }
+
+  /* ---------------- timers ---------------- */
+  function clearTurnTimer() {
+    if (S.timer.handle) clearTimeout(S.timer.handle);
+    S.timer.handle = null; S.timer.deadline = null; S.timer.remaining = null;
+  }
+  function clearFtStep() {
+    if (S.ftHandle) clearTimeout(S.ftHandle);
+    S.ftHandle = null; S.ftDeadline = null;
+  }
+  function clearAllTimers() { clearTurnTimer(); clearFtStep(); }
+  function armTurnTimer(ms) {
+    if (S.timer.handle) clearTimeout(S.timer.handle);
+    S.timer.remaining = null;
+    S.timer.deadline = Date.now() + ms;
+    S.timer.handle = setTimeout(onTimeout, ms);
+  }
+  function armTurnIfOn() {
+    clearTurnTimer();
+    if (S.settings.timer > 0) {
+      S.timer.total = S.settings.timer * 1000;
+      armTurnTimer(S.timer.total);
+    } else {
+      S.timer.total = 0;
+    }
+  }
+  function pauseTurnTimer() {
+    if (!S.timer.handle) return;
+    S.timer.remaining = Math.max(0, S.timer.deadline - Date.now());
+    clearTimeout(S.timer.handle);
+    S.timer.handle = null; S.timer.deadline = null;
+  }
+  function timerView() {
+    const T = S.timer;
+    if (T.handle) return { total: T.total, remainingMs: Math.max(0, T.deadline - Date.now()), running: true };
+    if (T.remaining != null) return { total: T.total, remainingMs: T.remaining, running: false };
+    return { total: T.total, remainingMs: null, running: false };
+  }
+  /* ---------------- rules-card pause ----------------
+     Opening the Rules card during a live game freezes the table: remember exactly how long was left
+     on the turn timer and on any Flip Three step, stop both timeouts, and only count down again once
+     the host closes the rules. A lobby / round-end pause is a no-op, so the lobby never changes. */
+  function pauseForRules() {
+    if (S.rulesPaused) return;
+    if (S.phase === 'lobby' || S.phase === 'roundEnd' || S.phase === 'gameOver') return;
+    S.rulesPaused = true;
+    S.rulesTurnRemaining = null;
+    S.rulesFtRemaining = null;
+    if (S.timer.handle) {
+      S.rulesTurnRemaining = Math.max(0, S.timer.deadline - Date.now());
+      pauseTurnTimer();
+    }
+    if (S.ftHandle) {
+      S.rulesFtRemaining = Math.max(0, (S.ftDeadline || 0) - Date.now());
+      clearFtStep();
+    }
+  }
+  function resumeForRules() {
+    if (!S.rulesPaused) return;
+    S.rulesPaused = false;
+    const tr = S.rulesTurnRemaining, fr = S.rulesFtRemaining;
+    S.rulesTurnRemaining = null; S.rulesFtRemaining = null;
+    if (tr != null && S.phase === 'turn') armTurnTimer(Math.max(500, tr));
+    if (fr != null && S.phase === 'flipThree') scheduleFtStep(Math.max(60, fr));
+  }
+
+  /* ---------------- deck ---------------- */
+  // Used cards only come back when the draw pile runs dry MID-ROUND (a reshuffle of the discard
+  // pile); a new round never rebuilds the deck, and cards in front of players are never taken.
+  function ensureDeck() {
+    if (!S.draw.length && !S.discard.length) S.draw = shuffle(buildDeck());
+  }
+  function drawCard() {
+    if (!S.draw.length) {
+      if (!S.discard.length) return null;
+      S.draw = shuffle(S.discard);
+      S.discard = [];
+    }
+    return S.draw.pop() || null;
+  }
+
+  /* ---------------- scoring (the exact order matters) ----------------
+     1) busted = 0 no matter what; 2) sum the NUMBER cards only; 3) an x2 doubles that number sum
+     only; 4) additive modifiers are added afterwards (they score on their own); 5) +15 for Flip 7. */
+  function scoreFor(p) {
+    if (!p || p.busted) return 0;
+    let numberSum = 0, hasDouble = false, bonus = 0;
+    p.cards.forEach((c) => {
+      if (c.kind === 'number') numberSum += c.value;
+      else if (c.kind === 'modifier') {
+        if (c.mod === 'x2') hasDouble = true;
+        else bonus += c.value;
+      }
+    });
+    let score = hasDouble ? numberSum * 2 : numberSum;
+    score += bonus;
+    if (p.flip7) score += FLIP7_BONUS;
+    return score;
+  }
+
+  function removeOneAction(p, action) {
+    for (let i = p.cards.length - 1; i >= 0; i--) {
+      const c = p.cards[i];
+      if (c.kind === 'action' && c.action === action) return p.cards.splice(i, 1)[0];
+    }
+    return null;
+  }
+
+  // Adds a freshly drawn card to a player's row and settles the immediate consequences.
+  // Returns { flip7, busted, action } - the caller decides what a pending action needs.
+  function addCard(p, card, ctx) {
+    S.last = { pid: p.id, card: cardView(card) };
+    if (card.kind === 'number') {
+      if (p.numbers.indexOf(card.value) >= 0) {
+        // A duplicate number: Second Chance saves it (both cards are discarded), otherwise BUST.
+        if (p.hasSecond) {
+          const sc = removeOneAction(p, 'second');
+          p.hasSecond = false;
+          S.discard.push(card);
+          if (sc) S.discard.push(sc);
+          toast('second', p.name + ' uses SECOND CHANCE on the duplicate ' + card.value + '.', { pid: p.id });
+          return { flip7: false, busted: false, action: null };
+        }
+        S.discard.push(card);
+        p.busted = true;
+        toast('bust', 'BUST! ' + p.name + ' drew a second ' + card.value + '.', { pid: p.id });
+        return { flip7: false, busted: true, action: null };
+      }
+      p.cards.push(card);
+      p.numbers.push(card.value);
+      if (p.numbers.length >= 7) {
+        p.flip7 = true;
+        toast('flip7', 'FLIP 7! ' + p.name + ' has seven different numbers!', { pid: p.id });
+        return { flip7: true, busted: false, action: null };
+      }
+      return { flip7: false, busted: false, action: null };
+    }
+    p.cards.push(card);
+    if (card.kind === 'modifier') return { flip7: false, busted: false, action: null };
+    if (card.action !== 'second') return { flip7: false, busted: false, action: card.action };
+    // Second Chance: one per player. A spare must be passed on, or discarded if nobody can take it.
+    if (!p.hasSecond) {
+      p.hasSecond = true;
+      toast('second', p.name + ' keeps a SECOND CHANCE.', { pid: p.id });
+      return { flip7: false, busted: false, action: null };
+    }
+    const takers = activePlayers().filter((q) => q.id !== p.id && !q.hasSecond);
+    if (!takers.length) {
+      const sc = removeOneAction(p, 'second');
+      if (sc) S.discard.push(sc);
+      toast('second', 'Nobody can take the spare SECOND CHANCE - it is discarded.', { pid: p.id });
+      return { flip7: false, busted: false, action: null };
+    }
+    S.pending = { kind: 'scPass', pid: p.id, ownerId: p.id, cardId: card.id, resume: ctx || 'turn' };
+    toast('second', p.name + ' must pass the spare SECOND CHANCE on.', { pid: p.id });
+    return { flip7: false, busted: false, action: 'second' };
+  }
+  /* ---------------- round + deal ---------------- */
+  function startRound() {
+    S.round++;
+    clearAllTimers();
+    S.players.forEach((p) => {
+      p.cards.forEach((c) => S.discard.push(c));
+      p.cards = []; p.numbers = [];
+      p.stayed = false; p.busted = false; p.flip7 = false; p.hasSecond = false;
+      p.roundScore = 0;
+    });
+    S.last = null; S.pending = null; S.ftStack = []; S.ftCtx = null; S.roundResult = null;
+    ensureDeck();
+    S.phase = 'dealing';
+    S.dealIdx = 0;
+    dealNext();
+  }
+
+  // Deal one card face up to each player in turn order. An action card pauses the deal so it can be
+  // played before the next player is dealt.
+  function dealNext() {
+    if (S.phase !== 'dealing') return;
+    if (S.dealIdx >= S.players.length) {
+      const first = firstActiveFrom(S.dealerIdx + 1);
+      if (first < 0) { endRound('allDone'); return; }
+      S.turnIdx = first;
+      S.phase = 'turn';
+      armTurnIfOn();
+      toast('round', 'Round ' + S.round + ' - ' + S.players[first].name + ' is up first.');
+      broadcast();
+      return;
+    }
+    const p = S.players[S.dealIdx];
+    const card = drawCard();
+    if (card) {
+      const r = addCard(p, card, 'deal');
+      if (r.flip7) { endRound('flip7'); return; }
+      if (r.action === 'second') { S.phase = 'target'; S.pending.resume = 'deal'; return; }
+      if (r.action === 'freeze' || r.action === 'flipThree') {
+        openTarget(r.action, card.id, p.id, 'deal');
+        return;
+      }
+    }
+    S.dealIdx++;
+    dealNext();
+  }
+
+  /* ---------------- turn flow ---------------- */
+  function endTurn(ownerId) {
+    if (S.ftStack.length) return;      // never end a turn while a Flip Three is still running
+    clearTurnTimer();
+    const oi = S.players.findIndex((q) => q.id === ownerId);
+    const next = firstActiveFrom((oi < 0 ? S.turnIdx : oi) + 1);
+    if (next < 0) { endRound('allDone'); return; }
+    S.turnIdx = next;
+    S.phase = 'turn';
+    armTurnIfOn();
+  }
+
+  function hit(pid) {
+    if (S.rulesPaused) return fail(pid, 'The game is paused - the host is showing the rules.');
+    if (S.phase !== 'turn') return;
+    const p = cur();
+    if (!p || (pid && p.id !== pid)) return fail(pid, 'It is not your turn.');
+    if (!isActive(p)) return;
+    clearTurnTimer();
+    const card = drawCard();
+    if (!card) return;
+    const r = addCard(p, card, 'turn');
+    if (r.flip7) { endRound('flip7'); return; }
+    if (r.busted) { endTurn(p.id); return; }
+    if (r.action === 'second') { S.phase = 'target'; return; }
+    if (r.action === 'freeze' || r.action === 'flipThree') { openTarget(r.action, card.id, p.id, 'turn'); return; }
+    endTurn(p.id);
+  }
+
+  function stay(pid, isHost) {
+    if (S.rulesPaused) { if (!isHost) fail(pid, 'The game is paused - the host is showing the rules.'); return; }
+    if (S.phase !== 'turn') return;
+    const p = cur();
+    if (!p) return;
+    if (!isHost && pid && p.id !== pid) return fail(pid, 'It is not your turn.');
+    if (!isActive(p)) return;
+    if (p.cards.length < 1) return fail(pid, 'You need at least one card before you can stay.');
+    clearTurnTimer();
+    p.stayed = true;
+    p.roundScore = scoreFor(p);
+    toast('stay', p.name + ' stays and banks ' + p.roundScore + '.', { pid: p.id });
+    endTurn(p.id);
+  }
+
+  // Turning the timer on means a turn can expire: the player banks and the turn passes on.
+  function onTimeout() {
+    S.timer.handle = null; S.timer.deadline = null;
+    if (S.rulesPaused) return;
+    if (S.phase !== 'turn') return;
+    const p = cur();
+    if (!isActive(p)) return;
+    p.stayed = true;
+    p.roundScore = scoreFor(p);
+    toast('timesup', p.name + ' ran out of time and must stay.', { pid: p.id });
+    endTurn(p.id);
+    broadcast();
+  }
+  /* ---------------- round end + game end ---------------- */
+  function endRound(reason) {
+    clearAllTimers();
+    S.ftStack = []; S.ftCtx = null; S.pending = null;
+    if (!S.players.length) { S.phase = 'lobby'; return; }
+    S.players.forEach((p) => {
+      p.roundScore = scoreFor(p);
+      p.total += p.roundScore;
+    });
+    const best = Math.max.apply(null, S.players.map((p) => p.total));
+    const leaders = S.players.filter((p) => p.total === best);
+    const seven = S.players.filter((p) => p.flip7)[0] || null;
+    S.roundResult = {
+      round: S.round,
+      reason: reason,
+      flip7: seven ? { pid: seven.id, name: seven.name } : null,
+      scores: S.players.map((p) => ({
+        id: p.id, name: p.name, delta: p.roundScore, total: p.total,
+        busted: !!p.busted, stayed: !!p.stayed, flip7: !!p.flip7, hasSecond: !!p.hasSecond
+      })),
+      final: false, tieBreak: false, champions: null
+    };
+    if (best >= WIN_TARGET) {
+      if (leaders.length === 1) { S.roundResult.final = true; S.roundResult.champions = [leaders[0].id]; }
+      else S.roundResult.tieBreak = true;      // tied on 200+: play another round until one leads
+    }
+    S.phase = 'roundEnd';
+    toast(reason === 'flip7' ? 'flip7' : 'roundwin', reason === 'flip7' && seven
+      ? 'FLIP 7! ' + seven.name + ' ends the round with a +15 bonus!'
+      : 'Round ' + S.round + ' is over - everyone scores.');
+    broadcast();
+  }
+
+  function nextRound() {
+    if (S.phase !== 'roundEnd' || !S.roundResult) return;
+    if (S.roundResult.final) {
+      S.champions = (S.roundResult.champions || []).slice();
+      S.phase = 'gameOver';
+      toast('champion', 'We have a champion!');
+      return;
+    }
+    S.dealerIdx = (S.dealerIdx + 1) % S.players.length;
+    startRound();
+  }
+
+  function startGame() {
+    if (S.phase !== 'lobby' || S.players.length < MIN_PLAYERS) return;
+    clearAllTimers();
+    S.round = 0;
+    S.champions = null; S.roundResult = null;
+    S.draw = []; S.discard = [];
+    S.players.forEach((p) => {
+      p.cards = []; p.numbers = [];
+      p.stayed = false; p.busted = false; p.flip7 = false; p.hasSecond = false;
+      p.total = 0; p.roundScore = 0;
+    });
+    S.dealerIdx = Math.floor(Math.random() * S.players.length);
+    startRound();
+  }
+
+  function playAgain() {
+    if (S.phase !== 'gameOver') return;
+    clearAllTimers();
+    const keep = S.players, set = S.settings;
+    S = newState(set);
+    keep.forEach((p) => {
+      p.cards = []; p.numbers = [];
+      p.stayed = false; p.busted = false; p.flip7 = false; p.hasSecond = false;
+      p.total = 0; p.roundScore = 0;
+    });
+    S.players = keep;
+  }
+
+  function resetAll() {
+    clearAllTimers();
+    const keep = S.settings;
+    S = newState(keep);
+    emitAll('flip7:reset', {});
+    conns.forEach((c) => { if (c.role === 'player') c.pid = null; });
+  }
+  /* ---------------- Flip Three ----------------
+     A stack of Flip Three runs, innermost last. Each card lands ~0.9s after the previous one so the
+     big screen can show it. A Freeze / Flip Three drawn during those flips counts as one of the
+     three cards and is queued on that run to be played after the flips finish (a nested Flip Three
+     pushes its own run on top and hands control back when it is done). */
+  function startFlipThree(targetId, ownerId, resume) {
+    if (!S.ftStack.length) S.ftCtx = { resume: resume === 'deal' ? 'deal' : 'turn', ownerId: ownerId };
+    S.ftStack.push({ pid: targetId, ownerId: ownerId, remaining: 3, queue: [] });
+    S.phase = 'flipThree';
+    S.pending = null;
+    scheduleFtStep(FT_DELAY);
+  }
+  function scheduleFtStep(ms) {
+    clearFtStep();
+    S.ftDeadline = Date.now() + ms;
+    S.ftHandle = setTimeout(() => {
+      S.ftHandle = null; S.ftDeadline = null;
+      if (S.rulesPaused) return;
+      ftStep();
+    }, ms);
+  }
+  function ftStep() {
+    if (S.rulesPaused) return;
+    const top = S.ftStack[S.ftStack.length - 1];
+    if (!top) { finishFtFlow(); return; }
+    const p = byId(top.pid);
+    if (!p || top.remaining <= 0 || !isActive(p)) { ftDrain(); return; }
+    const card = drawCard();
+    if (!card) { top.remaining = 0; ftDrain(); return; }
+    top.remaining--;
+    const r = addCard(p, card, 'ft');
+    if (r.flip7) { endRound('flip7'); return; }
+    if (r.busted) { top.remaining = 0; broadcast(); scheduleFtStep(FT_DELAY); return; }
+    if (r.action === 'freeze' || r.action === 'flipThree') {
+      top.queue.push({ action: r.action, cardId: card.id, ownerId: p.id });
+    } else if (r.action === 'second') {
+      S.phase = 'target'; S.pending.resume = 'ft';
+      broadcast();
+      return;                       // the spare Second Chance must be passed on first
+    }
+    broadcast();
+    scheduleFtStep(FT_DELAY);
+  }
+  function ftAfterStep() {
+    const top = S.ftStack[S.ftStack.length - 1];
+    if (!top) { finishFtFlow(); return; }
+    const p = byId(top.pid);
+    if (top.remaining > 0 && isActive(p) && S.phase !== 'roundEnd' && S.phase !== 'gameOver') {
+      scheduleFtStep(FT_DELAY);
+      return;
+    }
+    ftDrain();
+  }
+  function ftDrain() {
+    const top = S.ftStack[S.ftStack.length - 1];
+    if (!top) { finishFtFlow(); return; }
+    if (top.queue.length) {
+      const item = top.queue.shift();
+      openTarget(item.action, item.cardId, item.ownerId, 'ft');   // pauses, or carries on by itself
+      return;
+    }
+    S.ftStack.pop();
+    ftAfterStep();                  // back to the parent run (or finish the whole flow)
+  }
+  function finishFtFlow() {
+    const ctx = S.ftCtx || { resume: 'turn', ownerId: null };
+    S.ftCtx = null;
+    S.ftStack = [];
+    if (S.phase === 'roundEnd' || S.phase === 'gameOver') return;
+    if (ctx.resume === 'deal') { S.phase = 'dealing'; S.dealIdx++; broadcast(); dealNext(); return; }
+    S.phase = 'turn';
+    endTurn(ctx.ownerId);
+    broadcast();
+  }
+  /* ---------------- action targets ---------------- */
+  // Finish whatever the target choice interrupted: a turn, the initial deal, or a Flip Three run.
+  function afterTargetResolved(resume, ownerId) {
+    if (resume === 'ft') { S.phase = 'flipThree'; ftDrain(); return; }
+    if (resume === 'deal') { S.phase = 'dealing'; S.dealIdx++; dealNext(); return; }
+    S.phase = 'turn';
+    endTurn(ownerId);
+  }
+
+  // Opens the picker for a Freeze / Flip Three card, or plays it straight away when there is only
+  // one legal target (or none at all). Returns true when the card was resolved on the spot.
+  function openTarget(action, cardId, ownerId, resume) {
+    const alive = activePlayers();
+    if (!alive.length) {                      // nobody can be targeted - the card is discarded
+      S.discard.push({ id: cardId, kind: 'action', action: action });
+      afterTargetResolved(resume, ownerId);
+      return true;
+    }
+    if (alive.length === 1) {                 // one legal target only - play it straight away
+      resolveActionOn(action, ownerId, alive[0].id, resume);
+      if (action !== 'flipThree') afterTargetResolved(resume, ownerId);
+      return true;
+    }
+    S.phase = 'target';
+    S.pending = { kind: 'target', action: action, cardId: cardId, ownerId: ownerId, resume: resume };
+    return false;
+  }
+
+  function resolveActionOn(action, ownerId, targetId, resume) {
+    const t = byId(targetId);
+    if (!t || !isActive(t)) return false;
+    if (action === 'freeze') {
+      t.stayed = true;
+      t.roundScore = scoreFor(t);
+      toast('freeze', 'FREEZE! ' + t.name + ' has to stay and banks ' + t.roundScore + '.', { pid: t.id });
+      return true;
+    }
+    if (action === 'flipThree') {
+      toast('action', 'FLIP THREE on ' + t.name + '!', { pid: t.id });
+      startFlipThree(t.id, ownerId, resume);
+      return true;
+    }
+    return false;
+  }
+
+  function resolveTarget(pid, targetId, isHost) {
+    if (S.rulesPaused) { if (!isHost) fail(pid, 'The game is paused - the host is showing the rules.'); return; }
+    const pend = S.pending;
+    if (!pend || S.phase !== 'target') return;
+    if (!isHost && pid !== pend.ownerId && pid !== pend.pid) return fail(pid, 'That is not your choice to make.');
+    const t = byId(targetId);
+    if (!t) return;
+    if (pend.kind === 'scPass') {
+      if (t.id === pend.pid || t.hasSecond) { if (!isHost) fail(pid, 'Pick another active player with no Second Chance.'); return; }
+      if (!isActive(t)) { if (!isHost) fail(pid, 'Pick an active player.'); return; }
+      t.hasSecond = true;
+      toast('second', t.name + ' takes the spare SECOND CHANCE.', { pid: t.id });
+      S.pending = null;
+      if (pend.resume === 'ft') { S.phase = 'flipThree'; ftAfterStep(); return; }
+      if (pend.resume === 'deal') { S.phase = 'dealing'; S.dealIdx++; dealNext(); return; }
+      S.phase = 'turn';
+      endTurn(pend.ownerId);
+      return;
+    }
+    if (!isActive(t)) { if (!isHost) fail(pid, 'Pick an active player.'); return; }
+    S.pending = null;
+    resolveActionOn(pend.action, pend.ownerId, t.id, pend.resume);
+    if (pend.action === 'flipThree') return;     // the Flip Three run owns the flow from here
+    afterTargetResolved(pend.resume, pend.ownerId);
+  }
+  /* ---------------- state views ---------------- */
+  function playerView(p) {
+    return {
+      id: p.id, name: p.name, connected: !!p.connected,
+      cards: p.cards.map(cardView),
+      numbers: p.numbers.slice(),
+      stayed: !!p.stayed, busted: !!p.busted, flip7: !!p.flip7,
+      hasSecond: !!p.hasSecond,
+      roundScore: scoreFor(p), total: p.total
+    };
+  }
+  function publicState() {
+    const c = cur();
+    const top = S.ftStack.length ? S.ftStack[S.ftStack.length - 1] : null;
+    return {
+      phase: S.phase,
+      paused: !!S.rulesPaused,
+      round: S.round,
+      settings: S.settings,
+      target: WIN_TARGET,
+      dealerId: S.players[S.dealerIdx] ? S.players[S.dealerIdx].id : null,
+      turnId: S.phase === 'lobby' || !c ? null : c.id,
+      players: S.players.map(playerView),
+      drawCount: S.draw.length,
+      discardCount: S.discard.length,
+      last: S.last,
+      ft: top ? { pid: top.pid, ownerId: top.ownerId, remaining: top.remaining } : null,
+      pending: S.pending,
+      timer: timerView(),
+      roundResult: S.roundResult,
+      champions: S.champions,
+      seq: S.seq
+    };
+  }
+  function stateFor(pid) {
+    const st = publicState();
+    const me = byId(pid);
+    st.me = me ? playerView(me) : null;
+    return st;
+  }
+  function broadcast() {
+    const pub = publicState();
+    conns.forEach((c) => {
+      try {
+        if (c.role === 'host') c.socket.emit('flip7:state', pub);
+        else if (c.role === 'player' && c.pid) c.socket.emit('flip7:state', stateFor(c.pid));
+      } catch (e) { /* ignore */ }
+    });
+  }
+  function refreshOnline(pid) {
+    const p = byId(pid);
+    if (p) p.connected = Array.from(conns.values()).some((c) => c.role === 'player' && c.pid === pid);
+  }
+
+  /* ---------------- socket wiring ---------------- */
+  function attach(socket) {
+    const me = { socket: socket, role: null, pid: null };
+    const act = (fn) => (a) => { try { fn(a); } catch (e) { console.error('flip7 error:', e && e.message); } broadcast(); };
+    const needHost = (fn) => act((a) => { if (me.role === 'host') fn(a); });
+
+    socket.on('flip7:host', () => {
+      me.role = 'host';
+      conns.set(socket.id, me);
+      socket.emit('flip7:state', publicState());
+    });
+    socket.on('flip7:join', act((msg) => {
+      msg = msg || {};
+      const pid = String(msg.playerId || '').slice(0, 64);
+      const name = String(msg.name || '').trim().slice(0, 14);
+      if (!pid) return;
+      let p = byId(pid);
+      if (!p) {
+        if (S.phase !== 'lobby') { socket.emit('flip7:joinFailed', { reason: 'A game is already in progress.' }); return; }
+        if (S.players.length >= MAX_PLAYERS) { socket.emit('flip7:joinFailed', { reason: 'The table is full.' }); return; }
+        if (!name) { socket.emit('flip7:joinFailed', { reason: 'Please enter your name.' }); return; }
+        p = newPlayer(pid, name);
+        S.players.push(p);
+      } else if (name && S.phase === 'lobby') {
+        p.name = name;
+      }
+      me.role = 'player'; me.pid = pid;
+      conns.set(socket.id, me);
+      p.connected = true;
+      socket.emit('flip7:joined', { playerId: pid, name: p.name });
+    }));
+    socket.on('flip7:sync', act(() => { /* the broadcast sends the caller its state */ }));
+    socket.on('flip7:hit', act(() => { if (me.pid) hit(me.pid); }));
+    socket.on('flip7:stay', act(() => { if (me.pid) stay(me.pid, false); }));
+    socket.on('flip7:target', act((m) => {
+      const tid = m && m.targetId;
+      if (me.role === 'host') resolveTarget(null, tid, true);
+      else if (me.pid) resolveTarget(me.pid, tid, false);
+    }));
+    // The host freezes / unfreezes the whole table while the Rules card is open.
+    socket.on('flip7:pause', needHost(pauseForRules));
+    socket.on('flip7:unpause', needHost(resumeForRules));
+
+    socket.on('flip7:start', needHost(startGame));
+    socket.on('flip7:settings', needHost((m) => {
+      const t = Number(m && m.timer);
+      if ((t === 0 || t === 20 || t === 30) && S.phase === 'lobby') S.settings.timer = t;
+    }));
+    socket.on('flip7:nextRound', needHost(nextRound));
+    socket.on('flip7:forceStay', needHost(() => stay(null, true)));
+    socket.on('flip7:again', needHost(playAgain));
+    socket.on('flip7:reset', needHost(resetAll));
+    socket.on('flip7:kick', needHost((m) => {
+      if (S.phase !== 'lobby') return;
+      const id = m && m.id;
+      S.players = S.players.filter((p) => p.id !== id);
+      conns.forEach((c) => { if (c.pid === id) { c.pid = null; try { c.socket.emit('flip7:reset', {}); } catch (e) { /* ignore */ } } });
+    }));
+    socket.on('disconnect', () => {
+      conns.delete(socket.id);
+      if (me.pid) { refreshOnline(me.pid); broadcast(); }
+    });
+  }
+
+  // _state / _conns / _stackDraw are only here so a test harness can set up a known table.
+  return {
+    attach: attach,
+    _state: () => S,
+    _conns: conns,
+    _broadcast: broadcast,
+    _score: scoreFor,
+    _deck: buildDeck,
+    _stackDraw: (cards) => { for (let i = cards.length - 1; i >= 0; i--) S.draw.push(cards[i]); },
+    _buildCard: (kind, extra) => Object.assign({ id: 9000 + Math.floor(Math.random() * 900), kind: kind }, extra || {})
+  };
+}
+
+const flip7 = makeFlip7();
+io.on('connection', (socket) => flip7.attach(socket));
+// ---- FLIP 7 ENGINE END ----
+
 server.listen(PORT, () => {
   console.log(`Server running successfully at: http://localhost:${PORT}`);
 });
