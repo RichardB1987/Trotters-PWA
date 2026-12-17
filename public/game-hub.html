@@ -298,6 +298,51 @@
         }
         .fck-card:hover .card-footer { color: #ffffff; }
 
+        /* Crack List tile only: themed to match games/crack-list-host.html
+           (coral-red card, royal-blue and golden-yellow swooshes, a gold crown and a mini category card).
+           Colours are copied locally; the hub links no shared stylesheet. */
+        .crack-card {
+            position: relative;
+            overflow: hidden;
+            padding: 1.5rem 1.8rem 1.9rem;
+            color: #ffffff;
+            border: 3px solid #0A0D3A;
+            background-color: #F2442F;
+            background-image:
+                radial-gradient(circle at 100% 100%, #FFB81C 0 26%, rgba(255, 184, 28, 0) 26.5%),
+                radial-gradient(circle at 0% 0%, #22C7F2 0 15%, rgba(34, 199, 242, 0) 15.5%),
+                linear-gradient(115deg, #0B1FA6 0 21%, rgba(11, 31, 166, 0) 21.5%),
+                linear-gradient(160deg, #F2442F 0%, #E23A26 100%);
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35), 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+        .crack-card > * { position: relative; z-index: 1; }
+        .crack-card .icon-box {
+            flex: 0 0 auto;
+            width: 56px;
+            height: 56px;
+            padding: 0;
+            background: transparent;
+            border: 0;
+        }
+        .crack-card .icon-box svg { width: 100%; height: 100%; }
+        .crack-card h2 {
+            font-family: 'Arial Black', Impact, system-ui, sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 1.5rem;
+            line-height: 1;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            text-shadow: -1px -1px 0 #0A0D3A, 1px -1px 0 #0A0D3A, -1px 1px 0 #0A0D3A, 1px 1px 0 #0A0D3A, 0 3px 0 #0A0D3A;
+        }
+        .crack-card p { color: #ffffff; font-weight: 700; text-shadow: 0 1px 0 rgba(10, 13, 58, 0.55); }
+        .crack-card .card-footer { color: #0A0D3A; text-shadow: none; font-weight: 900; }
+        .crack-card:hover {
+            border-color: #0A0D3A;
+            box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.45), 0 15px 30px -5px rgba(0, 0, 0, 0.5), 0 0 22px rgba(255, 184, 28, 0.6);
+        }
+        .crack-card:hover .card-footer { color: #ffffff; }
+
 
         /* Herd Mentality tile only: themed to match games/herd-mentality
            (teal sky, green pasture hill, grass tufts, picket fence, pink + yellow accents). */
@@ -1723,6 +1768,34 @@
                 <p>Rapid-Fire Stroop Colour &amp; Word Party Game.</p>
             </div>
             <div class="card-footer">Play F*CK: The Game &rarr;</div>
+        </a>
+
+        <!-- Crack List -->
+        <a href="games/crack-list-host.html" class="hub-card crack-card">
+            <div>
+                <div class="card-header">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 120 120" aria-hidden="true">
+                            <rect x="14" y="30" width="60" height="84" rx="9" fill="#F2442F" stroke="#0A0D3A" stroke-width="4" transform="rotate(-10 44 72)"></rect>
+                            <rect x="22" y="40" width="44" height="64" rx="4" fill="#ffffff" transform="rotate(-10 44 72)"></rect>
+                            <g transform="rotate(-10 44 72)" fill="none" stroke="#F2B7AD" stroke-width="2">
+                                <path d="M22 61h44M22 82h44"></path>
+                            </g>
+                            <g transform="rotate(-10 44 72)">
+                                <circle cx="29" cy="51" r="3.2" fill="#2AA7FF"></circle>
+                                <circle cx="29" cy="72" r="3.2" fill="#FF9A1F"></circle>
+                                <circle cx="29" cy="93" r="3.2" fill="#E5322D"></circle>
+                            </g>
+                            <rect x="58" y="34" width="46" height="66" rx="8" fill="#0B1FA6" stroke="#0A0D3A" stroke-width="4" transform="rotate(8 81 67)"></rect>
+                            <text x="81" y="80" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-size="36" font-weight="900" fill="#ffffff" transform="rotate(8 81 67)">K</text>
+                            <path d="M42 22L38 4l13 10 11-14 11 14 13-10-4 18z" fill="#FFB81C" stroke="#0A0D3A" stroke-width="3.5" stroke-linejoin="round"></path>
+                        </svg>
+                    </div>
+                    <h2>Crack List</h2>
+                </div>
+                <p>The Crack-You-Up Categories Card Game, with phones as hands.</p>
+            </div>
+            <div class="card-footer">Play Crack List &rarr;</div>
         </a>
 
 

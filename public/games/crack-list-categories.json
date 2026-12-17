@@ -1,0 +1,1364 @@
+{
+  "cards": [
+    {
+      "id": 1,
+      "cats": [
+        {
+          "text": "Things you'd find in a car",
+          "level": 1
+        },
+        {
+          "text": "Hairstyles",
+          "level": 2
+        },
+        {
+          "text": "Types of weather",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "cats": [
+        {
+          "text": "Seaside holiday items",
+          "level": 1
+        },
+        {
+          "text": "Cheeses",
+          "level": 2
+        },
+        {
+          "text": "Famous detectives",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "cats": [
+        {
+          "text": "Fruits",
+          "level": 1
+        },
+        {
+          "text": "Board games",
+          "level": 2
+        },
+        {
+          "text": "Capital cities of Europe",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "cats": [
+        {
+          "text": "Things in a school bag",
+          "level": 1
+        },
+        {
+          "text": "Biscuits",
+          "level": 2
+        },
+        {
+          "text": "Famous bridges",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "cats": [
+        {
+          "text": "Sandwich fillings",
+          "level": 1
+        },
+        {
+          "text": "Dog breeds",
+          "level": 2
+        },
+        {
+          "text": "Shakespeare plays",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "cats": [
+        {
+          "text": "Parts of a bicycle",
+          "level": 1
+        },
+        {
+          "text": "Cartoon animals",
+          "level": 2
+        },
+        {
+          "text": "Rivers of the UK",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "cats": [
+        {
+          "text": "Things in a bathroom",
+          "level": 1
+        },
+        {
+          "text": "Pizza toppings",
+          "level": 2
+        },
+        {
+          "text": "Types of dance",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "cats": [
+        {
+          "text": "Items of clothing",
+          "level": 1
+        },
+        {
+          "text": "Ice cream flavours",
+          "level": 2
+        },
+        {
+          "text": "Famous scientists",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "cats": [
+        {
+          "text": "Breakfast cereals",
+          "level": 1
+        },
+        {
+          "text": "Sports played with a ball",
+          "level": 2
+        },
+        {
+          "text": "Tourist attractions in London",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "cats": [
+        {
+          "text": "Garden birds",
+          "level": 1
+        },
+        {
+          "text": "Christmas songs",
+          "level": 2
+        },
+        {
+          "text": "Poets",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "cats": [
+        {
+          "text": "Things that are yellow",
+          "level": 1
+        },
+        {
+          "text": "Vegetables",
+          "level": 2
+        },
+        {
+          "text": "Disney films",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "cats": [
+        {
+          "text": "Crisp flavours",
+          "level": 1
+        },
+        {
+          "text": "Types of tree",
+          "level": 2
+        },
+        {
+          "text": "Ancient civilisations",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "cats": [
+        {
+          "text": "Things you plug in",
+          "level": 1
+        },
+        {
+          "text": "Soft drinks",
+          "level": 2
+        },
+        {
+          "text": "Famous bands from the UK",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "cats": [
+        {
+          "text": "Jobs in a hospital",
+          "level": 1
+        },
+        {
+          "text": "Tea-time treats",
+          "level": 2
+        },
+        {
+          "text": "Planets and moons",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "cats": [
+        {
+          "text": "Things at a funfair",
+          "level": 1
+        },
+        {
+          "text": "Hot drinks",
+          "level": 2
+        },
+        {
+          "text": "Famous explorers",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "cats": [
+        {
+          "text": "Shades of blue",
+          "level": 1
+        },
+        {
+          "text": "Types of bread",
+          "level": 2
+        },
+        {
+          "text": "Mountains and hills",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "cats": [
+        {
+          "text": "Things in a handbag",
+          "level": 1
+        },
+        {
+          "text": "Chocolate bars",
+          "level": 2
+        },
+        {
+          "text": "British TV presenters",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "cats": [
+        {
+          "text": "Items in a toolbox",
+          "level": 1
+        },
+        {
+          "text": "Types of fish",
+          "level": 2
+        },
+        {
+          "text": "Fairy-tale characters",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "cats": [
+        {
+          "text": "Things you wear on your feet",
+          "level": 1
+        },
+        {
+          "text": "Soups",
+          "level": 2
+        },
+        {
+          "text": "Famous castles",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "cats": [
+        {
+          "text": "Types of hat",
+          "level": 1
+        },
+        {
+          "text": "Salad ingredients",
+          "level": 2
+        },
+        {
+          "text": "Musicals",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "cats": [
+        {
+          "text": "Things in a bedroom",
+          "level": 1
+        },
+        {
+          "text": "Cakes and puddings",
+          "level": 2
+        },
+        {
+          "text": "Famous painters",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "cats": [
+        {
+          "text": "Farm animals",
+          "level": 1
+        },
+        {
+          "text": "Nursery rhymes",
+          "level": 2
+        },
+        {
+          "text": "Car manufacturers",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "cats": [
+        {
+          "text": "Things with buttons",
+          "level": 1
+        },
+        {
+          "text": "Sweets",
+          "level": 2
+        },
+        {
+          "text": "Famous Scots",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "cats": [
+        {
+          "text": "Things in a toy box",
+          "level": 1
+        },
+        {
+          "text": "Breakfast foods",
+          "level": 2
+        },
+        {
+          "text": "Countries in Africa",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "cats": [
+        {
+          "text": "Newspapers and magazines",
+          "level": 1
+        },
+        {
+          "text": "Supermarkets",
+          "level": 2
+        },
+        {
+          "text": "Types of pet",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "cats": [
+        {
+          "text": "Words associated with Christmas",
+          "level": 1
+        },
+        {
+          "text": "Things in a park",
+          "level": 2
+        },
+        {
+          "text": "Soap operas",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "cats": [
+        {
+          "text": "Things you can fold",
+          "level": 1
+        },
+        {
+          "text": "Herbs and spices",
+          "level": 2
+        },
+        {
+          "text": "Currencies",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "cats": [
+        {
+          "text": "Kitchen appliances",
+          "level": 1
+        },
+        {
+          "text": "Famous Pauls",
+          "level": 2
+        },
+        {
+          "text": "Islands",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "cats": [
+        {
+          "text": "Things in a pencil case",
+          "level": 1
+        },
+        {
+          "text": "Pub names",
+          "level": 2
+        },
+        {
+          "text": "Characters in Harry Potter",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "cats": [
+        {
+          "text": "Parts of the body",
+          "level": 1
+        },
+        {
+          "text": "Excuses for being late",
+          "level": 2
+        },
+        {
+          "text": "Gemstones",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "cats": [
+        {
+          "text": "Things that are round",
+          "level": 1
+        },
+        {
+          "text": "Types of coat",
+          "level": 2
+        },
+        {
+          "text": "Breeds of cat",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "cats": [
+        {
+          "text": "Sports played indoors",
+          "level": 1
+        },
+        {
+          "text": "Fast food chains",
+          "level": 2
+        },
+        {
+          "text": "Kings and queens of England",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "cats": [
+        {
+          "text": "Things you hang on a wall",
+          "level": 1
+        },
+        {
+          "text": "Shades of green",
+          "level": 2
+        },
+        {
+          "text": "Superheroes",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "cats": [
+        {
+          "text": "Things you find at a wedding",
+          "level": 1
+        },
+        {
+          "text": "Types of nut",
+          "level": 2
+        },
+        {
+          "text": "Famous duos",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "cats": [
+        {
+          "text": "Things with a handle",
+          "level": 1
+        },
+        {
+          "text": "Winter activities",
+          "level": 2
+        },
+        {
+          "text": "Things in space",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "cats": [
+        {
+          "text": "Things you find on a beach",
+          "level": 1
+        },
+        {
+          "text": "Ways to cook an egg",
+          "level": 2
+        },
+        {
+          "text": "Famous film directors",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "cats": [
+        {
+          "text": "Types of shoe",
+          "level": 1
+        },
+        {
+          "text": "Smoothie ingredients",
+          "level": 2
+        },
+        {
+          "text": "Wonders of the world",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "cats": [
+        {
+          "text": "Items on a chippy menu",
+          "level": 1
+        },
+        {
+          "text": "Famous cats",
+          "level": 2
+        },
+        {
+          "text": "Types of rock",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "cats": [
+        {
+          "text": "Things in a first aid kit",
+          "level": 1
+        },
+        {
+          "text": "Pasta sauces",
+          "level": 2
+        },
+        {
+          "text": "Types of boat",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "cats": [
+        {
+          "text": "Things that bounce",
+          "level": 1
+        },
+        {
+          "text": "Things that are sticky",
+          "level": 2
+        },
+        {
+          "text": "Things that melt",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "cats": [
+        {
+          "text": "Types of flower",
+          "level": 1
+        },
+        {
+          "text": "Garden tools",
+          "level": 2
+        },
+        {
+          "text": "Things that grow underground",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "cats": [
+        {
+          "text": "Furniture",
+          "level": 1
+        },
+        {
+          "text": "Rooms in a house",
+          "level": 2
+        },
+        {
+          "text": "Famous houses",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "cats": [
+        {
+          "text": "Things in a picnic basket",
+          "level": 1
+        },
+        {
+          "text": "Playground equipment",
+          "level": 2
+        },
+        {
+          "text": "Types of insect",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "cats": [
+        {
+          "text": "Magical creatures",
+          "level": 1
+        },
+        {
+          "text": "Types of dinosaur",
+          "level": 2
+        },
+        {
+          "text": "Mythical places",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "cats": [
+        {
+          "text": "Things in a bakery",
+          "level": 1
+        },
+        {
+          "text": "Birthday party items",
+          "level": 2
+        },
+        {
+          "text": "British TV chefs",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "cats": [
+        {
+          "text": "Things that are hot",
+          "level": 1
+        },
+        {
+          "text": "Spicy foods",
+          "level": 2
+        },
+        {
+          "text": "Things in a desert",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "cats": [
+        {
+          "text": "Types of music",
+          "level": 1
+        },
+        {
+          "text": "Famous singers",
+          "level": 2
+        },
+        {
+          "text": "Things in an orchestra",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "cats": [
+        {
+          "text": "Things in a library",
+          "level": 1
+        },
+        {
+          "text": "Famous authors",
+          "level": 2
+        },
+        {
+          "text": "Types of book",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "cats": [
+        {
+          "text": "Things at an airport",
+          "level": 1
+        },
+        {
+          "text": "Countries in Asia",
+          "level": 2
+        },
+        {
+          "text": "Modes of transport",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "cats": [
+        {
+          "text": "Things in a museum",
+          "level": 1
+        },
+        {
+          "text": "Famous statues",
+          "level": 2
+        },
+        {
+          "text": "Things from Ancient Egypt",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "cats": [
+        {
+          "text": "Things on a menu",
+          "level": 1
+        },
+        {
+          "text": "Curry dishes",
+          "level": 2
+        },
+        {
+          "text": "Italian foods",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "cats": [
+        {
+          "text": "Words for money",
+          "level": 1
+        },
+        {
+          "text": "Words for tired",
+          "level": 2
+        },
+        {
+          "text": "Words for nonsense",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "cats": [
+        {
+          "text": "Slang for good",
+          "level": 1
+        },
+        {
+          "text": "Terms of endearment",
+          "level": 2
+        },
+        {
+          "text": "Words for the toilet",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "cats": [
+        {
+          "text": "Things in a classroom",
+          "level": 1
+        },
+        {
+          "text": "School subjects",
+          "level": 2
+        },
+        {
+          "text": "Famous schools",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "cats": [
+        {
+          "text": "Things you can break",
+          "level": 1
+        },
+        {
+          "text": "Things you can catch",
+          "level": 2
+        },
+        {
+          "text": "Things you can draw",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "cats": [
+        {
+          "text": "Things that have teeth",
+          "level": 1
+        },
+        {
+          "text": "Things that have wings",
+          "level": 2
+        },
+        {
+          "text": "Things that have stripes",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "cats": [
+        {
+          "text": "Things with keys",
+          "level": 1
+        },
+        {
+          "text": "Things with strings",
+          "level": 2
+        },
+        {
+          "text": "Things with shells",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "cats": [
+        {
+          "text": "Things you put on toast",
+          "level": 1
+        },
+        {
+          "text": "Things you dunk",
+          "level": 2
+        },
+        {
+          "text": "Things you stir",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "cats": [
+        {
+          "text": "Things in a pub",
+          "level": 1
+        },
+        {
+          "text": "Pub snacks",
+          "level": 2
+        },
+        {
+          "text": "Pub games",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "cats": [
+        {
+          "text": "Things in a church",
+          "level": 1
+        },
+        {
+          "text": "Famous cathedrals",
+          "level": 2
+        },
+        {
+          "text": "Religious festivals",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "cats": [
+        {
+          "text": "Things at a football match",
+          "level": 1
+        },
+        {
+          "text": "Premier League clubs",
+          "level": 2
+        },
+        {
+          "text": "Football club nicknames",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "cats": [
+        {
+          "text": "Cricket terms",
+          "level": 1
+        },
+        {
+          "text": "Tennis terms",
+          "level": 2
+        },
+        {
+          "text": "Golf terms",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "cats": [
+        {
+          "text": "UK cities",
+          "level": 1
+        },
+        {
+          "text": "UK seaside towns",
+          "level": 2
+        },
+        {
+          "text": "UK counties",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "cats": [
+        {
+          "text": "Places in Wales",
+          "level": 1
+        },
+        {
+          "text": "Places in Scotland",
+          "level": 2
+        },
+        {
+          "text": "Places in Northern Ireland",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "cats": [
+        {
+          "text": "Common phobias",
+          "level": 1
+        },
+        {
+          "text": "Allergies",
+          "level": 2
+        },
+        {
+          "text": "Illnesses",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "cats": [
+        {
+          "text": "Weather words",
+          "level": 1
+        },
+        {
+          "text": "Things in the sky",
+          "level": 2
+        },
+        {
+          "text": "Natural disasters",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "cats": [
+        {
+          "text": "Things you do before bed",
+          "level": 1
+        },
+        {
+          "text": "Things you do in the morning",
+          "level": 2
+        },
+        {
+          "text": "Things you do on Sundays",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "cats": [
+        {
+          "text": "Things in a Christmas dinner",
+          "level": 1
+        },
+        {
+          "text": "Christmas films",
+          "level": 2
+        },
+        {
+          "text": "Things on a Christmas tree",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "cats": [
+        {
+          "text": "Halloween costumes",
+          "level": 1
+        },
+        {
+          "text": "Bonfire Night things",
+          "level": 2
+        },
+        {
+          "text": "Easter things",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "cats": [
+        {
+          "text": "Board game pieces",
+          "level": 1
+        },
+        {
+          "text": "Card games",
+          "level": 2
+        },
+        {
+          "text": "Video game characters",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "cats": [
+        {
+          "text": "Things in a wallet",
+          "level": 1
+        },
+        {
+          "text": "Things in a pocket",
+          "level": 2
+        },
+        {
+          "text": "Things on a keyring",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "cats": [
+        {
+          "text": "Things in a hotel",
+          "level": 1
+        },
+        {
+          "text": "Camping items",
+          "level": 2
+        },
+        {
+          "text": "Types of holiday",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "cats": [
+        {
+          "text": "Things you shout",
+          "level": 1
+        },
+        {
+          "text": "Things you whisper",
+          "level": 2
+        },
+        {
+          "text": "Things you sing",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "cats": [
+        {
+          "text": "Animals in a zoo",
+          "level": 1
+        },
+        {
+          "text": "Animals in the Arctic",
+          "level": 2
+        },
+        {
+          "text": "Animals in the jungle",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "cats": [
+        {
+          "text": "Sea creatures",
+          "level": 1
+        },
+        {
+          "text": "Things in a rockpool",
+          "level": 2
+        },
+        {
+          "text": "Famous ships",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "cats": [
+        {
+          "text": "Famous Georges",
+          "level": 1
+        },
+        {
+          "text": "Famous Elizabeths",
+          "level": 2
+        },
+        {
+          "text": "Famous Jameses",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "cats": [
+        {
+          "text": "Girls' names",
+          "level": 1
+        },
+        {
+          "text": "Boys' names",
+          "level": 2
+        },
+        {
+          "text": "Names that are also objects",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "cats": [
+        {
+          "text": "Four-legged animals",
+          "level": 1
+        },
+        {
+          "text": "Things with four wheels",
+          "level": 2
+        },
+        {
+          "text": "Things with four sides",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "cats": [
+        {
+          "text": "Things that come in pairs",
+          "level": 1
+        },
+        {
+          "text": "Things that come in threes",
+          "level": 2
+        },
+        {
+          "text": "Things that come in dozens",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "cats": [
+        {
+          "text": "Things you find in a shed",
+          "level": 1
+        },
+        {
+          "text": "Things at a car boot sale",
+          "level": 2
+        },
+        {
+          "text": "Things in an attic",
+          "level": 3
+        }
+      ]
+    }
+  ]
+}
