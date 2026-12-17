@@ -49,6 +49,7 @@ button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
 .chip.gold { background: var(--gold); }
 .chip.time { min-width: 3.4em; text-align: center; font-variant-numeric: tabular-nums; }
 .chip.time.low { background: var(--red); color: #fff; border-color: #fff; }
+.chip.time.paused { background: var(--gold); }
 .mute { background: rgba(255, 255, 255, 0.18); border: 2px solid rgba(255, 255, 255, 0.5); color: #fff; width: 34px; height: 34px; border-radius: 50%; font-size: 1rem; }
 .status { text-align: center; font-weight: 900; font-size: 1.1rem; min-height: 2.5em; display: flex; align-items: center; justify-content: center; line-height: 1.15; background: rgba(0, 0, 0, 0.22); border-radius: 14px; padding: 4px 10px; }
 .status.mine { background: var(--gold); color: var(--ink); animation: pulse 1.1s ease-in-out infinite alternate; }
@@ -310,7 +311,7 @@ button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
     return '<button type="button" class="' + cls + '" data-id="' + c.id + '"><svg viewBox="0 0 100 100"><use href="#' + a[1] + '"/></svg><span class="an">' + a[0] + '</span></button>';
   }
   function myTurn() { return !!(st && st.me && st.turnId === st.me.id); }
-  function canPlayNow() { return myTurn() && st.phase === 'play'; }
+  function canPlayNow() { return myTurn() && st.phase === 'play' && !st.paused; }
 
   function renderHand() {
     var hand = (st.me && st.me.hand) || [];
@@ -336,6 +337,7 @@ button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
       case 'roundWin': msg = (st.roundWin ? st.roundWin.name : '') + ' wins the round!'; break;
       case 'gameOver': msg = 'Game over!'; break;
     }
+    if (st.paused) { msg = 'Paused \u2014 rules on the big screen'; mine = false; }
     s.textContent = msg; s.classList.toggle('mine', mine);
   }
   function renderTable() {
@@ -361,12 +363,13 @@ button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
     if (!t.total || t.remainingMs == null) { c.textContent = t.total ? Math.round(t.total / 1000) + 's' : '\u221E'; c.className = 'chip time'; return; }
     var ms = t.running ? Math.max(0, t.remainingMs - (Date.now() - stAt)) : t.remainingMs;
     var s = Math.ceil(ms / 1000);
-    c.textContent = s + 's'; c.className = 'chip time' + (t.running && s <= 10 ? ' low' : '');
+    c.textContent = st.paused ? '\u23F8 ' + s + 's' : s + 's';
+    c.className = 'chip time' + (st.paused ? ' paused' : (t.running && s <= 10 ? ' low' : ''));
   }
   function renderButtons() {
-    $('chalBtn').hidden = !st.canChallenge;
+    $('chalBtn').hidden = !st.canChallenge || st.paused;
     $('playBtn').disabled = !(canPlayNow() && selId != null);
-    $('playBtn').textContent = canPlayNow() ? (selId != null ? 'Play card' : 'Pick a card') : 'Not your turn';
+    $('playBtn').textContent = st.paused ? 'Paused' : (canPlayNow() ? (selId != null ? 'Play card' : 'Pick a card') : 'Not your turn');
   }
   var wasMyTurn = false;
   function render() {
@@ -416,6 +419,7 @@ button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
   function openSheet(id, on) { $(id).classList.toggle('on', !!on); }
 
   function renderSheets() {
+    if (st.paused) { closeSheets(); return; }   // hold every picker while the host shows the rules
     var me = st.me.id, p = st.pending || {};
     // 3-category pick (the red card with its coloured dots)
     var pickMine = st.phase === 'pickCategory' && p.chooserId === me && st.red;

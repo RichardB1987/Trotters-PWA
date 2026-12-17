@@ -234,6 +234,10 @@ function makeCrackList(redCards) {
       champions: null,
       timer: { handle: null, deadline: null, remaining: null, total: 0 },
       winHandle: null,
+      winDeadline: null,
+      rulesPaused: false,        // true while the host has the Rules card open mid-game
+      rulesTurnRemaining: null,  // ms left on the turn timer when it was paused for the rules
+      rulesWinRemaining: null,   // ms left on the last-card win beat when it was paused for the rules
       seq: 0
     };
   }
@@ -257,7 +261,7 @@ function makeCrackList(redCards) {
   }
   function clearWinTimer() {
     if (S.winHandle) clearTimeout(S.winHandle);
-    S.winHandle = null;
+    S.winHandle = null; S.winDeadline = null;
   }
   function clearTimers() { clearTurnTimer(); clearWinTimer(); }
   function armTurnTimer(ms) {
@@ -274,6 +278,45 @@ function makeCrackList(redCards) {
   }
   function resumeTurnTimer() {
     if (S.settings.timer > 0 && S.timer.remaining != null) armTurnTimer(Math.max(500, S.timer.remaining));
+  }
+
+  /* ---------------- rules-card pause ----------------
+     Opening the Rules card during a live game freezes the clock without expiring the turn: remember
+     exactly how long was left on the turn timer (and, during a last-card beat, the win timer), stop
+     both timeouts, and only count down again once the host closes the rules. A lobby pause is a
+     no-op, so viewing the rules in the lobby can never start or alter the lobby state. */
+  function pauseForRules() {
+    if (S.rulesPaused) return;
+    if (S.phase === 'lobby' || S.phase === 'roundWin' || S.phase === 'gameOver') return;
+    S.rulesPaused = true;
+    S.rulesTurnRemaining = null;
+    S.rulesWinRemaining = null;
+    if (S.timer.handle) {
+      S.rulesTurnRemaining = Math.max(0, S.timer.deadline - Date.now());
+      pauseTurnTimer();          // stops the timeout, keeps S.timer.remaining for the report
+    }
+    if (S.winHandle) {
+      S.rulesWinRemaining = Math.max(0, (S.winDeadline || 0) - Date.now());
+      clearWinTimer();
+    }
+  }
+  function resumeForRules() {
+    if (!S.rulesPaused) return;
+    S.rulesPaused = false;
+    const tr = S.rulesTurnRemaining, wr = S.rulesWinRemaining;
+    S.rulesTurnRemaining = null; S.rulesWinRemaining = null;
+    if (tr != null && S.phase === 'play') armTurnTimer(Math.max(500, tr));
+    if (wr != null && S.phase === 'lastCard') {
+      const ms = Math.max(500, wr);
+      S.winDeadline = Date.now() + ms;
+      S.winHandle = setTimeout(() => {
+        S.winHandle = null; S.winDeadline = null;
+        if (S.phase === 'lastCard') {
+          const p = S.pending && byId(S.pending.pid);
+          if (p) { winRound(p); broadcast(); }
+        }
+      }, ms);
+    }
   }
   function timerView() {
     const T = S.timer;
@@ -328,6 +371,7 @@ function makeCrackList(redCards) {
   }
   function onTimeout() {
     S.timer.handle = null;
+    if (S.rulesPaused) return;               // frozen while the Rules card is open - never expire a paused turn
     if (S.phase !== 'play') return;
     const p = cur();
     if (!p) return;
@@ -378,8 +422,9 @@ function makeCrackList(redCards) {
     clearWinTimer();
     S.phase = 'lastCard';
     S.pending = { kind: 'lastCard', pid: p.id };
+    S.winDeadline = Date.now() + LAST_CARD_MS;
     S.winHandle = setTimeout(() => {
-      S.winHandle = null;
+      S.winHandle = null; S.winDeadline = null;
       if (S.phase === 'lastCard') { winRound(p); broadcast(); }
     }, LAST_CARD_MS);
     toast('lastcard', p.name + ' is out of cards - last chance to challenge!', { pid: p.id });
@@ -408,6 +453,7 @@ function makeCrackList(redCards) {
   }
 
   function playCard(pid, msg) {
+    if (S.rulesPaused) return fail(pid, 'The game is paused - the host is showing the rules.');
     const p = cur();
     if (S.phase !== 'play' || !p || p.id !== pid) return fail(pid, 'It is not your turn.');
     const card = p.hand.find((c) => c.id === msg.cardId);
@@ -491,6 +537,7 @@ function makeCrackList(redCards) {
   }
 
   function pickCategory(pid, idx, isHost) {
+    if (S.rulesPaused) { if (!isHost && pid) fail(pid, 'The game is paused - the host is showing the rules.'); return; }
     if (S.phase !== 'pickCategory' || !S.red || !S.pending) return;
     if (!isHost && pid !== S.pending.chooserId) return fail(pid, 'It is not your pick.');
     idx = Number(idx);
@@ -509,6 +556,7 @@ function makeCrackList(redCards) {
   }
 
   function dealPenalty(pid, alloc) {
+    if (S.rulesPaused) return fail(pid, 'The game is paused - the host is showing the rules.');
     if (S.phase !== 'penalty' || !S.pending || S.pending.pid !== pid) return;
     const p = byId(pid);
     alloc = alloc || {};
@@ -537,6 +585,7 @@ function makeCrackList(redCards) {
 
   /* ---------------- challenge ---------------- */
   function challenge(pid) {
+    if (S.rulesPaused) return fail(pid, 'The game is paused - the host is showing the rules.');
     const lp = S.lastPlay;
     if (!lp || lp.challenged || lp.pid === pid) return;
     if (S.phase !== 'play' && S.phase !== 'lastCard') return;
@@ -604,7 +653,7 @@ function makeCrackList(redCards) {
     startRound(idx < 0 ? 0 : idx);
   }
   function flipNew() {
-    if (S.phase !== 'play') return;
+    if (S.rulesPaused || S.phase !== 'play') return;
     pauseTurnTimer();
     flipRed();
     S.phase = 'pickCategory';
@@ -612,7 +661,7 @@ function makeCrackList(redCards) {
     toast('crack', 'A fresh category card is flipped!');
   }
   function hostPenalty() {
-    if (S.phase !== 'play') return;
+    if (S.rulesPaused || S.phase !== 'play') return;
     const p = cur();
     p.hand.push.apply(p.hand, drawCards(1));
     S.lastPlay = null;
@@ -621,7 +670,7 @@ function makeCrackList(redCards) {
     startTurn();
   }
   function hostSkip() {
-    if (S.phase !== 'play') return;
+    if (S.rulesPaused || S.phase !== 'play') return;
     const p = cur();
     S.lastPlay = null;
     toast('stop', p.name + "'s turn is skipped.", { pid: p.id });
@@ -651,6 +700,7 @@ function makeCrackList(redCards) {
     const c = cur();
     return {
       phase: S.phase,
+      paused: !!S.rulesPaused,
       round: S.round,
       totalRounds: TOTAL_ROUNDS,
       direction: S.direction,
@@ -676,7 +726,7 @@ function makeCrackList(redCards) {
     const st = publicState();
     const me = byId(pid);
     st.me = me ? { id: me.id, name: me.name, hand: me.hand.map(cardView), wins: me.wins } : null;
-    st.canChallenge = !!(S.lastPlay && !S.lastPlay.challenged && S.lastPlay.pid !== pid && me && (S.phase === 'play' || S.phase === 'lastCard'));
+    st.canChallenge = !!(S.lastPlay && !S.lastPlay.challenged && S.lastPlay.pid !== pid && me && !S.rulesPaused && (S.phase === 'play' || S.phase === 'lastCard'));
     return st;
   }
   function broadcast() {
@@ -733,6 +783,9 @@ function makeCrackList(redCards) {
     socket.on('crack:deal', act((m) => { if (me.pid) dealPenalty(me.pid, (m && m.alloc) || {}); }));
     socket.on('crack:challenge', act(() => { if (me.pid) challenge(me.pid); }));
     socket.on('crack:sync', act(() => { /* the broadcast sends the caller its state */ }));
+    // The host freezes / unfreezes the whole table while the Rules card is open.
+    socket.on('crack:pause', needHost(pauseForRules));
+    socket.on('crack:unpause', needHost(resumeForRules));
 
     socket.on('crack:start', needHost(startGame));
     socket.on('crack:settings', needHost((m) => {
