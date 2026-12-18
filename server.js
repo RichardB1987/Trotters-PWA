@@ -1562,6 +1562,21 @@ const flip7 = makeFlip7();
 io.on('connection', (socket) => flip7.attach(socket));
 // ---- FLIP 7 ENGINE END ----
 
+// ---- LOST FOR WORDS BEGIN ----
+// Lost for Words: all rules live in lib/lost-for-words/ (pure engine); lib/lost-for-words/socket.js
+// is the thin Socket.IO adapter (rooms, one server timer, per-phone state). Purely additive: every
+// event is prefixed `lfw:`. If the content file is missing the game is skipped and the rest runs.
+try {
+  const lfwContent = JSON.parse(require('fs').readFileSync(
+    require('path').join(__dirname, 'public', 'games', 'lost-for-words', 'lfw-content.json'), 'utf8'));
+  const lfw = require('./lib/lost-for-words/socket').makeLostForWordsServer({ content: lfwContent });
+  io.on('connection', (socket) => lfw.attach(socket));
+  lfw.start();
+} catch (err) {
+  console.error('Lost for Words disabled:', err.message);
+}
+// ---- LOST FOR WORDS END ----
+
 server.listen(PORT, () => {
   console.log(`Server running successfully at: http://localhost:${PORT}`);
 });

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1c1a2b">
+<title>Lost for Words - Host</title>
+<style>
+  :root {
+    --desk: #1c1a2b; --paper: #fbf6e9; --paper2: #f1e8cf; --ink: #1b1a17;
+    --noun: #ffd23f; --verb: #ff6b9d; --adj: #4cc9f0; --odd: #ff9f1c; --conn: #f3ead2;
+    --good: #2fbf71; --bad: #e63946;
+    --display: "Arial Black", "Impact", "Helvetica Neue", Arial, sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+    --mono: "Courier New", Courier, monospace;
+    --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.4  0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html, body { margin: 0; height: 100%; background: var(--desk); color: var(--paper); }
+  body {
+    height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
+    font-family: var(--serif);
+    background:
+      radial-gradient(circle at 12% 0%, #3a3560 0, transparent 45%),
+      radial-gradient(circle at 100% 100%, #342a4a 0, transparent 50%),
+      var(--desk);
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+  /* ---------- top bar ---------- */
+  .bar { flex: 0 0 auto; display: flex; align-items: center; gap: clamp(0.5rem, 1.4vw, 1.4rem); padding: clamp(0.4rem, 1.4vh, 0.9rem) clamp(0.8rem, 2vw, 1.6rem); }
+  .brand { font: 900 clamp(1.1rem, 3vh, 1.8rem) var(--display); letter-spacing: 0.06em; text-transform: uppercase; display: flex; gap: 4px; }
+  .brand span { padding: 1px 8px; color: var(--ink); border-radius: 2px; }
+  .brand span:nth-child(1) { background: var(--noun); transform: rotate(-3deg); }
+  .brand span:nth-child(2) { background: var(--verb); transform: rotate(2deg); }
+  .brand span:nth-child(3) { background: var(--adj); transform: rotate(-2deg); }
+  .spacer { flex: 1; }
+  .pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.9rem; border-radius: 999px; background: var(--paper); color: var(--ink);
+          border: 3px solid var(--ink); font: 900 clamp(0.85rem, 2vh, 1.15rem) var(--display); letter-spacing: 0.08em; text-transform: uppercase;
+          box-shadow: 3px 3px 0 rgba(0,0,0,0.45); text-decoration: none; white-space: nowrap; }
+  button.pill:active, a.pill:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(0,0,0,0.45); }
+  .pill.dark { background: transparent; color: var(--paper); border-color: var(--paper); box-shadow: none; }
+  .dot { width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--bad); display: inline-block; }
+  .dot.on { background: var(--good); }
+
+  /* ---------- timer ---------- */
+  .timer { --p: 1; width: clamp(64px, 11vh, 120px); height: clamp(64px, 11vh, 120px); border-radius: 50%; flex: 0 0 auto;
+           background: conic-gradient(var(--good) calc(var(--p) * 360deg), rgba(255,255,255,0.18) 0); display: grid; place-items: center;
+           box-shadow: 3px 4px 0 rgba(0,0,0,0.5); }
+  .timer b { width: 78%; height: 78%; border-radius: 50%; background: var(--paper); color: var(--ink); display: grid; place-items: center;
+             font: 900 clamp(1.5rem, 5.2vh, 3rem)/1 var(--display); font-variant-numeric: tabular-nums; }
+  .timer.low { background: conic-gradient(var(--bad) calc(var(--p) * 360deg), rgba(255,255,255,0.18) 0); animation: pulse 0.7s ease-in-out infinite; }
+  .timer.low b { background: var(--bad); color: #fff; }
+  @keyframes pulse { 50% { transform: scale(1.09); } }
+
+  /* ---------- stage ---------- */
+  #stage { flex: 1 1 auto; min-height: 0; padding: 0 clamp(0.8rem, 2vw, 1.8rem) clamp(0.6rem, 1.6vh, 1.2rem); display: flex; flex-direction: column; }
+  h1, h2, h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.03em; margin: 0; line-height: 1.05; text-wrap: balance; }
+  .cutout { position: relative; background: var(--paper) var(--noise); color: var(--ink); border-radius: 3px; padding: clamp(0.8rem, 2vh, 1.5rem);
+            box-shadow: 5px 6px 0 rgba(0,0,0,0.42); }
+  .tilt1 { transform: rotate(-0.6deg); } .tilt2 { transform: rotate(0.5deg); }
+  .tape::before { content: ""; position: absolute; top: -13px; left: 50%; width: 110px; height: 26px; margin-left: -55px;
+                  background: rgba(255,210,63,0.78); transform: rotate(-3deg); box-shadow: 0 1px 2px rgba(0,0,0,0.25); }
+  .tag { display: inline-block; background: var(--ink); color: var(--noun); font: 900 clamp(0.75rem, 1.8vh, 1.05rem) var(--display); letter-spacing: 0.14em; padding: 0.25rem 0.7rem; }
+  .label { font: 900 clamp(0.75rem, 1.8vh, 1rem) var(--display); letter-spacing: 0.12em; text-transform: uppercase; color: #cfc9e8; }
+  .btn { min-height: 56px; padding: 0.6rem 1.6rem; border: 3px solid var(--ink); border-radius: 4px; background: var(--noun); color: var(--ink);
+         font: 900 clamp(1rem, 2.6vh, 1.5rem) var(--display); letter-spacing: 0.06em; text-transform: uppercase; box-shadow: 4px 4px 0 rgba(0,0,0,0.5); }
+  .btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 1px 1px 0 rgba(0,0,0,0.5); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+  .btn.pink { background: var(--verb); } .btn.go { background: var(--good); color: #06220f; }
+
+  /* ---------- lobby ---------- */
+  .lobby { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(300px, 0.9fr) 1.3fr; gap: clamp(1rem, 3vw, 2.6rem); align-items: stretch; }
+  .joincard { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(0.4rem, 1.4vh, 0.9rem); text-align: center; }
+  .joincard .code { font: 900 clamp(3rem, 13vh, 7rem)/1 var(--display); letter-spacing: 0.12em; margin-right: -0.12em; }
+  .joincard .qr { width: min(100%, 42vh, 380px); aspect-ratio: 1; background: #fff; padding: 8px; border: 4px solid var(--ink); }
+  .joincard .qr svg { width: 100%; height: 100%; display: block; }
+  .joincard .url { font: 700 clamp(0.62rem, 1.4vh, 0.9rem) var(--mono); overflow-wrap: anywhere; text-wrap: balance; color: #4b4638; }
+  .iprow { font: 700 0.85rem var(--serif); color: #4b4638; }
+  .iprow input { width: 9.5em; font: 800 1rem var(--mono); padding: 0.2rem 0.4rem; border: 2px solid var(--ink); border-radius: 2px; }
+  .lobby-right { display: flex; flex-direction: column; gap: clamp(0.6rem, 1.8vh, 1.2rem); min-height: 0; }
+  .players { display: flex; flex-wrap: wrap; gap: 0.6rem; align-content: flex-start; min-height: 0; overflow: hidden; }
+  .pchip { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.9rem; color: var(--ink); border: 3px solid var(--ink); border-radius: 3px;
+           font: 900 clamp(1rem, 2.8vh, 1.7rem) var(--display); box-shadow: 3px 3px 0 rgba(0,0,0,0.42); animation: pop 0.25s ease-out; }
+  .pchip.off { opacity: 0.45; }
+  .pchip .x { background: rgba(0,0,0,0.12); border: 0; border-radius: 50%; width: 1.7em; height: 1.7em; font-weight: 900; line-height: 1; color: var(--ink); }
+  @keyframes pop { from { transform: scale(0.6); } to { transform: scale(1); } }
+  .settings { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; align-items: center; }
+  .settings .label { text-align: right; }
+  .seg { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .seg button { min-width: 3.6em; min-height: 44px; padding: 0.3rem 0.8rem; border: 3px solid var(--paper); border-radius: 3px; background: transparent;
+                font: 900 clamp(0.9rem, 2.1vh, 1.2rem) var(--display); color: var(--paper); }
+  .seg button.on { background: var(--noun); color: var(--ink); border-color: var(--ink); box-shadow: 3px 3px 0 rgba(0,0,0,0.45); }
+  .lobbybtns { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+  /* ---------- collecting ---------- */
+  .headline { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 0 0 clamp(0.5rem, 1.6vh, 1rem); }
+  .headline h2 { font-size: clamp(1.6rem, 5vh, 3.2rem); }
+  .tipline { font: italic 700 clamp(1rem, 2.6vh, 1.6rem) var(--serif); color: var(--noun); text-align: right; text-wrap: balance; max-width: 60ch; }
+  .prompts { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 3vw, 2.4rem); align-items: center; }
+  .prompts .cutout { padding: clamp(1rem, 3vh, 2.2rem); }
+  .prompts .ptext { font: 900 clamp(1.6rem, 4.6vh, 3rem)/1.12 var(--display); }
+  .prompts .nudge { margin: clamp(0.4rem, 1.4vh, 1rem) 0 0; font: italic clamp(1.05rem, 2.7vh, 1.7rem)/1.3 var(--serif); color: #4b4638; }
+  .progress { flex: 0 0 auto; padding-top: clamp(0.6rem, 1.6vh, 1.2rem); }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+  .chip { padding: 0.3rem 0.8rem; border: 3px solid var(--ink); border-radius: 3px; color: var(--ink); font: 900 clamp(0.95rem, 2.4vh, 1.5rem) var(--display);
+          box-shadow: 3px 3px 0 rgba(0,0,0,0.4); transition: opacity 0.2s; }
+  .chip.wait { opacity: 0.5; } .chip.off { opacity: 0.3; text-decoration: line-through; }
+  .chip.done::after { content: " \2713"; }
+
+  /* ---------- composing ---------- */
+  .center { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(0.8rem, 2.6vh, 2rem); text-align: center; }
+  .challenge { max-width: 1200px; width: 100%; padding: clamp(1.2rem, 4vh, 3rem) clamp(1.2rem, 4vw, 3.5rem); }
+  .challenge .ctext { font: 900 clamp(2rem, 8vh, 5rem)/1.05 var(--display); text-transform: uppercase; margin-top: clamp(0.5rem, 1.6vh, 1rem); }
+  .sub { font: italic 700 clamp(1.1rem, 2.8vh, 1.8rem) var(--serif); color: #e4def8; margin: 0; }
+
+  /* ---------- voting ---------- */
+  .challenge.mini { padding: clamp(0.5rem, 1.4vh, 1rem) 1.4rem; margin: 0 auto clamp(0.6rem, 1.8vh, 1.4rem); }
+  .challenge.mini .ctext { font-size: clamp(1.1rem, 3.4vh, 2.1rem); display: inline; margin: 0 0 0 0.7rem; }
+  .ballot { flex: 1; min-height: 0; display: grid; gap: clamp(0.7rem, 2vh, 1.4rem); align-content: center; grid-template-columns: repeat(auto-fit, minmax(clamp(240px, 22vw, 420px), 1fr)); }
+  .ans { position: relative; display: flex; align-items: center; min-height: clamp(80px, 15vh, 170px); background: var(--paper) var(--noise); color: var(--ink);
+         border: 3px solid var(--ink); border-radius: 3px; padding: clamp(0.6rem, 1.6vh, 1.2rem) clamp(0.8rem, 1.4vw, 1.4rem) clamp(0.6rem, 1.6vh, 1.2rem) clamp(2.6rem, 4.2vw, 4rem);
+         font: 800 clamp(1.15rem, 3vh, 2rem)/1.2 var(--serif); box-shadow: 5px 6px 0 rgba(0,0,0,0.42); animation: slidein 0.4s ease-out backwards; }
+  .ans:nth-child(odd) { transform: rotate(-0.6deg); } .ans:nth-child(even) { transform: rotate(0.6deg); }
+  .ans .n { position: absolute; left: 0; top: 0; bottom: 0; width: clamp(2.2rem, 3.6vw, 3.4rem); display: grid; place-items: center; background: var(--ink); color: var(--noun);
+            font: 900 clamp(1.3rem, 3.4vh, 2.2rem) var(--display); }
+  @keyframes slidein { from { opacity: 0; transform: translateY(18px) rotate(2deg); } }
+
+  /* ---------- reveal ---------- */
+  .reveal { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: clamp(0.8rem, 2vw, 1.8rem); }
+  .results { display: grid; gap: clamp(0.5rem, 1.4vh, 1rem); align-content: center; grid-template-columns: repeat(auto-fit, minmax(clamp(260px, 26vw, 460px), 1fr)); min-height: 0; }
+  .res { position: relative; background: var(--paper) var(--noise); color: var(--ink); border: 3px solid var(--ink); border-radius: 3px; padding: clamp(0.35rem, 1vh, 0.9rem) clamp(0.7rem, 1.1vw, 1.2rem);
+         box-shadow: 4px 5px 0 rgba(0,0,0,0.42); animation: slidein 0.5s ease-out backwards; min-height: 0; }
+  .res .txt { font: 800 clamp(0.95rem, 2.4vh, 1.8rem)/1.18 var(--serif); }
+  .res .by { margin-top: 0.2rem; font: 900 clamp(0.72rem, 1.7vh, 1.2rem) var(--display); letter-spacing: 0.06em; text-transform: uppercase; display: flex; gap: 0.7rem; flex-wrap: wrap; }
+  .res .by .who { color: #b4004e; } .res .by .pts { color: #14803f; margin-left: auto; }
+  .res .voters { font: italic 600 clamp(0.7rem, 1.55vh, 1.1rem) var(--serif); color: #5a5444; }
+  .res.winner { background: #fff3b0; box-shadow: 0 0 0 5px var(--noun), 6px 7px 0 5px rgba(0,0,0,0.4); animation: slidein 0.5s ease-out backwards, glow 1.4s ease-in-out infinite alternate; }
+  .res.winner::after { content: "WINNER"; position: absolute; right: -10px; top: -14px; background: var(--bad); color: #fff; font: 900 clamp(0.75rem, 1.8vh, 1.1rem) var(--display);
+                       letter-spacing: 0.1em; padding: 0.15rem 0.6rem; transform: rotate(4deg); border: 2px solid var(--ink); }
+  @keyframes glow { to { filter: brightness(1.06); } }
+  .board { list-style: none; margin: 0; padding: 0; }
+  .board li { display: flex; align-items: center; gap: 0.8rem; padding: clamp(0.3rem, 1vh, 0.7rem) 0.3rem; border-bottom: 2px dotted rgba(27,26,23,0.3);
+              font: 800 clamp(1.05rem, 2.8vh, 1.8rem) var(--serif); }
+  .board li:last-child { border: 0; }
+  .board .rk { font: 900 1.2em var(--display); width: 2.3em; } .board .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .board .pt { font: 900 1.1em var(--display); } .board .dl { color: #14803f; font: 900 0.85em var(--display); min-width: 3.4em; text-align: right; }
+  .sidebar { display: flex; flex-direction: column; gap: 0.8rem; min-height: 0; overflow: hidden; }
+  .sidebar .cutout { animation: slidein 0.6s ease-out backwards; }
+
+  /* ---------- game over ---------- */
+  .over { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(1rem, 3vw, 2.4rem); align-items: center; }
+  .winnerbox { text-align: center; padding: clamp(0.9rem, 2.6vh, 2rem) 1.5rem; }
+  .winnerbox .big { font: 900 clamp(1.8rem, 6.5vh, 4rem)/1.05 var(--display); color: #b4004e; text-transform: uppercase; animation: bounce 1.2s ease-in-out infinite; overflow-wrap: break-word; margin: 0.3rem 0; }
+  .winnerbox .board li { text-align: left; font-size: clamp(0.95rem, 2.3vh, 1.5rem); padding: clamp(0.15rem, 0.6vh, 0.4rem) 0.3rem; }
+  .winnerbox .board .nm { text-align: left; }
+  @keyframes bounce { 50% { transform: translateY(-8px) rotate(-1deg); } }
+  .fame { display: grid; gap: clamp(0.5rem, 1.4vh, 1rem); }
+  .quote { font: italic 700 clamp(1.1rem, 2.8vh, 1.8rem)/1.25 var(--serif); }
+  .by2 { font: 900 clamp(0.75rem, 1.8vh, 1.05rem) var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: #6b6451; }
+  .overbtns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: clamp(0.8rem, 2vh, 1.6rem); }
+
+  /* ---------- overlays ---------- */
+  .ov { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(10,8,22,0.78); padding: 1rem; }
+  .ov[hidden] { display: none; }
+  .ovcard { max-width: 640px; width: 100%; max-height: 92vh; overflow-y: auto; }
+  .ovcard h2 { font-size: 1.8rem; margin-bottom: 0.6rem; }
+  .ovcard ol { margin: 0.4rem 0 1rem; padding-left: 1.3rem; font: 600 1.15rem/1.45 var(--serif); }
+  .ovcard .row { display: flex; gap: 0.8rem; justify-content: flex-end; flex-wrap: wrap; }
+  .toast { position: fixed; left: 50%; bottom: 2rem; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: #fff; border: 3px solid var(--noun);
+           padding: 0.7rem 1.2rem; border-radius: 3px; font: 700 1.15rem var(--serif); transition: all 0.2s; z-index: 70; pointer-events: none; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .net { background: var(--bad); color: #fff; text-align: center; font: 900 1rem var(--display); padding: 0.4rem; letter-spacing: 0.06em; }
+
+  @media (max-width: 1180px) {
+    .bar { gap: 0.45rem; padding-left: 0.7rem; padding-right: 0.7rem; }
+    .brand { font-size: 1rem; } .brand span { padding: 1px 5px; }
+    .pill { font-size: 0.78rem; padding: 0.3rem 0.6rem; letter-spacing: 0.04em; border-width: 2px; }
+    .timer { width: 60px; height: 60px; }
+  }
+  @media (max-width: 900px) {
+    body { overflow: auto; height: auto; min-height: 100dvh; }
+    #stage { overflow: visible; }
+    .lobby, .prompts, .reveal, .over { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .timer.low, .winnerbox .big, .res.winner { animation: none; }
+    .ans, .res, .pchip, .sidebar .cutout { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div id="net" class="net" hidden>Lost connection to the game server - reconnecting...</div>
+<header class="bar">
+  <div class="brand" aria-label="Lost for Words"><span>Lost</span><span>for</span><span>Words</span></div>
+  <span class="pill" id="roundPill" hidden></span>
+  <span class="pill dark" id="codePill" hidden>Room <b id="codeTxt"></b></span>
+  <div class="spacer"></div>
+  <div class="timer" id="timer" hidden aria-label="Time left"><b id="tnum">0</b></div>
+  <button class="pill dark" id="muteBtn" type="button" aria-pressed="false">Sound on</button>
+  <button class="pill dark" id="rulesBtn" type="button" hidden>How to play</button>
+  <button class="pill" id="exitBtn" type="button">Back to Games Hub</button>
+</header>
+<div id="stage"></div>
+<div id="sr" class="sr" role="status" aria-live="polite"></div>
+
+<div class="ov" id="rulesOv" hidden>
+  <div class="cutout ovcard tape" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <h2 id="rulesTitle">How to play</h2>
+    <ol>
+      <li><b>Write.</b> Everyone answers two questions on their phone. Be specific, weird and dramatic - full sentences, not one word.</li>
+      <li><b>Get your words.</b> Every answer is chopped into a shared pile of words. You are dealt a random bank of them, plus the boring glue words (the, a, of...).</li>
+      <li><b>Build.</b> A challenge appears. Build your best answer using only your words. Each of your words can be used once; glue words are unlimited.</li>
+      <li><b>Vote.</b> Answers appear anonymously. Vote for your favourite (not your own!).</li>
+      <li><b>Score.</b> 100 points per vote, plus 100 bonus for the top answer (ties share it). Most points after the last round wins.</li>
+    </ol>
+    <div class="row"><button class="btn" id="rulesClose" type="button">Got it!</button></div>
+  </div>
+</div>
+<div class="ov" id="exitOv" hidden>
+  <div class="cutout ovcard tape" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+    <h2 id="exitTitle">Leave this game?</h2>
+    <p class="sub" style="color:#4b4638">This ends the room for everyone and the scores are lost.</p>
+    <div class="row"><button class="btn" id="exitNo" type="button">Keep playing</button><button class="btn pink" id="exitYes" type="button">End game</button></div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="assertive"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="qr.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  function sg(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ss(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+  function ssg(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function sss(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+  function ssd(k) { try { sessionStorage.removeItem(k); } catch (e) { /* ignore */ } }
+  function $(id) { return document.getElementById(id); }
+  function h(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v === true ? '' : v);
+    });
+    (kids || []).forEach(function (c) {
+      if (c === null || c === undefined) return;
+      e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return e;
+  }
+
+  var K_CODE = 'lfw_host_code';
+  var COLOURS = ['var(--noun)', 'var(--verb)', 'var(--adj)', 'var(--odd)', '#b8f2a1', '#d6b8ff', '#ffb8a1', '#a1ffe0'];
+  var S = { sock: null, state: null, offset: 0, viewKey: null, muted: false, lastPhase: null, lastTickSec: null };
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('on'); }, 3500);
+  }
+
+  /* ------------------------------------------------------------ sound (synthesised, no files) */
+  var actx = null;
+  function audio() {
+    if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; } }
+    if (actx && actx.state === 'suspended') actx.resume();
+    return actx;
+  }
+  function tone(freq, dur, vol, when, type) {
+    if (S.muted) return;
+    var c = audio(); if (!c) return;
+    var t0 = c.currentTime + (when || 0), o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'triangle'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || 0.15, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  function chime() { tone(660, 0.25, 0.14); tone(880, 0.35, 0.14, 0.12); }
+  function fanfare() { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.4, 0.16, i * 0.14); }); }
+  document.addEventListener('pointerdown', function () { audio(); }, { once: true });
+  $('muteBtn').addEventListener('click', function () {
+    S.muted = !S.muted; this.textContent = S.muted ? 'Sound off' : 'Sound on'; this.setAttribute('aria-pressed', S.muted ? 'true' : 'false');
+  });
+
+  /* ------------------------------------------------------------ QR / URL */
+  function phoneUrl(code) {
+    var path = location.pathname.replace(/[^/]*$/, '') + 'player.html?code=' + code;
+    var port = location.port ? ':' + location.port : '';
+    var host = location.hostname;
+    var local = host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '';
+    var ipRow = $('ipRow');
+    if (local) {
+      if (ipRow) ipRow.hidden = false;
+      host = String(($('hostIp') && $('hostIp').value) || sg('trotters_host_ip') || '192.168.0.242').trim();
+    } else if (ipRow) { ipRow.hidden = true; }
+    return 'http://' + host + port + path;
+  }
+  function renderQr() {
+    if (!$('qrBox') || !S.state) return;
+    var url = phoneUrl(S.state.code), markup = '';
+    $('qrUrl').textContent = url;
+    try { if (window.LQ) markup = LQ.svg(url); } catch (e) { markup = ''; }
+    var box = $('qrBox');
+    if (markup.indexOf('<svg') === 0) box.innerHTML = markup;     // markup comes from our own encoder
+    else box.textContent = url;
+  }
+
+  /* Local testing: on localhost, open a phone tab that joins this room by itself (own identity per tab). */
+  function isLocal() { var h0 = location.hostname; return h0 === 'localhost' || h0 === '127.0.0.1' || h0 === '::1' || h0 === ''; }
+  function openTestPhone() {
+    if (!S.state) return;
+    var n = Number(ssg('lfw_test_phone_n') || 0) + 1; sss('lfw_test_phone_n', String(n));
+    var url = location.pathname.replace(/[^/]*$/, '') + 'player.html?code=' + S.state.code + '&p=t' + n + '&name=' + encodeURIComponent('Tester ' + n);
+    window.open(url, '_blank');
+  }
+
+  /* ------------------------------------------------------------ views */
+  var VIEWS = {};
+  var stage = $('stage');
+
+  VIEWS.boot = {
+    build: function () { stage.appendChild(h('div', { class: 'center' }, [h('p', { class: 'sub', text: 'Setting up your room...' })])); },
+    update: function () {}
+  };
+
+  /* --- lobby --- */
+  var SETTING_CHOICES = {
+    rounds: { label: 'Rounds', values: [2, 3, 5, 8], fmt: function (v) { return String(v); } },
+    collectSecs: { label: 'Writing time', values: [60, 90, 120, 180], fmt: function (v) { return v + 's'; } },
+    composeSecs: { label: 'Building time', values: [60, 90, 120, 180], fmt: function (v) { return v + 's'; } },
+    voteSecs: { label: 'Voting time', values: [20, 30, 45, 60], fmt: function (v) { return v + 's'; } }
+  };
+
+  VIEWS.lobby = {
+    build: function () {
+      var ip = h('input', { id: 'hostIp', type: 'text', inputmode: 'decimal', placeholder: '192.168.0.242', 'aria-label': 'Wi-Fi address of this computer' });
+      ip.value = sg('trotters_host_ip') || '192.168.0.242';
+      ip.addEventListener('input', function () { ss('trotters_host_ip', ip.value.trim()); renderQr(); });
+      var left = h('div', { class: 'cutout tape tilt1 joincard' }, [
+        h('span', { class: 'tag', text: 'JOIN ON YOUR PHONE' }),
+        h('div', { class: 'qr', id: 'qrBox', 'aria-label': 'QR code to join' }),
+        h('div', { class: 'label', style: 'color:#6b6451', text: 'or enter the room code' }),
+        h('div', { class: 'code', id: 'bigCode' }),
+        h('div', { class: 'url', id: 'qrUrl' }),
+        h('div', { class: 'iprow', id: 'ipRow', hidden: true }, ['Opened via localhost - phones need your Wi-Fi address: ', ip])
+      ]);
+
+      var settings = h('div', { class: 'settings', id: 'settings' });
+      Object.keys(SETTING_CHOICES).forEach(function (key) {
+        var def = SETTING_CHOICES[key], seg = h('div', { class: 'seg', 'data-key': key, role: 'group', 'aria-label': def.label });
+        def.values.forEach(function (v) {
+          seg.appendChild(h('button', { type: 'button', 'data-v': String(v), text: def.fmt(v), onclick: function () {
+            var patch = {}; patch[key] = v; S.sock.emit('lfw:configure', patch);
+          } }));
+        });
+        settings.appendChild(h('div', { class: 'label', text: def.label }));
+        settings.appendChild(seg);
+      });
+
+      var right = h('div', { class: 'lobby-right' }, [
+        h('div', {}, [h('h2', { id: 'plHead', style: 'font-size:clamp(1.4rem,4vh,2.4rem)' }), h('p', { class: 'sub', id: 'plSub' })]),
+        h('div', { class: 'players', id: 'plList' }),
+        h('div', { class: 'spacer' }),
+        settings,
+        h('div', { class: 'lobbybtns' }, [
+          h('button', { class: 'btn go', id: 'startBtn', type: 'button', onclick: function () { audio(); S.sock.emit('lfw:start'); } }),
+          h('span', { class: 'sub', id: 'startHint' }),
+          h('button', { class: 'pill dark', id: 'testPhoneBtn', type: 'button', hidden: true, text: '+ Test phone tab', onclick: openTestPhone })
+        ])
+      ]);
+      stage.appendChild(h('div', { class: 'lobby' }, [left, right]));
+    },
+    update: function (st) {
+      $('bigCode').textContent = st.code;
+      renderQr();
+      $('plHead').textContent = st.players.length ? 'Who\'s playing' : 'Waiting for players...';
+      var live = st.players.filter(function (p) { return p.connected; }).length;
+      $('plSub').textContent = st.players.length + ' of ' + st.maxPlayers + ' players' + (live < st.players.length ? ' (' + live + ' online)' : '') + ' • need at least ' + st.minPlayers;
+      var list = $('plList'), known = {};
+      Array.prototype.forEach.call(list.children, function (c) { known[c.getAttribute('data-id')] = c; });
+      st.players.forEach(function (p, i) {
+        var chip = known[p.id];
+        if (!chip) {
+          chip = h('span', { class: 'pchip', 'data-id': p.id, style: 'background:' + COLOURS[i % COLOURS.length] }, [
+            h('span', { class: 'nm', text: p.name }),
+            h('button', { class: 'x', type: 'button', 'aria-label': 'Remove ' + p.name, text: '×', onclick: function () { S.sock.emit('lfw:kick', { id: p.id }); } })
+          ]);
+          list.appendChild(chip);
+        }
+        chip.classList.toggle('off', !p.connected);
+        delete known[p.id];
+      });
+      Object.keys(known).forEach(function (id) { known[id].remove(); });
+      Array.prototype.forEach.call(document.querySelectorAll('#settings .seg'), function (seg) {
+        var cur = st.settings[seg.getAttribute('data-key')];
+        Array.prototype.forEach.call(seg.children, function (b) { b.classList.toggle('on', Number(b.getAttribute('data-v')) === cur); });
+      });
+      var need = st.minPlayers - live;
+      var btn = $('startBtn');
+      btn.disabled = need > 0;
+      btn.textContent = need > 0 ? 'Need ' + need + ' more' : 'Start game';
+      $('startHint').textContent = need > 0 ? '' : 'Everyone ready? Let\'s go!';
+      $('testPhoneBtn').hidden = !isLocal() || st.players.length >= st.maxPlayers;
+    }
+  };
+
+  /* --- shared: progress chips + skip --- */
+  function progressBlock(label) {
+    return h('div', { class: 'progress' }, [
+      h('div', { style: 'display:flex;align-items:center;gap:1rem;justify-content:space-between' }, [
+        h('div', { class: 'label', id: 'progLabel' }),
+        h('button', { class: 'pill dark', type: 'button', text: 'Skip ahead', onclick: function () { S.sock.emit('lfw:skip'); } })
+      ]),
+      h('div', { class: 'chips', id: 'progChips' })
+    ]);
+  }
+  function updateProgress(st, label) {
+    var done = st.players.filter(function (p) { return p.done; }).length;
+    $('progLabel').textContent = label + ' • ' + done + ' of ' + st.players.length;
+    var box = $('progChips'); box.textContent = '';
+    st.players.forEach(function (p, i) {
+      box.appendChild(h('span', { class: 'chip ' + (p.done ? 'done' : 'wait') + (p.connected ? '' : ' off'), style: 'background:' + COLOURS[i % COLOURS.length], text: p.name }));
+    });
+  }
+
+  /* --- collecting --- */
+  VIEWS.collect = {
+    build: function (st) {
+      var tips = st.tips || [];
+      stage.appendChild(h('div', { class: 'headline' }, [
+        h('h2', { text: 'Write something great' }),
+        h('div', { class: 'tipline', text: tips.length ? tips[st.round % tips.length] : '' })
+      ]));
+      stage.appendChild(h('div', { class: 'prompts' }, st.prompts.map(function (p, i) {
+        return h('div', { class: 'cutout ' + (i ? 'tilt2' : 'tilt1 tape') }, [
+          h('div', { class: 'ptext', text: p.text }), h('p', { class: 'nudge', text: p.nudge || '' })
+        ]);
+      })));
+      stage.appendChild(progressBlock());
+    },
+    update: function (st) { updateProgress(st, 'Answers locked in'); }
+  };
+
+  /* --- composing --- */
+  VIEWS.compose = {
+    build: function (st) {
+      stage.appendChild(h('div', { class: 'center' }, [
+        h('div', { class: 'label', text: 'Everyone has their words. Build your best answer to...' }),
+        h('div', { class: 'cutout challenge tape tilt1' }, [
+          h('span', { class: 'tag', text: 'THE CHALLENGE' }), h('div', { class: 'ctext', text: st.challenge.text })
+        ]),
+        h('p', { class: 'sub', text: 'Only your own words allowed - glue words are free.' })
+      ]));
+      stage.appendChild(progressBlock());
+    },
+    update: function (st) { updateProgress(st, 'Answers submitted'); }
+  };
+
+  /* --- voting --- */
+  VIEWS.vote = {
+    build: function (st) {
+      stage.appendChild(h('div', { class: 'cutout challenge mini tilt2', style: 'align-self:center' }, [
+        h('span', { class: 'tag', text: 'VOTE FOR THE BEST' }), h('span', { class: 'ctext', text: st.challenge.text })
+      ]));
+      var ballot = h('div', { class: 'ballot' });
+      st.answers.forEach(function (a, i) {
+        ballot.appendChild(h('div', { class: 'ans', style: 'animation-delay:' + (i * 0.08) + 's' }, [h('span', { class: 'n', text: String(i + 1) }), a.text]));
+      });
+      stage.appendChild(ballot);
+      stage.appendChild(progressBlock());
+    },
+    update: function (st) { updateProgress(st, 'Votes cast'); }
+  };
+
+  /* --- reveal --- */
+  function boardList(st) {
+    var ul = h('ul', { class: 'board' });
+    st.leaderboard.forEach(function (p) {
+      ul.appendChild(h('li', {}, [
+        h('span', { class: 'rk', text: '#' + p.rank }), h('span', { class: 'nm', text: p.name }),
+        h('span', { class: 'pt', text: String(p.score) }), h('span', { class: 'dl', text: p.delta ? '+' + p.delta : '' })
+      ]));
+    });
+    return ul;
+  }
+  VIEWS.reveal = {
+    build: function (st) {
+      var res = st.results, n = res.answers.length;
+      var results = h('div', { class: 'results' });
+      res.answers.forEach(function (a, i) {
+        var delay = (n - 1 - i) * 0.9;             // lowest first, the top answer lands last
+        results.appendChild(h('div', { class: 'res' + (a.winner ? ' winner' : ''), style: 'animation-delay:' + delay + 's' }, [
+          h('div', { class: 'txt', text: a.text }),
+          h('div', { class: 'by' }, [
+            h('span', { class: 'who', text: a.authorName }),
+            h('span', { text: a.votes + ' vote' + (a.votes === 1 ? '' : 's') }),
+            h('span', { class: 'pts', text: '+' + a.points })
+          ]),
+          a.voterNames.length ? h('div', { class: 'voters', text: 'Voted by ' + a.voterNames.join(', ') }) : null
+        ]));
+      });
+      var last = st.round >= st.totalRounds;
+      var side = h('div', { class: 'sidebar', style: 'animation-delay:' + (n * 0.9) + 's' }, [
+        h('div', { class: 'cutout tilt2', style: 'animation-delay:' + (n * 0.9) + 's' }, [
+          h('div', { class: 'tag', text: 'LEADERBOARD' }), h('div', { style: 'height:0.5rem' }), boardList(st)
+        ]),
+        h('button', { class: 'btn pink', type: 'button', text: last ? 'Final results' : 'Next round', onclick: function () { S.sock.emit('lfw:advance'); } })
+      ]);
+      var head = res.skipped ? 'Not enough answers this round' : 'The results are in';
+      stage.appendChild(h('div', { class: 'headline' }, [
+        h('h2', { text: head }), h('div', { class: 'tipline', text: st.challenge.text })
+      ]));
+      stage.appendChild(h('div', { class: 'reveal' }, [results, side]));
+    },
+    update: function () {}
+  };
+
+  /* --- game over --- */
+  VIEWS.over = {
+    build: function (st) {
+      var names = st.winners.map(function (w) { return w.name; });
+      var box = h('div', { class: 'cutout tape tilt1 winnerbox' }, [
+        h('div', { class: 'label', style: 'color:#6b6451', text: names.length > 1 ? 'Joint winners' : 'The winner' }),
+        h('div', { class: 'big', text: names.join(' & ') }),
+        h('div', { style: 'height:1rem' }),
+        boardList(st)
+      ]);
+      var fame = h('div', { class: 'fame' }, [h('div', { class: 'label', text: st.memorable.length ? 'Hall of fame' : 'No answers got any votes - tough crowd!' })]);
+      st.memorable.forEach(function (m, i) {
+        fame.appendChild(h('div', { class: 'cutout ' + (i % 2 ? 'tilt2' : 'tilt1'), style: 'padding:clamp(0.5rem,1.4vh,1rem) 1rem' }, [
+          h('div', { class: 'by2', text: m.challenge }),
+          h('div', { class: 'quote', text: '“' + m.text + '”' }),
+          h('div', { class: 'by2', text: m.authorName + ' • ' + m.votes + ' vote' + (m.votes === 1 ? '' : 's') + ' • round ' + m.round })
+        ]));
+      });
+      fame.appendChild(h('div', { class: 'overbtns' }, [
+        h('button', { class: 'btn go', type: 'button', text: 'Play again (same players)', onclick: function () { S.sock.emit('lfw:rematch'); } }),
+        h('button', { class: 'btn', type: 'button', text: 'End & leave', onclick: function () { leave(); } })
+      ]));
+      stage.appendChild(h('div', { class: 'over' }, [box, fame]));
+    },
+    update: function () {}
+  };
+
+  /* ------------------------------------------------------------ routing */
+  function keyFor(st) {
+    if (!st) return 'boot';
+    switch (st.phase) {
+      case 'lobby': return 'lobby';
+      case 'collecting': return 'collect:' + st.round;
+      case 'composing': return 'compose:' + st.round;
+      case 'voting': return 'vote:' + st.round;
+      case 'reveal': return 'reveal:' + st.round;
+      case 'gameOver': return 'over';
+    }
+    return 'boot';
+  }
+
+  function route() {
+    var st = S.state, key = keyFor(st), name = key.split(':')[0];
+    if (key !== S.viewKey) {
+      S.viewKey = key; stage.textContent = '';
+      VIEWS[name].build(st);
+    }
+    VIEWS[name].update(st);
+
+    var inGame = st && st.phase !== 'lobby' && st.phase !== 'gameOver';
+    $('codePill').hidden = !st; if (st) $('codeTxt').textContent = st.code;
+    $('roundPill').hidden = !(st && st.round > 0 && st.phase !== 'lobby');
+    if (st && st.round > 0) $('roundPill').textContent = 'Round ' + st.round + ' of ' + st.totalRounds;
+    $('rulesBtn').hidden = !(st && st.phase === 'lobby');
+    $('exitBtn').textContent = inGame ? 'End game' : 'Back to Games Hub';
+
+    if (st && S.lastPhase !== st.phase + ':' + st.round) {
+      if (S.lastPhase) { if (st.phase === 'gameOver') fanfare(); else if (st.phase !== 'lobby') chime(); }
+      var say = { lobby: 'Back in the lobby.', collecting: 'Round ' + st.round + ' of ' + st.totalRounds + '. Everyone write your answers.',
+        composing: 'Build your answer to the challenge.', voting: 'Voting is open.', reveal: 'Results are in.', gameOver: 'Game over.' };
+      $('sr').textContent = say[st.phase] || '';
+      S.lastPhase = st.phase + ':' + st.round;
+    }
+    updateTimer();
+  }
+
+  /* ------------------------------------------------------------ timer */
+  var PHASE_SECS = { collecting: 'collectSecs', composing: 'composeSecs', voting: 'voteSecs' };
+  function updateTimer() {
+    var st = S.state, t = $('timer');
+    if (!st || !st.deadline || st.phase === 'lobby' || st.phase === 'gameOver') { t.hidden = true; return; }
+    var leftMs = st.deadline - (Date.now() + S.offset), left = Math.max(0, Math.ceil(leftMs / 1000));
+    var total = st.phase === 'reveal' ? 15 : (st.settings[PHASE_SECS[st.phase]] || 60);
+    t.hidden = false;
+    $('tnum').textContent = left;
+    t.style.setProperty('--p', Math.max(0, Math.min(1, leftMs / (total * 1000))));
+    var low = left <= 10 && left > 0 && st.phase !== 'reveal';
+    t.classList.toggle('low', low);
+    if (low && left <= 5 && S.lastTickSec !== left) { tone(left <= 2 ? 1200 : 900, 0.09, 0.1, 0, 'square'); }
+    S.lastTickSec = left;
+  }
+  setInterval(updateTimer, 250);
+
+  /* ------------------------------------------------------------ session */
+  function leave() {
+    try { if (S.sock) S.sock.emit('lfw:close'); } catch (e) { /* ignore */ }
+    ssd(K_CODE);
+    location.href = '../../game-hub.html';
+  }
+  $('exitBtn').addEventListener('click', function () {
+    if (S.state && S.state.phase !== 'lobby') $('exitOv').hidden = false; else leave();
+  });
+  $('exitNo').addEventListener('click', function () { $('exitOv').hidden = true; });
+  $('exitYes').addEventListener('click', leave);
+  $('rulesBtn').addEventListener('click', function () { $('rulesOv').hidden = false; $('rulesClose').focus(); });
+  $('rulesClose').addEventListener('click', function () { $('rulesOv').hidden = true; });
+  ['rulesOv', 'exitOv'].forEach(function (id) {
+    $(id).addEventListener('click', function (e) { if (e.target === this) this.hidden = true; });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { $('rulesOv').hidden = true; $('exitOv').hidden = true; }
+  });
+
+  function connect() {
+    var sock = io();
+    S.sock = sock;
+    sock.on('connect', function () {
+      $('net').hidden = true;
+      var code = ssg(K_CODE);
+      if (code) sock.emit('lfw:host-resume', { code: code }); else sock.emit('lfw:host-create');
+    });
+    sock.on('disconnect', function () { $('net').hidden = false; });
+    sock.on('connect_error', function () { $('net').hidden = false; });
+    sock.on('lfw:hosted', function (m) { sss(K_CODE, m.code); });
+    sock.on('lfw:state', function (st) { S.state = st; S.offset = st.serverNow - Date.now(); route(); });
+    sock.on('lfw:notice', function (m) { toast(m.message || 'That did not work.'); });
+    sock.on('lfw:closed', function () {
+      // the old room is gone (server restarted or idle): start a fresh one
+      ssd(K_CODE); S.state = null; S.viewKey = null; S.lastPhase = null; route();
+      sock.emit('lfw:host-create');
+    });
+  }
+
+  route();
+  connect();
+})();
+</script>
+</body>
+</html>
