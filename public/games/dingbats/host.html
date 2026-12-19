@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dingbats - Host</title>
+<style>
+  :root { --red: #e0342a; --blue: #1f5fd0; --amber: #f6b93b; --ink: #1b1a17; --teal: #2ea9a9; --green: #138a3a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: Arial, system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255,255,255,.16) 0 2px, transparent 3px) 0 0 / 46px 46px,
+      linear-gradient(160deg, #46d0cf 0%, #2ea9a9 55%, #218c8c 100%);
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none; -webkit-user-select: none;
+  }
+  .doodle { position: fixed; pointer-events: none; opacity: .16; z-index: 0; }
+  .doodle.card1 { width: 180px; height: 120px; border: 6px solid #fff; border-radius: 14px; transform: rotate(-12deg); top: 6%; left: 3%; }
+  .doodle.card2 { width: 200px; height: 130px; border: 6px solid #fff; border-radius: 14px; transform: rotate(9deg); top: 58%; left: 2%; }
+  .doodle.card3 { width: 170px; height: 115px; border: 6px solid #fff; border-radius: 14px; transform: rotate(-6deg); top: 10%; right: 4%; }
+  .doodle.card4 { width: 190px; height: 125px; border: 6px solid #fff; border-radius: 14px; transform: rotate(14deg); bottom: 6%; right: 6%; }
+  .doodle.q { font: 900 120px/1 Arial, sans-serif; color: #fff; top: 30%; right: 22%; transform: rotate(10deg); }
+  .doodle.bulb { font: 900 90px/1 Arial, sans-serif; color: #fff; bottom: 18%; left: 16%; transform: rotate(-8deg); }
+
+  .app { position: relative; z-index: 1; height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding: 14px 22px; gap: 12px; }
+  .topbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .tab { background: var(--red); color: #fff; border: 4px solid var(--ink); border-radius: 10px; padding: 6px 18px; font-family: 'Arial Black', Impact, sans-serif; font-size: 1.9rem; text-transform: uppercase; letter-spacing: .04em; box-shadow: 5px 5px 0 var(--ink); }
+  .spacer { flex: 1; }
+  .pill { background: #fff; border: 3px solid var(--ink); border-radius: 999px; padding: 8px 16px; font-weight: 900; font-size: 1.05rem; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); color: var(--ink); font-family: inherit; }
+  .pill:disabled { opacity: .4; cursor: default; }
+  .pill.amber { background: var(--amber); }
+  .pill.dark { background: var(--ink); color: #fff; }
+  .mini { font-size: .95rem; padding: 6px 14px; }
+
+  .stage { flex: 1; min-height: 0; display: flex; gap: 18px; align-items: stretch; }
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .side { width: 300px; flex: 0 0 300px; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+
+  /* the card frame: white landscape 3:2 with a rotating red / blue / amber border */
+  .frame { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 14px; border-radius: 22px; border: 14px solid var(--red); background: #fff; box-shadow: 8px 8px 0 var(--ink), 0 14px 30px -6px rgba(0,0,0,.35); transition: border-color .4s ease; }
+  .frame.tone-1 { border-color: var(--red); }
+  .frame.tone-2 { border-color: var(--blue); }
+  .frame.tone-0 { border-color: var(--amber); }
+  .cardbox { width: 100%; height: 100%; aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .cardbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+  .cardbox .text { font-weight: 900; font-size: clamp(2.2rem, 6vw, 6rem); text-align: center; word-break: break-word; padding: 0 16px; line-height: 1.1; }
+  .cardbox .empty { font-size: 1.6rem; font-weight: 800; color: #888; text-align: center; }
+  .cardbox .answer-tag { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); background: var(--amber); border: 3px solid var(--ink); border-radius: 10px; padding: 6px 14px; font-weight: 900; font-size: 1.4rem; max-width: 92%; }
+
+  .guessline { font-size: 1.25rem; font-weight: 900; background: #fff; border: 3px solid var(--ink); border-radius: 12px; padding: 8px 14px; text-align: center; }
+  .guessline.warn { background: #ffe6e3; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .ctrl { min-height: 52px; padding: 8px 18px; border: 3px solid var(--ink); border-radius: 12px; font: inherit; font-weight: 900; font-size: 1.05rem; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); color: #fff; text-transform: uppercase; }
+  .ctrl:disabled { opacity: .4; cursor: default; box-shadow: 4px 4px 0 var(--ink); }
+  .ctrl.correct { background: var(--green); }
+  .ctrl.wrong { background: var(--red); }
+  .ctrl.stump { background: var(--blue); }
+  .ctrl.next { background: var(--amber); color: var(--ink); }
+  .ctrl.dark { background: var(--ink); }
+  .panel { background: #fff; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); padding: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: auto; }
+  .panel h3 { margin: 0; font-size: 1rem; text-transform: uppercase; letter-spacing: .06em; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 3px solid var(--ink); border-radius: 12px; background: #fdfdfd; }
+  .row.reader { background: #fff1c2; }
+  .row.guess { background: #dff3ff; }
+  .row.dim { opacity: .55; }
+  .tok { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--ink); flex: 0 0 auto; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; }
+  .row .nm { flex: 1; min-width: 0; font-weight: 900; font-size: 1.05rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .sc { font-weight: 900; font-size: 1.5rem; }
+  .row .tag { font-size: .8rem; font-weight: 900; text-transform: uppercase; background: var(--ink); color: #fff; border-radius: 6px; padding: 2px 6px; }
+  .row .pips { font-size: .9rem; font-weight: 800; }
+  .foot { font-size: .95rem; font-weight: 800; background: rgba(255,255,255,.9); border: 3px solid var(--ink); border-radius: 12px; padding: 6px 10px; text-align: center; }
+  .connline { font-size: .95rem; font-weight: 800; color: #fff; text-shadow: 0 2px 0 var(--ink); }
+  .connline.bad { color: #ffd0cb; }
+  .lobby { flex: 1; min-height: 0; display: flex; gap: 22px; align-items: stretch; overflow: auto; }
+  .lobbyleft { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .lobbyright { width: 380px; flex: 0 0 380px; display: flex; flex-direction: column; gap: 12px; }
+  .qrbox { background: #fff; border: 4px solid var(--ink); border-radius: 18px; padding: 14px; box-shadow: 6px 6px 0 var(--ink); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .qrbox svg { width: 260px; height: 260px; }
+  .code { font-family: 'Arial Black', Impact, sans-serif; font-size: 4rem; letter-spacing: .2em; line-height: 1; }
+  .sub { font-size: 1.05rem; font-weight: 800; }
+  .wifi { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; font-size: .9rem; font-weight: 800; }
+  .wifi input { font: inherit; font-weight: 800; padding: 6px 8px; border: 3px solid var(--ink); border-radius: 8px; width: 210px; }
+  .seatrow { display: flex; gap: 8px; align-items: center; }
+  .seatrow input { font: inherit; font-weight: 800; padding: 8px 10px; border: 3px solid var(--ink); border-radius: 10px; flex: 1; min-width: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: flex; align-items: center; gap: 6px; background: #fff; border: 3px solid var(--ink); border-radius: 999px; padding: 4px 10px 4px 4px; font-weight: 900; }
+  .chip .tok { width: 30px; height: 30px; font-size: .9rem; }
+  .chip .x { border: 0; background: none; font-weight: 900; font-size: 1.1rem; cursor: pointer; padding: 0 4px; }
+  .chip.off { opacity: .6; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg button { font: inherit; font-weight: 900; border: 3px solid var(--ink); border-radius: 10px; background: #fff; padding: 8px 12px; cursor: pointer; }
+  .seg button.on { background: var(--amber); }
+  .label { font-size: .9rem; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; }
+  .startbtn { font-size: 1.6rem; min-height: 72px; padding: 10px 26px; }
+  .over { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; overflow: auto; }
+  .over .big { background: var(--amber); border: 5px solid var(--ink); border-radius: 18px; padding: 18px 28px; font-family: 'Arial Black', Impact, sans-serif; font-size: 3rem; box-shadow: 8px 8px 0 var(--ink); text-transform: uppercase; }
+  .over .reason { font-size: 1.3rem; font-weight: 800; }
+  .over .boardrow { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .hidden { display: none !important; }
+  .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--ink); color: #fff; font-weight: 900; border-radius: 12px; padding: 10px 18px; z-index: 50; }
+  .ov { position: fixed; inset: 0; background: rgba(10,30,32,.6); display: flex; align-items: center; justify-content: center; z-index: 40; padding: 16px; }
+  .ovcard { background: #fff; border: 5px solid var(--ink); border-radius: 18px; box-shadow: 8px 8px 0 var(--ink); padding: 20px; max-width: 520px; width: 100%; display: flex; flex-direction: column; gap: 14px; }
+  .ovcard h2 { margin: 0; font-family: 'Arial Black', Impact, sans-serif; text-transform: uppercase; font-size: 1.7rem; }
+  .ovcard p { margin: 0; font-weight: 700; font-size: 1.05rem; }
+  .ovbtns { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="doodle card1"></div><div class="doodle card2"></div><div class="doodle card3"></div><div class="doodle card4"></div>
+<div class="doodle q">?</div><div class="doodle bulb">!</div>
+<div class="app">
+  <div class="topbar">
+    <div class="tab">Dingbats</div>
+    <div class="connline" id="connLine">Connecting...</div>
+    <div class="spacer"></div>
+    <button class="pill mini" id="soundBtn" type="button">Sound: On</button>
+    <button class="pill mini" id="reclaimBtn" type="button" disabled>Reclaim Reader</button>
+    <button class="pill mini" id="undoBtn" type="button" disabled>Undo last</button>
+    <button class="pill mini" id="resetBtn" type="button">Reset</button>
+    <button class="pill mini" id="hubBtn" type="button">Back to Games Hub</button>
+  </div>
+
+  <!-- LOBBY -->
+  <div id="lobbyView" class="lobby hidden">
+    <div class="lobbyleft">
+      <div class="qrbox">
+        <div id="qrWrap"></div>
+        <div class="code" id="codeText">----</div>
+        <div class="sub" id="urlText">Scan to join</div>
+        <div class="wifi hidden">Wi-Fi address:
+          <input id="hostIp" type="text" autocomplete="off" aria-label="Wi-Fi address">
+        </div>
+      </div>
+    </div>
+    <div class="lobbyright">
+      <div class="panel">
+        <h3>Difficulty</h3>
+        <div class="seg" id="segDifficulty"></div>
+        <h3>Game length</h3>
+        <div class="seg" id="segMode"></div>
+        <div class="seg" id="segTarget"></div>
+        <div class="seg hidden" id="segMins"></div>
+      </div>
+      <div class="panel">
+        <h3>Players (2-8)</h3>
+        <div class="seatrow">
+          <input id="seatName" maxlength="16" placeholder="Add a name (pass the phone)">
+          <button class="pill mini" id="seatAdd" type="button">Add</button>
+        </div>
+        <div class="chips" id="seatChips"></div>
+        <div class="foot" id="lobbyFoot">Players scan the code on their phone, or add a name here.</div>
+      </div>
+      <button class="ctrl correct startbtn" id="startBtn" type="button" disabled>Start game</button>
+    </div>
+  </div>
+
+  <!-- PLAY -->
+  <div id="playView" class="stage hidden">
+    <div class="main">
+      <div class="guessline" id="guessLine">-</div>
+      <div class="frame" id="frame">
+        <div class="cardbox" id="cardbox"></div>
+      </div>
+      <div class="controls">
+        <button class="ctrl correct" id="correctBtn" type="button">Correct</button>
+        <button class="ctrl wrong" id="wrongBtn" type="button">Wrong / Pass</button>
+        <button class="ctrl stump" id="stumpBtn" type="button">Stump</button>
+        <button class="ctrl next" id="nextBtn" type="button">Next card</button>
+      </div>
+    </div>
+    <div class="side">
+      <div class="panel" id="scorePanel"></div>
+      <div class="foot" id="timeFoot">-</div>
+    </div>
+  </div>
+
+  <!-- GAME OVER -->
+  <div id="overView" class="over hidden">
+    <div class="big" id="overBig">Game over</div>
+    <div class="reason" id="overReason"></div>
+    <div class="boardrow" id="overBoard"></div>
+    <div class="controls">
+      <button class="ctrl dark" id="overRematch" type="button">Play again (same players)</button>
+      <button class="ctrl wrong" id="overEnd" type="button">End &amp; leave</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<div id="resetOv" class="ov hidden" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+  <div class="ovcard">
+    <h2 id="resetTitle">Reset this game?</h2>
+    <p>This sends everyone back to the lobby and clears the scores.</p>
+    <div class="ovbtns">
+      <button class="pill mini" id="resetCancel" type="button">Cancel</button>
+      <button class="ctrl wrong" id="resetGo" type="button">Reset to lobby</button>
+    </div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="qr.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var COLOURS = ['#e0342a', '#1f5fd0', '#f6b93b', '#138a3a', '#8e44ad', '#e67e22', '#16a085', '#c0392b'];
+
+  /* ---- settings (the lobby choices; the engine validates them) ---- */
+  var DIFFICULTIES = [['easy', 'Easy'], ['hard', 'Hard'], ['mixed', 'Mixed']];
+  var MODES = [['target', 'First to N'], ['timed', 'Timer']];
+  var TARGETS = [5, 10, 15];
+  var MINUTES = [10, 15, 20];
+
+  /* ---- sound: one pooled helper, host screen only ----
+     Cues are served from /sounds/ (public/sounds via express.static). */
+  var soundOn = true;
+  var SOUND_FILES = { correct: '/sounds/correct.mp3', wrong: '/sounds/skip.mp3', winner: '/sounds/winner.mp3' };
+  var SOUND_VOLUME = { correct: 0.6, wrong: 0.6, winner: 0.6 };
+  var SOUND_POOL_SIZE = 4;
+  var soundPools = {};
+  var audioUnlocked = false;
+  function makePlayer(name) {
+    var a = new Audio(SOUND_FILES[name]);
+    a.preload = 'auto';
+    return a;
+  }
+  function playSound(name) {
+    if (!soundOn || !SOUND_FILES[name]) return;
+    try {
+      var pool = soundPools[name];
+      if (!pool) { pool = { players: [], next: 0 }; soundPools[name] = pool; }
+      var player = pool.players[pool.next];
+      if (!player) { player = makePlayer(name); pool.players[pool.next] = player; }
+      pool.next = (pool.next + 1) % SOUND_POOL_SIZE;
+      player.volume = SOUND_VOLUME[name];
+      player.muted = false;   /* a cue player is never left muted */
+      if (player.error) player.load();   // an errored <audio> never re-fetches on its own
+      try { player.currentTime = 0; } catch (e) {}
+      var p = player.play();
+      if (p && p.catch) p.catch(function () { audioUnlocked = false; });
+    } catch (e) { /* a cue must never throw into the game */ }
+  }
+  /* iPhone/Safari only allow a cue once playback has started inside a real gesture: on the first
+     tap / key press, play one cue silently (muted) once, purely to open the audio channel. The
+     prime runs on its OWN throwaway element per sound, so it can never mute, pause or race with a
+     real cue - it used to share pool.players[0] with playSound(). */
+  function unlockAudio() {
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    Object.keys(SOUND_FILES).forEach(function (name) {
+      try {
+        var prime = new Audio(SOUND_FILES[name]);
+        prime.preload = 'auto';
+        prime.muted = true;
+        try { prime.currentTime = 0; } catch (e) {}
+        var p = prime.play();
+        var stop = function () { try { prime.pause(); } catch (e) {} };
+        if (p && p.then) p.then(stop, function () { /* muted autoplay refused - nothing to undo */ });
+        else stop();
+      } catch (e) { /* best-effort */ }
+    });
+  }
+  document.addEventListener('pointerdown', unlockAudio);
+  document.addEventListener('touchstart', unlockAudio);
+  document.addEventListener('keydown', unlockAudio);
+
+  /* ---- host cues on state transitions ----
+     A correct / wrong / stump cue plays exactly once per real event. The host buttons sound
+     immediately; applyCues() also catches the same event arriving from a phone (or the echo of
+     our own button) and suppresses the one we just fired, so nothing ever plays twice. */
+  var cueSeen = { card: null, consumed: 0, revealed: false };
+  var localCuePending = null;   // { ev, at } - the button event we just played ourselves
+  function consumedCount(s) {
+    var n = 0;
+    (s.players || []).forEach(function (p) {
+      if (!p.isReader && p.pips != null) n += Math.max(0, (s.maxGuesses || 1) - p.pips);
+    });
+    return n;
+  }
+  /* There is no separate Stump clip: the Reader takes the point on the same chime as a correct
+     answer, matching the host buttons. */
+  function fireCue(ev) {
+    if (localCuePending && localCuePending.ev === ev && Date.now() - localCuePending.at < 3000) {
+      localCuePending = null;      // our own button already sounded this event
+      return;
+    }
+    playSound(ev === 'stump' ? 'correct' : ev);
+  }
+  function applyCues(s) {
+    if (!s || !s.card || (s.phase !== 'play' && s.phase !== 'gameOver')) {
+      cueSeen = { card: null, consumed: 0, revealed: false };
+      return;
+    }
+    var sig = s.turn + ':' + s.card.id;
+    var consumed = consumedCount(s);
+    var revealed = !!s.revealed;
+    if (cueSeen.card !== sig) { cueSeen = { card: sig, consumed: consumed, revealed: revealed }; return; }
+    if (revealed && !cueSeen.revealed && s.outcome) fireCue(s.outcome.kind === 'stump' ? 'stump' : 'correct');
+    else if (consumed > cueSeen.consumed && !revealed) fireCue('wrong');
+    cueSeen.consumed = consumed;
+    cueSeen.revealed = revealed;
+  }
+
+  /* ---- the rotating card border: red -> blue -> amber, one per card ---- */
+  function toneFor(turn) { return ((turn || 1) - 1) % 3; }
+  var TONE_CLASS = ['tone-0', 'tone-1', 'tone-2'];
+
+  /* ---- the socket ---- */
+  var socket = io({ transports: ['websocket', 'polling'] });
+  var KEY_CODE = 'dingbats_host_code';
+  var code = null;
+  var state = null;
+  var lastAdded = null;
+
+  function store(k, v) { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} }
+  function readStore(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg; t.classList.remove('hidden');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.add('hidden'); }, 3200);
+  }
+
+  socket.on('connect', function () {
+    $('connLine').textContent = 'Connected';
+    $('connLine').classList.remove('bad');
+    var saved = readStore(KEY_CODE);
+    if (saved) socket.emit('dingbats:host-resume', { code: saved });
+    else socket.emit('dingbats:host-create', {});
+  });
+  socket.on('disconnect', function () {
+    $('connLine').textContent = 'Reconnecting...';
+    $('connLine').classList.add('bad');
+  });
+  socket.on('dingbats:hosted', function (m) {
+    code = m.code;
+    store(KEY_CODE, m.code);
+  });
+  socket.on('dingbats:closed', function () {
+    code = null; store(KEY_CODE, null);
+    socket.emit('dingbats:host-create', {});
+  });
+  socket.on('dingbats:notice', function (m) { if (m && m.message) toast(m.message); });
+  socket.on('dingbats:state', function (s) { state = s; applyCues(s); render(); });
+
+  /* ---- lobby: join QR, code, Wi-Fi address, settings, seats ---- */
+  function joinUrl() {
+    var ip = (readStore('dingbats_host_ip') || '').trim();
+    var base = location.origin;
+    if (/localhost|127\.0\.0\.1/.test(location.hostname) && ip) {
+      /* Keep the port (e.g. :3000) so the QR still points at /games/dingbats/player.html. */
+      var port = location.port ? ':' + location.port : '';
+      base = location.protocol + '//' + ip + port;
+    }
+    return new URL('player.html', base + location.pathname.replace(/[^/]*$/, '')).href + '?code=' + (code || '');
+  }
+  function segFill(id, options, current, onPick) {
+    var box = $(id);
+    box.innerHTML = options.map(function (o) {
+      return '<button type="button" data-v="' + esc(o[0]) + '" class="' + (String(o[0]) === String(current) ? 'on' : '') + '">' + esc(o[1]) + '</button>';
+    }).join('');
+    box.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var raw = b.getAttribute('data-v');
+        var n = Number(raw);
+        onPick(isNaN(n) || raw === '' ? raw : (TARGETS.indexOf(n) >= 0 || MINUTES.indexOf(n) >= 0 ? n : raw));
+      });
+    });
+  }
+  function renderLobby(s) {
+    $('codeText').textContent = code || '----';
+    var url = joinUrl();
+    $('urlText').textContent = url.replace(/\?.*$/, '');
+    try { if (window.DBQ && code) $('qrWrap').innerHTML = DBQ.svg(url); } catch (e) {}
+
+    segFill('segDifficulty', DIFFICULTIES, s.settings.difficulty, function (v) { socket.emit('dingbats:configure', { difficulty: v }); });
+    segFill('segMode', MODES, s.settings.mode, function (v) { socket.emit('dingbats:configure', { mode: v }); });
+    segFill('segTarget', TARGETS.map(function (t) { return [t, 'First to ' + t]; }), s.settings.target, function (v) { socket.emit('dingbats:configure', { target: v }); });
+    segFill('segMins', MINUTES.map(function (t) { return [t, t + ' min']; }), s.settings.mins, function (v) { socket.emit('dingbats:configure', { mins: v }); });
+    $('segTarget').classList.toggle('hidden', s.settings.mode !== 'target');
+    $('segMins').classList.toggle('hidden', s.settings.mode !== 'timed');
+
+    var chips = $('seatChips');
+    chips.innerHTML = (s.players || []).map(function (p, i) {
+      var col = COLOURS[i % COLOURS.length];
+      var tag = p.hasPhone ? (p.connected ? 'on phone' : 'phone off') : 'TV seat';
+      return '<span class="chip' + (p.connected || !p.hasPhone ? '' : ' off') + '">' +
+        '<span class="tok" style="background:' + col + '">' + esc((p.name || '?').charAt(0).toUpperCase()) + '</span>' +
+        esc(p.name) + ' <small>' + tag + '</small>' +
+        '<button class="x" data-kick="' + esc(p.id) + '" type="button" aria-label="Remove">&times;</button></span>';
+    }).join('');
+    chips.querySelectorAll('[data-kick]').forEach(function (b) {
+      b.addEventListener('click', function () { socket.emit('dingbats:kick', { id: b.getAttribute('data-kick') }); });
+    });
+
+    var n = (s.players || []).length;
+    $('startBtn').disabled = n < 2;
+    $('lobbyFoot').textContent = n < 2
+      ? 'Need at least 2 players. Phones join with the code, or add names here.'
+      : 'Ready - ' + n + ' players. Tap Start game.';
+  }
+
+  /* ---- play: the card, the guess line, the docked scoreboard ---- */
+  function renderCard(s) {
+    var box = $('cardbox');
+    var c = s.card;
+    $('frame').className = 'frame ' + TONE_CLASS[c ? c.tone : 0];
+    if (!c) { box.innerHTML = '<div class="empty">Waiting for a card...</div>'; return; }
+    var html = c.kind === 'image' && c.image
+      ? '<img alt="Dingbats puzzle" src="' + esc(c.image) + '">'
+      : '<div class="text">' + esc(c.text || '') + '</div>';
+    if (s.revealed && c.answer) html += '<div class="answer-tag">' + esc(c.answer) + '</div>';
+    box.innerHTML = html;
+  }
+  function renderScore(s) {
+    var rows = (s.players || []).map(function (p, i) {
+      var tag = p.isReader ? '<span class="tag">Reader</span>' : (p.isGuesser ? '<span class="tag">Guess</span>' : '');
+      var pips = (p.pips != null && !p.isReader) ? '<span class="pips">' + p.pips + ' left</span>' : '';
+      var cls = 'row' + (p.isReader ? ' reader' : '') + (p.isGuesser ? ' guess' : '');
+      return '<div class="' + cls + '">' +
+        '<span class="tok" style="background:' + COLOURS[i % COLOURS.length] + '">' + esc((p.name || '?').charAt(0).toUpperCase()) + '</span>' +
+        '<span class="nm">' + esc(p.name) + '</span>' + tag + pips +
+        '<span class="sc">' + p.score + '</span></div>';
+    }).join('');
+    $('scorePanel').innerHTML = '<h3>Scores</h3>' + rows;
+  }
+  function renderPlay(s) {
+    renderCard(s);
+    var reader = readerName(s);
+    var guesser = (s.players || []).filter(function (p) { return p.isGuesser; })[0];
+    var line;
+    if (s.tvReader) line = 'The TV is reading this card';
+    else if (s.revealed && s.outcome) {
+      var who = (s.players || []).filter(function (p) { return p.id === s.outcome.seatId; })[0];
+      line = s.outcome.kind === 'stump' ? 'Stumped - ' + (who ? who.name : reader) + ' takes the point' : 'Point to ' + (who ? who.name : '');
+    } else if (guesser) line = guesser.name + ' is guessing' + (reader ? ' - ' + reader + ' reads' : '');
+    else line = 'Everyone is out of guesses - Stump or Next card';
+    $('guessLine').textContent = line;
+    $('guessLine').classList.toggle('warn', !!s.tvReader);
+
+    var readerPhoneOn = (s.players || []).some(function (p) { return p.isReader && p.connected; });
+    var canRead = !!s.card && !s.revealed;   // the TV can always drive the card as a backup
+    $('correctBtn').disabled = !canRead || !guesser;
+    $('wrongBtn').disabled = !canRead || !guesser;
+    $('stumpBtn').disabled = !canRead;
+    $('nextBtn').disabled = !s.card;
+
+    var foot;
+    if (s.settings.mode === 'timed' && s.deadline) {
+      var secs = Math.max(0, Math.round((s.deadline - s.serverNow) / 1000));
+      foot = 'Time left: ' + Math.floor(secs / 60) + ':' + ('0' + (secs % 60)).slice(-2);
+    } else foot = 'First to ' + s.settings.target;
+    foot += ' - ' + s.settings.difficulty + ' deck';
+    if (!readerPhoneOn) foot += ' - Reader phone offline (use Reclaim Reader)';
+    $('timeFoot').textContent = foot;
+    renderScore(s);
+  }
+  function renderOver(s) {
+    var names = (s.players || []).filter(function (p) { return (s.winners || []).indexOf(p.id) >= 0; }).map(function (p) { return p.name; });
+    $('overBig').textContent = names.length ? (names.join(' & ') + (names.length > 1 ? ' tie for the win!' : ' wins!')) : 'Game over';
+    $('overReason').textContent = s.endReason === 'time' ? 'Time is up' : 'Target reached';
+    $('overBoard').innerHTML = (s.players || []).map(function (p, i) {
+      return '<div class="row" style="min-width:200px;background:#fff"><span class="tok" style="background:' + COLOURS[i % COLOURS.length] + '">' + esc((p.name || '?').charAt(0).toUpperCase()) + '</span><span class="nm">' + esc(p.name) + '</span><span class="sc">' + p.score + '</span></div>';
+    }).join('');
+  }
+  function show(id) {
+    ['lobbyView', 'playView', 'overView'].forEach(function (v) { $(v).classList.toggle('hidden', v !== id); });
+  }
+  function render() {
+    if (!state) return;
+    var s = state;
+    $('reclaimBtn').disabled = !(s.phase === 'play' && !s.revealed && s.card);
+    $('reclaimBtn').textContent = s.tvReader ? 'Hand back to reader' : 'Reclaim Reader';
+    $('undoBtn').disabled = !s.canUndo;
+    if (s.phase === 'lobby') { show('lobbyView'); renderLobby(s); return; }
+    if (s.phase === 'gameOver') { show('overView'); renderOver(s); return; }
+    show('playView');
+    renderPlay(s);
+  }
+
+  function readerName(s) {
+    var r = (s.players || []).filter(function (p) { return p.isReader; })[0];
+    return r ? r.name : '';
+  }
+
+  /* ---- controls ---- */
+  function addSeat() {
+    var v = ($('seatName').value || '').trim();
+    if (!v) { toast('Type a name first'); return; }
+    socket.emit('dingbats:add', { name: v });
+    $('seatName').value = '';
+  }
+  $('seatAdd').addEventListener('click', addSeat);
+  $('seatName').addEventListener('keydown', function (e) { if (e.key === 'Enter') addSeat(); });
+  $('startBtn').addEventListener('click', function () { socket.emit('dingbats:start', {}); });
+
+  function onRead(ev) {
+    /* Sound immediately, and remember it so the state echo does not play it a second time. */
+    localCuePending = { ev: ev, at: Date.now() };
+    playSound(ev === 'stump' ? 'correct' : ev);
+    socket.emit('dingbats:' + ev, {});
+  }
+  $('correctBtn').addEventListener('click', function () { onRead('correct'); });
+  $('wrongBtn').addEventListener('click', function () { onRead('wrong'); });
+  $('stumpBtn').addEventListener('click', function () { onRead('stump'); });
+  $('nextBtn').addEventListener('click', function () { socket.emit('dingbats:next-card', {}); });
+
+  $('reclaimBtn').addEventListener('click', function () { socket.emit('dingbats:reclaim', {}); });
+  $('undoBtn').addEventListener('click', function () { socket.emit('dingbats:undo', {}); });
+
+  /* Reset asks first, in the themed card. */
+  function openReset() { $('resetOv').classList.remove('hidden'); }
+  function closeReset() { $('resetOv').classList.add('hidden'); }
+  $('resetBtn').addEventListener('click', openReset);
+  $('resetCancel').addEventListener('click', closeReset);
+  $('resetGo').addEventListener('click', function () { closeReset(); socket.emit('dingbats:reset', {}); });
+  $('resetOv').addEventListener('click', function (e) { if (e.target === $('resetOv')) closeReset(); });
+
+  $('hubBtn').addEventListener('click', function () {
+    socket.emit('dingbats:close', {});
+    location.href = '../../game-hub.html';
+  });
+
+  $('soundBtn').addEventListener('click', function () {
+    soundOn = !soundOn;
+    $('soundBtn').textContent = 'Sound: ' + (soundOn ? 'On' : 'Off');
+  });
+
+  $('overRematch').addEventListener('click', function () { socket.emit('dingbats:rematch', {}); });
+  $('overEnd').addEventListener('click', function () { socket.emit('dingbats:close', {}); location.href = '../../game-hub.html'; });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeReset();
+  });
+
+  /* Remember the Wi-Fi address on a laptop opened via localhost. */
+  $('hostIp').addEventListener('change', function () {
+    store('dingbats_host_ip', ($('hostIp').value || '').trim());
+    if (state) renderLobby(state);
+  });
+
+  /* The timed clock: the server owns the deadline; redraw the footer each second. */
+  setInterval(function () { if (state && state.phase === 'play') renderPlay(state); }, 1000);
+
+  show('lobbyView');
+})();
+</script>
+</body>
+</html>
+

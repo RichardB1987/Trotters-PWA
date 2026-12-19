@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dingbats - Phone</title>
+<style>
+  :root { --red: #e0342a; --blue: #1f5fd0; --amber: #f6b93b; --ink: #1b1a17; --paper: #ffffff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: Arial, system-ui, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(160deg, #3fc4c4 0%, #2ea9a9 100%);
+    min-height: 100dvh;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none; -webkit-user-select: none;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 12px 14px 18px; min-height: 100dvh; display: flex; flex-direction: column; gap: 10px; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .brand { background: var(--red); color: #fff; border: 3px solid var(--ink); border-radius: 6px; padding: 4px 10px; font-family: 'Arial Black', Impact, sans-serif; font-size: 1.1rem; text-transform: uppercase; letter-spacing: .04em; }
+  .pill { background: #fff; border: 3px solid var(--ink); border-radius: 999px; padding: 4px 12px; font-size: .95rem; font-weight: 800; }
+  button.pill { font: inherit; cursor: pointer; }
+  .pill.role-reader { background: var(--amber); }
+  .pill.role-guesser { background: #dff3ff; }
+  .status { background: #fff; border: 3px solid var(--ink); border-radius: 12px; padding: 10px 12px; font-weight: 700; font-size: 1rem; text-align: center; }
+  .status.warn { background: #ffe6e3; }
+  .card { background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 rgba(0,0,0,.3); padding: 12px; }
+  .card-title { font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; font-weight: 800; }
+  .puzzle { position: relative; width: 100%; aspect-ratio: 3 / 2; border: 3px solid var(--ink); border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .puzzle img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .puzzle .text { font-weight: 900; font-size: clamp(1.4rem, 7vw, 2.4rem); text-align: center; padding: 8px; word-break: break-word; }
+  .answer { margin-top: 10px; background: #fff7d6; border: 3px solid var(--ink); border-radius: 10px; padding: 10px; text-align: center; font-weight: 900; font-size: 1.3rem; word-break: break-word; }
+  .toggle { width: 100%; margin-top: 8px; min-height: 48px; border: 3px solid var(--ink); border-radius: 12px; background: #fff; font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn { min-height: 74px; border: 3px solid var(--ink); border-radius: 14px; font: inherit; font-size: 1.2rem; font-weight: 900; text-transform: uppercase; cursor: pointer; color: #fff; box-shadow: 4px 4px 0 var(--ink); }
+  .btn:active { transform: translateY(2px); box-shadow: 2px 2px 0 var(--ink); }
+  .btn[disabled] { opacity: .45; cursor: default; transform: none; box-shadow: 4px 4px 0 var(--ink); }
+  .btn.correct { background: #138a3a; }
+  .btn.wrong { background: var(--red); }
+  .btn.stump { background: var(--blue); grid-column: 1 / -1; min-height: 60px; font-size: 1.05rem; }
+  .btn.next { background: var(--amber); color: var(--ink); grid-column: 1 / -1; min-height: 60px; font-size: 1.05rem; }
+  .cta { width: 100%; min-height: 60px; border: 3px solid var(--ink); border-radius: 14px; background: var(--amber); font: inherit; font-weight: 900; font-size: 1.1rem; text-transform: uppercase; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); }
+  .form { background: #fff; border: 3px solid var(--ink); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .form label { font-weight: 800; }
+  .form input { font: inherit; font-size: 1.1rem; padding: 10px 12px; border: 3px solid var(--ink); border-radius: 10px; width: 100%; }
+  .err { color: #b3261e; font-weight: 800; min-height: 1.2em; }
+  .stack { display: flex; flex-direction: column; gap: 10px; }
+  .scores { display: flex; flex-wrap: wrap; gap: 6px; }
+  .scores span { background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: .9rem; }
+  .scores span.me { background: var(--amber); }
+  .banner { background: var(--ink); color: #fff; border-radius: 12px; padding: 12px; text-align: center; font-weight: 900; font-size: 1.1rem; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="brand">Dingbats</div>
+    <div class="pill" id="turnPill">Join</div>
+    <div class="pill" id="rolePill">Guest</div>
+  </div>
+
+  <!-- Join -->
+  <div id="joinView" class="form hidden">
+    <label for="codeIn">Game code (on the TV)</label>
+    <input id="codeIn" autocomplete="off" maxlength="4" autocapitalize="characters" placeholder="ABCD">
+    <label for="nameIn">Your name</label>
+    <input id="nameIn" autocomplete="off" maxlength="16" placeholder="Your name">
+    <div class="err" id="joinErr"></div>
+    <button class="cta" id="joinBtn" type="button">Join game</button>
+  </div>
+
+  <!-- Lobby -->
+  <div id="lobbyView" class="stack hidden">
+    <div class="status">Waiting for the host to start...</div>
+    <div class="scores" id="lobbyPlayers"></div>
+  </div>
+
+  <!-- Play -->
+  <div id="playView" class="stack hidden">
+    <div class="status" id="playStatus">-</div>
+    <div class="card">
+      <div class="card-title" id="cardTitle">Card</div>
+      <div class="puzzle">
+        <img id="puzzleImg" alt="Dingbats puzzle" hidden>
+        <div class="text" id="puzzleText" hidden></div>
+      </div>
+      <div class="answer hidden" id="answerBox"></div>
+      <button class="toggle hidden" id="toggleBtn" type="button">Hide answer</button>
+    </div>
+    <div class="btns hidden" id="readerBtns">
+      <button class="btn correct" id="correctBtn" type="button">Correct</button>
+      <button class="btn wrong" id="wrongBtn" type="button">Wrong / Pass</button>
+      <button class="btn stump" id="stumpBtn" type="button">Stump</button>
+      <button class="btn next" id="nextBtn" type="button">Next card</button>
+    </div>
+    <div class="banner hidden" id="guessBanner"></div>
+    <div class="scores" id="scores"></div>
+  </div>
+
+  <!-- Game over -->
+  <div id="overView" class="stack hidden">
+    <div class="banner" id="overBanner">Game over</div>
+    <div class="scores" id="overScores"></div>
+  </div>
+
+  <div id="errBar" class="err" aria-live="polite"></div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // ---- identity: a persistent playerId per device; ?p=<suffix> gives a tab its own identity ----
+  var params = new URLSearchParams(location.search);
+  var KEY_ID = 'dingbats_player_id', KEY_CODE = 'dingbats_code', KEY_NAME = 'dingbats_name';
+  function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function randomId() {
+    var s = '', chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    for (var i = 0; i < 16; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+    return s;
+  }
+  var base = read(KEY_ID);
+  if (!base || base.length < 8) { base = randomId(); store(KEY_ID, base); }
+  var suffix = (params.get('p') || '').replace(/[^A-Za-z0-9_-]/g, '');
+  var playerId = suffix ? (base.slice(0, 16) + suffix).slice(0, 64) : base;
+  var prefillName = params.get('name');
+  var codeParam = (params.get('code') || read(KEY_CODE) || '').toUpperCase();
+
+  function $(id) { return document.getElementById(id); }
+  var joinView = $('joinView'), lobbyView = $('lobbyView'), playView = $('playView'), overView = $('overView');
+  var rolePill = $('rolePill'), turnPill = $('turnPill');
+  var codeIn = $('codeIn'), nameIn = $('nameIn'), joinErr = $('joinErr');
+  var errBar = $('errBar');
+
+  codeIn.value = codeParam;
+  nameIn.value = prefillName || read(KEY_NAME) || '';
+
+  var socket = io({ transports: ['websocket', 'polling'] });
+  var joined = false, code = null, lastState = null, answerShown = true;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+  function flash(msg) {
+    errBar.textContent = msg || '';
+    if (msg) setTimeout(function () { if (errBar.textContent === msg) errBar.textContent = ''; }, 3500);
+  }
+  /* ---- sound: the phone is deliberately silent ----
+     All cues are played on the host (TV) screen, so a phone never plays audio and there is no
+     sound toggle here any more. */
+
+  function showOnly(which) {
+    [joinView, lobbyView, playView, overView].forEach(function (el) { el.classList.toggle('hidden', el !== which); });
+  }
+
+  /* 1s debounce on Correct / Wrong-Pass / Stump / Next Card so a double tap cannot score twice. */
+  var lastTap = {};
+  function debounced(key, fn) {
+    return function () {
+      var now = Date.now();
+      if (lastTap[key] && now - lastTap[key] < 1000) return;
+      lastTap[key] = now;
+      fn();
+    };
+  }
+
+  /* ---- join ---- */
+  function doJoin() {
+    var c = (codeIn.value || '').trim().toUpperCase();
+    var n = (nameIn.value || '').trim();
+    joinErr.textContent = '';
+    if (c.length !== 4) { joinErr.textContent = 'Enter the 4-letter code on the TV.'; return; }
+    if (!n) { joinErr.textContent = 'Enter your name.'; return; }
+    code = c;
+    store(KEY_CODE, c); store(KEY_NAME, n);
+    socket.emit('dingbats:join', { code: c, playerId: playerId, name: n });
+  }
+  $('joinBtn').addEventListener('click', doJoin);
+  nameIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') doJoin(); });
+  codeIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') nameIn.focus(); });
+
+  socket.on('connect', function () {
+    /* A reload or a dropped connection rejoins the same seat with the same playerId. */
+    if (joined && code) socket.emit('dingbats:join', { code: code, playerId: playerId, name: read(KEY_NAME) || '' });
+    else if (!joined) showOnly(joinView);
+  });
+  socket.on('dingbats:joined', function (m) {
+    joined = true; code = m.code;
+    store(KEY_CODE, m.code);
+    rolePill.textContent = 'Connected';
+  });
+  socket.on('dingbats:joinFailed', function (m) {
+    joined = false;
+    showOnly(joinView);
+    joinErr.textContent = m && m.message ? m.message : 'Could not join.';
+  });
+  socket.on('dingbats:kicked', function () {
+    joined = false; code = null; store(KEY_CODE, null);
+    showOnly(joinView);
+    joinErr.textContent = 'The host removed you from the game.';
+  });
+  socket.on('dingbats:closed', function () {
+    joined = false; code = null; store(KEY_CODE, null);
+    showOnly(joinView);
+    joinErr.textContent = 'The game has ended.';
+  });
+  socket.on('dingbats:notice', function (m) { flash(m && m.message ? m.message : ''); });
+
+  /* ---- state ---- */
+  function renderScores(players, meId) {
+    return (players || []).map(function (p) {
+      return '<span class="' + (p.id === meId ? 'me' : '') + '">' + esc(p.name) + ' ' + p.score + '</span>';
+    }).join('');
+  }
+
+  socket.on('dingbats:state', function (s) {
+    lastState = s;
+    if (!joined) return;
+    var me = s.me || {};
+    var meSeat = me.seatId;
+    var isReader = !!me.isReader;
+    var players = s.players || [];
+
+    if (s.phase === 'lobby') {
+      showOnly(lobbyView);
+      $('lobbyPlayers').innerHTML = renderScores(players, meSeat);
+      rolePill.textContent = meSeat ? 'Player' : 'Guest';
+      turnPill.textContent = 'Lobby';
+      return;
+    }
+    if (s.phase === 'gameOver') {
+      showOnly(overView);
+      var winners = (s.winners || []).map(function (id) {
+        var p = players.filter(function (x) { return x.id === id; })[0];
+        return p ? p.name : '';
+      }).filter(Boolean);
+      $('overBanner').textContent = winners.length
+        ? winners.join(' & ') + (winners.length > 1 ? ' tie for the win!' : ' wins!')
+        : 'Game over';
+      $('overScores').innerHTML = renderScores(players, meSeat);
+      rolePill.textContent = 'Finished';
+      turnPill.textContent = 'Over';
+      return;
+    }
+
+    /* play */
+    showOnly(playView);
+    turnPill.textContent = 'Card ' + (s.turn || 0);
+    rolePill.textContent = isReader ? 'Reader' : (meSeat ? 'Guesser' : 'Watching');
+    rolePill.className = 'pill ' + (isReader ? 'role-reader' : 'role-guesser');
+
+    var guesser = players.filter(function (p) { return p.isGuesser; })[0];
+    var outcomeName = '';
+    if (s.outcome) {
+      outcomeName = (players.filter(function (p) { return p.id === s.outcome.seatId; })[0] || {}).name || '';
+    }
+    var st;
+    if (s.tvReader) st = 'The TV is reading this card.';
+    else if (s.revealed) st = s.outcome && s.outcome.kind === 'stump'
+      ? 'Stumped - ' + (outcomeName || 'Reader') + ' takes the point.'
+      : 'Point to ' + outcomeName + '.';
+    else if (guesser) st = guesser.name + ' is guessing' + (guesser.pips != null ? ' (' + guesser.pips + ' left)' : '') + '.';
+    else st = 'Everyone is out of guesses - Stump or Next card.';
+    $('playStatus').textContent = st;
+    $('playStatus').className = 'status' + (s.tvReader ? ' warn' : '');
+
+    /* card: an image puzzle or a text puzzle */
+    var c = s.card;
+    if (c) {
+      $('cardTitle').textContent = 'Card ' + (s.turn || 0);
+      if (c.kind === 'image' && c.image) {
+        $('puzzleImg').src = c.image; $('puzzleImg').hidden = false; $('puzzleText').hidden = true;
+      } else {
+        $('puzzleText').textContent = c.text || ''; $('puzzleText').hidden = false; $('puzzleImg').hidden = true;
+      }
+    }
+    /* Only the Reader phone is sent the answer before the reveal (the server decides that). */
+    var answer = c && c.answer ? c.answer : '';
+    var haveAnswer = !!answer && (isReader || s.revealed);
+    $('answerBox').textContent = haveAnswer ? answer : '';
+    $('answerBox').classList.toggle('hidden', !(haveAnswer && (answerShown || !isReader)));
+    $('toggleBtn').classList.toggle('hidden', !isReader);
+    $('toggleBtn').textContent = answerShown ? 'Hide answer' : 'Show answer';
+
+    /* buttons: only the Reader phone reads the card */
+    var canRead = isReader && !s.tvReader && !s.revealed;
+    $('readerBtns').classList.toggle('hidden', !isReader);
+    $('correctBtn').disabled = !canRead || !guesser;
+    $('wrongBtn').disabled = !canRead || !guesser;
+    $('stumpBtn').disabled = !canRead;
+    $('nextBtn').disabled = !(isReader && !s.tvReader);
+
+    /* guessers see a hint when the Reader seat is free for them to take */
+    var gb = $('guessBanner');
+    if (!isReader && me.canClaim) {
+      gb.classList.remove('hidden');
+      gb.textContent = 'The Reader phone is missing - tap here to take the Reader seat.';
+    } else gb.classList.add('hidden');
+
+    $('scores').innerHTML = renderScores(players, meSeat);
+  });
+
+  /* ---- actions ---- */
+  function act(ev) { socket.emit('dingbats:' + ev, {}); }
+  $('correctBtn').addEventListener('click', debounced('correct', function () { buzz(30); act('correct'); }));
+  $('wrongBtn').addEventListener('click', debounced('wrong', function () { buzz(30); act('wrong'); }));
+  $('stumpBtn').addEventListener('click', debounced('stump', function () { buzz(30); act('stump'); }));
+  $('nextBtn').addEventListener('click', debounced('next', function () { buzz(20); act('next-card'); }));
+  $('toggleBtn').addEventListener('click', function () {
+    answerShown = !answerShown;
+    $('toggleBtn').textContent = answerShown ? 'Hide answer' : 'Show answer';
+    $('answerBox').classList.toggle('hidden', !answerShown);
+  });
+
+  /* Pass-the-phone: a guest with no seat may take an empty Reader seat. */
+  $('guessBanner').addEventListener('click', function () {
+    if (lastState && lastState.me && lastState.me.canClaim) socket.emit('dingbats:claim', {});
+  });
+
+  /* Auto-rejoin on load when the code and name are already known. */
+  if (codeIn.value && nameIn.value) doJoin();
+  else showOnly(joinView);
+})();
+</script>
+</body>
+</html>
+

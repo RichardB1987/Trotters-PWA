@@ -1577,6 +1577,21 @@ try {
 }
 // ---- LOST FOR WORDS END ----
 
+// ---- DINGBATS BEGIN ----
+// Dingbats: rules live in lib/dingbats/engine.js (pure); lib/dingbats/socket.js is the thin Socket.IO
+// adapter. Purely additive: every event is prefixed `dingbats:`. If the card file is missing the
+// game is skipped and the rest of the server runs.
+try {
+  const dbCards = JSON.parse(require('fs').readFileSync(
+    require('path').join(__dirname, 'public', 'games', 'dingbats', 'dingbats-cards.json'), 'utf8'));
+  const db = require('./lib/dingbats/socket').makeDingbatsServer({ cards: dbCards });
+  io.on('connection', (socket) => db.attach(socket));
+  db.start();
+} catch (err) {
+  console.error('Dingbats disabled:', err.message);
+}
+// ---- DINGBATS END ----
+
 server.listen(PORT, () => {
   console.log(`Server running successfully at: http://localhost:${PORT}`);
 });
