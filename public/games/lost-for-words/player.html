@@ -251,7 +251,7 @@
   function countWords(text) {
     return (String(text).toLowerCase().match(WORD_RE) || []).filter(function (t) { return /[a-zÀ-ɏ]/.test(t); }).length;
   }
-  var MIN_WORDS = 3, MAX_ITEMS = 30;
+  var MIN_WORDS = 8, MAX_ITEMS = 30;       // MIN_WORDS is overwritten by the server's value on every state
 
   var toastTimer = null;
   function toast(msg) {
@@ -370,8 +370,8 @@
   function meterText(n) {
     if (n === 0) return ['Start typing - the weirder the better.', ''];
     if (n < MIN_WORDS) return [n + ' word' + (n === 1 ? '' : 's') + ' - you need at least ' + MIN_WORDS + '. Write a sentence!', ''];
-    if (n < 10) return [n + ' words - good start. Add a smell, a price or a name.', 'ok'];
-    if (n < 20) return [n + ' words - now we are talking!', 'ok'];
+    if (n < MIN_WORDS + 5) return [n + ' words - good start. Add a smell, a price or a name.', 'ok'];
+    if (n < 25) return [n + ' words - now we are talking!', 'ok'];
     return [n + ' words - gloriously detailed.', 'great'];
   }
   function refreshMeters() {
@@ -737,6 +737,7 @@
     sock.on('lfw:state', function (st) {
       if (!st.me) return;
       S.state = st; S.offset = st.serverNow - Date.now(); S.joining = false;
+      if (st.minResponseWords) MIN_WORDS = st.minResponseWords;
       route();
     });
     sock.on('lfw:notice', function (m) {

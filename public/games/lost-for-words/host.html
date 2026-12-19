@@ -211,8 +211,8 @@
   <div class="cutout ovcard tape" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
     <h2 id="rulesTitle">How to play</h2>
     <ol>
-      <li><b>Write.</b> Everyone answers two questions on their phone. Be specific, weird and dramatic - full sentences, not one word.</li>
-      <li><b>Get your words.</b> Every answer is chopped into a shared pile of words. You are dealt a random bank of them, plus the boring glue words (the, a, of...).</li>
+      <li><b>Write.</b> Everyone answers two questions on their phone. Be specific, weird and dramatic - full sentences of at least 8 words, not one word. <i>(In Preset words mode this step is skipped.)</i></li>
+      <li><b>Get your words.</b> Every answer is chopped into a shared pile of words and you are dealt a random bank of them, plus the boring glue words (the, a, of...). In Preset words mode you are dealt words from a built-in deck instead.</li>
       <li><b>Build.</b> A challenge appears. Build your best answer using only your words. Each of your words can be used once; glue words are unlimited.</li>
       <li><b>Vote.</b> Answers appear anonymously. Vote for your favourite (not your own!).</li>
       <li><b>Score.</b> 100 points per vote, plus 100 bonus for the top answer (ties share it). Most points after the last round wins.</li>
@@ -222,9 +222,9 @@
 </div>
 <div class="ov" id="exitOv" hidden>
   <div class="cutout ovcard tape" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
-    <h2 id="exitTitle">Leave this game?</h2>
-    <p class="sub" style="color:#4b4638">This ends the room for everyone and the scores are lost.</p>
-    <div class="row"><button class="btn" id="exitNo" type="button">Keep playing</button><button class="btn pink" id="exitYes" type="button">End game</button></div>
+    <h2 id="exitTitle">Restart or end this game?</h2>
+    <p class="sub" style="color:#4b4638"><b>Restart</b> goes back to the lobby with everyone still in the room (scores are cleared). <b>End game</b> closes the room for everyone.</p>
+    <div class="row"><button class="btn" id="exitNo" type="button">Keep playing</button><button class="btn" id="exitRestart" type="button">Restart (same players)</button><button class="btn pink" id="exitYes" type="button">End game</button></div>
   </div>
 </div>
 <div id="toast" class="toast" role="status" aria-live="assertive"></div>
@@ -333,6 +333,8 @@
 
   /* --- lobby --- */
   var SETTING_CHOICES = {
+    wordSource: { label: 'Where the words come from', values: ['players', 'preset'],
+      fmt: function (v) { return v === 'players' ? 'Players write them' : 'Preset words'; } },
     rounds: { label: 'Rounds', values: [2, 3, 5, 8], fmt: function (v) { return String(v); } },
     collectSecs: { label: 'Writing time', values: [60, 90, 120, 180], fmt: function (v) { return v + 's'; } },
     composeSecs: { label: 'Building time', values: [60, 90, 120, 180], fmt: function (v) { return v + 's'; } },
@@ -361,7 +363,7 @@
             var patch = {}; patch[key] = v; S.sock.emit('lfw:configure', patch);
           } }));
         });
-        settings.appendChild(h('div', { class: 'label', text: def.label }));
+        settings.appendChild(h('div', { class: 'label', 'data-for': key, text: def.label }));
         settings.appendChild(seg);
       });
 
@@ -401,8 +403,11 @@
       Object.keys(known).forEach(function (id) { known[id].remove(); });
       Array.prototype.forEach.call(document.querySelectorAll('#settings .seg'), function (seg) {
         var cur = st.settings[seg.getAttribute('data-key')];
-        Array.prototype.forEach.call(seg.children, function (b) { b.classList.toggle('on', Number(b.getAttribute('data-v')) === cur); });
+        Array.prototype.forEach.call(seg.children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === String(cur)); });
       });
+      // Preset words skip the writing phase, so its timer is irrelevant.
+      var preset = st.settings.wordSource === 'preset';
+      Array.prototype.forEach.call(document.querySelectorAll('#settings [data-for="collectSecs"], #settings .seg[data-key="collectSecs"]'), function (el) { el.hidden = preset; });
       var need = st.minPlayers - live;
       var btn = $('startBtn');
       btn.disabled = need > 0;
@@ -617,6 +622,10 @@
   });
   $('exitNo').addEventListener('click', function () { $('exitOv').hidden = true; });
   $('exitYes').addEventListener('click', leave);
+  $('exitRestart').addEventListener('click', function () {
+    $('exitOv').hidden = true;
+    if (S.sock) S.sock.emit('lfw:restart');
+  });
   $('rulesBtn').addEventListener('click', function () { $('rulesOv').hidden = false; $('rulesClose').focus(); });
   $('rulesClose').addEventListener('click', function () { $('rulesOv').hidden = true; });
   ['rulesOv', 'exitOv'].forEach(function (id) {

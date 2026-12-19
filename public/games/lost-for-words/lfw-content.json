@@ -7,11 +7,8 @@
         "Exaggerate. Then exaggerate the exaggeration."
     ],
     "prompts": [
-        { "text": "Describe your ideal Sunday.", "nudge": "Go beyond 'lie-in and a roast': what exactly are you eating, wearing, and who has turned up uninvited?" },
-        { "text": "What would you find in your dream house?", "nudge": "Secret rooms, ridiculous gadgets, pets with questionable names." },
         { "text": "Describe your worst holiday ever.", "nudge": "Disasters, smells, strangers, dodgy food - be gloriously specific." },
         { "text": "What would you do if you won the lottery tomorrow?", "nudge": "Spend it badly. Name the shops, the people you would bribe, the silly purchases." },
-        { "text": "Describe your dream dinner party.", "nudge": "Who is there, what is on the menu, and who ruins it?" },
         { "text": "Tell us about the worst date you have ever had (or can imagine).", "nudge": "Awkward details only: what they said, what they ordered, how it ended." },
         { "text": "Describe your perfect superhero outfit and power.", "nudge": "Colours, materials, embarrassing side effects." },
         { "text": "What does your local pub look like on a Friday night?", "nudge": "The regulars, the smells, the sticky floor, the karaoke disaster." },
@@ -24,13 +21,50 @@
         { "text": "Describe a day in the life of your pet (or a pet you wish you had).", "nudge": "Their secret plans, their grudges, their snacks." },
         { "text": "Explain what is wrong with the modern world.", "nudge": "Rant like nobody is listening. Tiny annoyances are the funniest." },
         { "text": "Describe your dream job, however ridiculous.", "nudge": "Job title, perks, the uniform, the terrible colleague." },
-        { "text": "Describe the best meal you have ever eaten.", "nudge": "Make our mouths water. Textures, sauces, what you did afterwards." },
         { "text": "What would your autobiography be like?", "nudge": "Chapter titles, scandalous chapters, the dramatic cover photo." },
         { "text": "Describe the funniest thing you have seen on public transport.", "nudge": "Who, what, where, and how loudly did everyone pretend not to look?" },
         { "text": "Describe a very suspicious stranger you once met.", "nudge": "What were they wearing, carrying, and whispering?" },
         { "text": "Design a haunted house. What lurks inside?", "nudge": "Ghosts with hobbies, cursed furniture, a spooky smell." },
         { "text": "Describe your wedding (real, dream or disastrous).", "nudge": "Venue, music, dress code, the relative who ruins everything." },
-        { "text": "What happens in the secret back room of a garden centre?", "nudge": "Don't hold back. Gnomes know things." }
+        { "text": "What happens in the secret back room of a garden centre?", "nudge": "Don't hold back. Gnomes know things." },
+        { "text": "Tell someone you've clogged their toilet during a party.", "nudge": "Who is it, what did you use, and how loud is the music while you confess?" },
+        { "text": "Explain why you were fired.", "nudge": "Be specific: what you did, who saw it, and what was left on the boss's desk." },
+        { "text": "Ask a child in the airplane seat behind you to stop kicking.", "nudge": "Politely at first. Then not. Mention snacks, threats and the turbulence." },
+        { "text": "Explain to a child how giving birth works.", "nudge": "Keep a straight face. Use cheese, a baker's oven and at least one lie." },
+        { "text": "Send a text to a loved one telling them you've been trampled by a donkey.", "nudge": "Where were you, why was there a donkey, and what do you need from the shops?" },
+        { "text": "What happens when we die?", "nudge": "Heaven, a pub, an admin office, a queue. Be wildly confident." },
+        { "text": "Tell your neighbour that, regretfully, you have run over their cat.", "nudge": "Choose your words carefully. Offer a casserole. Do not offer the casserole." },
+        { "text": "Break up with someone in a text message.", "nudge": "Emojis, excuses, a terrible reason and a very bad final line." },
+        { "text": "What's that horrible smell?", "nudge": "Where is it coming from, how long has it been there, and who is blaming who?" },
+        { "text": "Explain puberty to a classroom of teenagers.", "nudge": "Awkward diagrams, unhelpful metaphors and a nervous cough." },
+        { "text": "Give a wedding speech to the newlyweds, one of whom you don't like.", "nudge": "Compliments that are actually insults. Mention an old scandal." },
+        { "text": "Write the speech you plan to give at your retirement party.", "nudge": "Settle old scores, thank the wrong people and reveal what you really took from the stationery cupboard." },
+        { "text": "Write a recall notice for a batch of baby toys that spontaneously combust.", "nudge": "Official, calm and deeply alarming. Include the affected colours." },
+        { "text": "Write the description for a Netflix-exclusive romcom.", "nudge": "Two leads, one ridiculous misunderstanding and a dog who steals the show." },
+        { "text": "Describe the weirdest dream you've ever had.", "nudge": "Who turned up, what were they wearing, and why was it in your old school?" },
+        { "text": "Break the news to your boss that you have accidentally set the office on fire.", "nudge": "Stay calm. Offer solutions. Mention the printer and the smell of toast." },
+        { "text": "Explain to a police officer why you are covered in glitter at 3am.", "nudge": "Your story should have a wedding, a goat and absolutely no sense." },
+        { "text": "Apologise to a stranger for eating their sandwich from the office fridge.", "nudge": "Name the filling, blame someone else and promise to replace it with something worse." },
+        { "text": "Convince your mum that the dent in her car was already there.", "nudge": "Invent witnesses, a rogue trolley and an unlikely hailstorm." },
+        { "text": "Give a eulogy for a goldfish who died in suspicious circumstances.", "nudge": "Mention his hobbies, his enemies and who was last seen near the tank." },
+        { "text": "Explain to an alien what a pub is.", "nudge": "Sticky floors, rounds, pork scratchings and why everyone shouts at the telly." },
+        { "text": "Write the voicemail you leave after accidentally butt-dialling your ex.", "nudge": "Cover up the noises. Say something deeply unconvincing." },
+        { "text": "Describe what your pet really thinks of you.", "nudge": "Brutal honesty: your habits, your snacks, your terrible singing." },
+        { "text": "Tell the vicar why you are late for your own wedding.", "nudge": "A fairly good reason, a very bad reason and one thing you cannot mention." },
+        { "text": "Warn the neighbours about the thing you have been keeping in the shed.", "nudge": "What is it, what does it eat, and why can they hear it at night?" },
+        { "text": "Explain to a toddler why we cannot keep the stray badger.", "nudge": "Gentle, patient and a bit desperate. Mention the carpet." },
+        { "text": "Complain to the manager about the haunted hotel room.", "nudge": "The noises, the cold spots, the ghost who keeps using your towel." },
+        { "text": "Describe the worst thing you could find in your Christmas pudding.", "nudge": "Gross, surprising or a little bit illegal." },
+        { "text": "Give a motivational speech to a team of exhausted pigeons.", "nudge": "Big energy, bad metaphors and a rousing line about bread." },
+        { "text": "Explain how you really got that mystery bruise.", "nudge": "The truth is much sillier than the lie you have been telling everyone." },
+        { "text": "Reassure a nervous passenger that the pilot is definitely sober.", "nudge": "Every reassurance makes it worse. Mention the wobbling." },
+        { "text": "Write a ransom note for a stolen garden gnome.", "nudge": "Demands, deadlines and a very strange list of snacks." },
+        { "text": "Describe the smell of your worst ex's flat.", "nudge": "Be specific. Candles, socks, mystery pans and something with a lid." },
+        { "text": "Explain to the school why your child has a crocodile in their bag.", "nudge": "Calm and reasonable. Do not mention how many teeth it has." },
+        { "text": "Describe an awkward family Christmas dinner from the turkey's point of view.", "nudge": "What the turkey overhears, who is crying and who is carving." },
+        { "text": "Tell your date you have been secretly married the whole time.", "nudge": "Casual start, long pause and a deeply questionable reason." },
+        { "text": "Write the minutes of the secret meeting at the village fete committee.", "nudge": "Petty rivalries, a jam scandal and one very suspicious vote." },
+        { "text": "Describe your first day in prison as a guide for newcomers.", "nudge": "Rules, rations, rumours and a surprisingly good book club." }
     ],
     "challenges": [
         { "text": "Write an inscription for your gravestone." },
@@ -63,5 +97,44 @@
         { "text": "Write a misleading headline for the local newspaper." },
         { "text": "Name the worst reality TV show ever." },
         { "text": "Write a Tinder opener that will never work." }
-    ]
+    ],
+    "presetWords": {
+        "noun": [
+            "goblin", "casserole", "lighthouse", "pigeon", "dentist", "hamster", "moustache", "bagpipe",
+            "volcano", "lasagne", "sausage", "wizard", "trombone", "kettle", "biscuit", "landlord",
+            "wardrobe", "cucumber", "submarine", "trampoline", "pensioner", "ferret", "accordion",
+            "kebab", "disco", "vicar", "toaster", "llama", "jacuzzi", "pancake", "crumpet", "dragon",
+            "plumber", "umbrella", "sandwich", "unicorn", "bishop", "monkey", "pirate", "haddock",
+            "cabbage", "hippo", "mattress", "ghost", "toupee", "sofa", "pickle", "donkey", "parrot",
+            "nephew", "duvet", "lobster", "banjo", "wasp", "trousers", "cheese", "slipper", "tombola",
+            "cousin", "pasty", "bouncer", "wheelbarrow", "gravy", "sock", "yoghurt", "chandelier",
+            "mermaid", "tractor", "crouton", "walrus", "bin", "taxi", "chimney", "custard", "hedgehog",
+            "marmalade", "bathtub", "cowboy", "tuba", "spatula", "robot", "fortune", "trifle", "ninja",
+            "wig", "sheep", "mop", "yeti", "garage", "aunt", "conga", "stilton", "wombat", "plank",
+            "dinosaur", "scarecrow", "raccoon", "hotdog", "saxophone", "pantomime", "anchor", "burglar",
+            "jelly", "kazoo", "teapot", "nostril", "gnome", "crisps", "oven", "teacher", "cobbler",
+            "meerkat", "tattoo", "bagel", "gladiator", "pudding", "hat"
+        ],
+        "verb": [
+            "wobble", "kiss", "juggle", "steal", "whisper", "marry", "bake", "scream", "tickle",
+            "yodel", "squash", "lick", "sneeze", "waddle", "smuggle", "pretend", "explode", "sulk",
+            "gargle", "hiccup", "snore", "moan", "kidnap", "polish", "dance", "panic", "evict",
+            "bounce", "nibble", "mumble", "stomp", "lurk", "tango", "burp", "slither", "conquer",
+            "tiptoe", "haunt", "order", "grumble", "sprint", "hoard", "marinate", "wrestle", "gossip",
+            "dribble", "flirt", "chase", "scrub", "confess"
+        ],
+        "adj": [
+            "unhinged", "feral", "empty", "suspicious", "sticky", "damp", "enormous", "soggy", "fluffy",
+            "miserable", "glittery", "rancid", "majestic", "tiny", "greasy", "haunted", "ridiculous",
+            "smug", "lukewarm", "wonky", "bearded", "naked", "crispy", "dodgy", "moist", "furious",
+            "grubby", "nervous", "scandalous", "itchy", "rusty", "radioactive", "posh", "tipsy",
+            "forbidden", "slippery", "sinister", "dreadful", "cheeky", "juicy", "spooky", "pompous",
+            "squeaky", "wet", "vintage", "cursed", "delicious", "wicked"
+        ],
+        "odd": [
+            "bonkers", "kerfuffle", "shenanigans", "malarkey", "hullabaloo", "gobbledygook",
+            "flibbertigibbet", "bamboozle", "skedaddle", "cattywampus", "nincompoop", "ballyhoo",
+            "thingamajig", "whatchamacallit", "razzmatazz", "discombobulated", "brouhaha", "rigmarole"
+        ]
+    }
 }
