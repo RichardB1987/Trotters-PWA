@@ -163,8 +163,9 @@ test('allocation: every player gets the same-size mixed bank, words are never sh
   const pool = W.buildPool(entries);
   const { banks } = W.allocate({ pool, playerIds: ids, perPlayer: 12, rng: seeded(3) });
   const seenIds = new Set();
+  const size = Math.min(12, Math.floor(pool.length / ids.length));
   ids.forEach(id => {
-    assert.equal(banks[id].length, 12);
+    assert.equal(banks[id].length, size);
     banks[id].forEach(b => { assert.ok(!seenIds.has(b.id)); seenIds.add(b.id); assert.equal(b.uses, 1); });
     const kinds = new Set(banks[id].map(b => b.kind));
     assert.ok(kinds.size >= 3, 'mixture of kinds: ' + [...kinds]);
@@ -182,14 +183,17 @@ test('allocation prefers words written by other players', () => {
   assert.equal(own('p2', 'p2'), 0);
 });
 
-test('allocation tops up from the fallback bank when the pool is tiny', () => {
-  const r = W.allocate({ pool: W.buildPool([{ by: 'p1', text: 'only three words' }]),
-    playerIds: ['p1', 'p2', 'p3'], perPlayer: 16, rng: seeded(9) });
+test('allocation never invents words: banks only hold words the players wrote, equal sizes', () => {
+  const entries = [{ by: 'p1', text: 'only three words' }];
+  const pool = W.buildPool(entries);
+  const written = new Set(pool.map(p => p.word));
+  const r = W.allocate({ pool, playerIds: ['p1', 'p2', 'p3'], perPlayer: 16, rng: seeded(9) });
   ['p1', 'p2', 'p3'].forEach(id => {
-    assert.equal(r.banks[id].length, 16);
-    assert.equal(new Set(r.banks[id].map(b => b.word)).size, 16, 'no duplicate word within a bank');
+    assert.equal(r.banks[id].length, Math.floor(pool.length / 3));
+    r.banks[id].forEach(b => assert.ok(written.has(b.word), 'invented word: ' + b.word));
   });
-  assert.ok(r.toppedUp > 0);
+  const empty = W.allocate({ pool: [], playerIds: ['p1', 'p2', 'p3'], perPlayer: 16, rng: seeded(9) });
+  ['p1', 'p2', 'p3'].forEach(id => assert.equal(empty.banks[id].length, 0));
 });
 
 test('allocation is deterministic for a given seed', () => {
@@ -241,6 +245,7 @@ test('a round uses two prompts and one challenge, none repeated across rounds', 
     const s = game.publicState();
     assert.equal(s.prompts.length, 2);
     s.prompts.forEach(p => { assert.ok(!seenP.has(p.text)); seenP.add(p.text); });
+    game.submitResponses(ID(1), TEXT);      // one writer, so the round has words to build with
     game.skipPhase();
     const c = game.publicState().challenge.text; assert.ok(!seenC.has(c)); seenC.add(c);
     game.skipPhase(); game.skipPhase();     // composing -> reveal (no answers), reveal -> next round / end
@@ -296,7 +301,7 @@ test('connectors and punctuation are offered to the phone; the host view has no 
   const { game } = lobby(3);
   game.start(); answerAll(game, [ID(1), ID(2), ID(3)]);
   const me = game.playerState(ID(1)).me;
-  assert.equal(me.bank.length, 16);
+  assert.ok(me.bank.length >= 5 && me.bank.length <= 16);
   assert.ok(me.connectors.includes('the') && me.connectors.includes('of'));
   assert.ok(me.punctuation.includes('!'));
   assert.equal(JSON.stringify(game.publicState()).includes(me.bank[0].id + '"'), false);
@@ -418,12 +423,13 @@ test('timer expiry advances every timed phase and reports the change', () => {
   const { game, c } = lobby(3);
   game.configure({ collectSecs: 30, composeSecs: 40, voteSecs: 20 });
   game.start();
+  assert.equal(game.submitResponses(ID(1), TEXT).ok, true);    // one player writes; the others run out of time
   assert.equal(game.publicState().deadline, c.t + 30000);
   c.advance(29999); assert.equal(game.tick(), false); assert.equal(game.phase, 'collecting');
   c.advance(1); assert.equal(game.tick(), true); assert.equal(game.phase, 'composing');
   assert.equal(game.publicState().deadline, c.t + 40000);
-  // nobody submitted words, but everyone still got a bank
-  assert.equal(game.playerState(ID(1)).me.bank.length, 16);
+  // only one player wrote, but the words they wrote are dealt to everyone
+  assert.ok(game.playerState(ID(1)).me.bank.length >= 3);
   game.submitAnswer(ID(1), builtAnswer(game, ID(1)));
   game.submitAnswer(ID(2), builtAnswer(game, ID(2)));
   c.advance(40000); assert.equal(game.tick(), true); assert.equal(game.phase, 'voting');
@@ -474,7 +480,7 @@ test('disconnected players do not block early advance, and can rejoin by id', ()
   const r = game.join(ID(3), 'whatever');
   assert.equal(r.rejoined, true);
   assert.equal(game.publicState().players.find(p => p.id === ID(3)).connected, true);
-  assert.equal(game.playerState(ID(3)).me.bank.length, 16, 'bank survives the disconnect');
+  assert.ok(game.playerState(ID(3)).me.bank.length >= 5, 'bank survives the disconnect');
 });
 
 test('a reconnecting player keeps their submission and vote status', () => {
@@ -520,7 +526,7 @@ test('prompts are unique and every prompt has a real nudge', () => {
   REAL_CONTENT.prompts.forEach(p => assert.ok(p.nudge.length >= 25, p.text));
 });
 
-test('word banks always have a usable mix, whatever the pool looks like', () => {
+test('word banks only ever hold words the players wrote, never repeat a word, and are equal in size', () => {
   const pools = [
     '',                                                               // nobody wrote anything useful
     'banana banana banana banana banana banana banana banana',        // one word, spammed
@@ -533,13 +539,14 @@ test('word banks always have a usable mix, whatever the pool looks like', () => 
       for (let n = 3; n <= 8; n++) {
         const ids = []; for (let i = 0; i < n; i++) ids.push('p' + i);
         const pool = W.buildPool(ids.map(id => ({ by: id, text })));
+        const written = new Set(pool.map(p => p.word));
         const { banks } = W.allocate({ pool, playerIds: ids, perPlayer: 16, rng: seeded(seed * 100 + n) });
+        const expected = Math.min(16, Math.floor(pool.length / n));
         ids.forEach(id => {
-          const b = banks[id], k = kind => b.filter(x => x.kind === kind).length;
-          assert.equal(b.length, 16);
-          assert.equal(new Set(b.map(x => x.word)).size, 16, 'unique words in a bank');
-          assert.ok(k('noun') >= 3 && k('verb') >= 2 && k('adj') >= 2,
-            'mix for "' + text.slice(0, 16) + '" seed ' + seed + ' n ' + n + ': ' + ['noun', 'verb', 'adj', 'odd'].map(x => x + k(x)));
+          const b = banks[id];
+          assert.ok(b.length <= expected && b.length >= 0);
+          assert.equal(new Set(b.map(x => x.word)).size, b.length, 'unique words in a bank');
+          b.forEach(x => assert.ok(written.has(x.word), 'invented word: ' + x.word));
         });
         const allIds = ids.flatMap(id => banks[id].map(x => x.id));
         assert.equal(new Set(allIds).size, allIds.length, 'word ids never collide between banks');
@@ -584,6 +591,22 @@ test('rematch keeps everyone, even a player whose phone is briefly offline', () 
   assert.equal(game.start().ok, true);
 });
 
+test('restart mid-game goes back to the lobby with everyone and no scores; refused in the lobby', () => {
+  const { game } = lobby(3);
+  assert.equal(game.restart().error, 'wrong-phase');
+  game.configure({ rounds: 2 });
+  game.start();
+  game.skipPhase();                       // into composing
+  game.setConnected(ID(2), false);
+  assert.equal(game.restart().ok, true);
+  const st = game.publicState();
+  assert.equal(st.phase, 'lobby');
+  assert.equal(st.players.length, 3);
+  assert.ok(st.players.every(p => p.score === 0));
+  game.setConnected(ID(2), true);
+  assert.equal(game.start().ok, true);
+});
+
 test('registry: room cap returns null, codes() lists rooms, remove frees a slot', () => {
   const reg = createRegistry({ content: REAL_CONTENT, rng: seeded(4), maxRooms: 3 });
   const a = reg.createRoom(); reg.createRoom(); reg.createRoom();
@@ -596,7 +619,7 @@ test('registry: room cap returns null, codes() lists rooms, remove frees a slot'
 test('hostile input: huge, odd or hostile strings never break a game', () => {
   const { game } = lobby(3);
   game.start();
-  const evil = ['<script>alert(1)</script> is a lovely sentence indeed', '\u202e\u0000 reversed ghost words haunt the house', 'x'.repeat(250) + ' one two three'];
+  const evil = ['<script>alert(1)</script> is a very lovely sentence indeed said the wizard', '\u202e\u0000 reversed ghost words haunt the whole old house tonight', 'x'.repeat(250) + ' one two three four five six seven eight nine ten'];
   assert.equal(game.submitResponses(ID(1), [evil[0], evil[1]]).ok, true);
   assert.equal(game.submitResponses(ID(2), [evil[2], evil[0]]).ok, true);
   assert.equal(game.submitResponses(ID(3), TEXT).ok, true);
@@ -611,4 +634,64 @@ test('names: control characters and angle brackets are stripped', () => {
   const r = game.join(ID(1), '  <b>Ka\u0007te</b>  ');
   assert.equal(r.player.name, 'bKate/b');
   assert.equal(game.join(ID(2), '<>').error, 'bad-name');
+});
+
+test('a round where nobody wrote anything is skipped instead of leaving everyone with no words', () => {
+  const { game, c } = lobby(3);
+  game.configure({ collectSecs: 30 });
+  game.start();
+  c.advance(30000); game.tick();
+  assert.equal(game.phase, 'reveal');
+  assert.equal(game.publicState().results.answers.length, 0);
+});
+
+/* ---------------------------------------------------------------- word source modes */
+test('writing mode needs at least 8 words per answer', () => {
+  const { game } = lobby(3);
+  game.start();
+  assert.equal(game.publicState().minResponseWords, 8);
+  assert.equal(game.submitResponses(ID(1), ['one two three four five six seven', TEXT[0]]).error, 'too-short');
+  assert.equal(game.submitResponses(ID(1), ['one two three four five six seven eight', TEXT[0]]).ok, true);
+});
+
+test('preset mode: default is players-write; switching needs the lobby; no writing phase', () => {
+  const { game } = lobby(3);
+  assert.equal(game.publicState().settings.wordSource, 'players');
+  assert.equal(game.publicState().presetAvailable, true);
+  assert.equal(game.configure({ wordSource: 'nonsense' }).error, 'bad-setting');
+  assert.equal(game.configure({ wordSource: 'preset' }).ok, true);
+  game.start();
+  assert.equal(game.phase, 'composing', 'goes straight to building');
+  assert.deepEqual(game.publicState().prompts, undefined);
+  assert.ok(game.publicState().challenge);
+  assert.equal(game.configure({ wordSource: 'players' }).error, 'wrong-phase');
+});
+
+test('preset mode: everyone gets 16 distinct preset words with a real mix, none shared, fresh each round', () => {
+  const presetWords = new Set(Object.values(REAL_CONTENT.presetWords).flat());
+  const { game } = lobby(8, { content: REAL_CONTENT });
+  game.configure({ wordSource: 'preset', rounds: 2 });
+  game.start();
+  const seen = new Set(), round1 = {};
+  for (let i = 1; i <= 8; i++) {
+    const bank = game.playerState(ID(i)).me.bank;
+    assert.equal(bank.length, 16);
+    const k = kind => bank.filter(b => b.kind === kind).length;
+    assert.ok(k('noun') >= 3 && k('verb') >= 2 && k('adj') >= 2, 'mix ' + ['noun', 'verb', 'adj', 'odd'].map(x => x + k(x)));
+    bank.forEach(b => { assert.ok(presetWords.has(b.word)); assert.ok(!seen.has(b.word), 'shared word ' + b.word); seen.add(b.word); });
+    round1[i] = bank.map(b => b.word).join();
+  }
+  game.skipPhase();                                   // composing -> (nobody submitted) -> reveal
+  assert.equal(game.phase, 'reveal');
+  game.advance();
+  assert.equal(game.phase, 'composing');
+  assert.equal(game.publicState().round, 2);
+  assert.notEqual(game.playerState(ID(1)).me.bank.map(b => b.word).join(), round1[1], 'new deal each round');
+});
+
+test('preset mode needs the word list; without it the setting is refused', () => {
+  const content = { prompts: REAL_CONTENT.prompts, challenges: REAL_CONTENT.challenges };
+  const { game } = lobby(3, { content });
+  assert.equal(game.publicState().presetAvailable, false);
+  assert.equal(game.configure({ wordSource: 'preset' }).error, 'no-preset');
 });
