@@ -116,6 +116,25 @@
   .ovcard h2 { margin: 0; font-family: 'Arial Black', Impact, sans-serif; text-transform: uppercase; font-size: 1.7rem; }
   .ovcard p { margin: 0; font-weight: 700; font-size: 1.05rem; }
   .ovbtns { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+
+  /* Rules sheet: one dismissible modal for the lobby and the host screen, with Overview / Play /
+     Challenge tabs. It is a full-screen overlay (the .ov backdrop), so a tap behind it can never
+     reach a card or a score button; the card itself scrolls if the rules run long. */
+  .ovcard.rules-card { max-width: 720px; max-height: calc(100dvh - 32px); position: relative; }
+  .rules-x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 3px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); font: inherit; font-weight: 900; font-size: 1.3rem; line-height: 1; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+  .rules-card h2 { padding-right: 50px; }
+  .rules-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .rules-tabs button { font: inherit; font-weight: 900; border: 3px solid var(--ink); border-radius: 999px; background: #fff; padding: 8px 16px; cursor: pointer; text-transform: uppercase; letter-spacing: .04em; box-shadow: 3px 3px 0 var(--ink); }
+  .rules-tabs button.on { background: var(--amber); }
+  .rules-body { overflow: auto; max-height: min(60dvh, 560px); display: flex; flex-direction: column; gap: 10px; padding-right: 4px; overscroll-behavior: contain; }
+  .rules-sec { border: 3px solid var(--ink); border-radius: 12px; background: #fdfdfd; padding: 10px 12px; }
+  .rules-sec h3 { margin: 0 0 6px; font-size: 1rem; text-transform: uppercase; letter-spacing: .05em; }
+  .rules-sec ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+  .rules-sec li { font-weight: 700; font-size: 1rem; line-height: 1.4; }
+  .rules-sec li strong { font-weight: 900; }
+  /* Compact single-line caption (was a multi-line box) so the Players / right-hand cards do not
+     stretch and scroll. The full player-order wording lives in the Rules sheet (Overview / Play). */
+  .lobbynote { margin: 0; font-size: .85rem; font-weight: 800; line-height: 1.25; color: #4a4a4a; }
 </style>
 </head>
 <body>
@@ -126,6 +145,7 @@
     <div class="tab">Dingbats</div>
     <div class="connline" id="connLine">Connecting...</div>
     <div class="spacer"></div>
+    <button class="pill mini" id="rulesBtn" type="button">Rules</button>
     <button class="pill mini" id="soundBtn" type="button">Sound: On</button>
     <button class="pill mini" id="reclaimBtn" type="button" disabled>Reclaim Reader</button>
     <button class="pill mini" id="undoBtn" type="button" disabled>Undo last</button>
@@ -160,6 +180,7 @@
           <input id="seatName" maxlength="16" placeholder="Add a name (pass the phone)">
           <button class="pill mini" id="seatAdd" type="button">Add</button>
         </div>
+        <p class="lobbynote">Order = Reader/Host then turns (e.g. Richard first, Kate second).</p>
         <div class="chips" id="seatChips"></div>
         <div class="foot" id="lobbyFoot">Players scan the code on their phone, or add a name here.</div>
       </div>
@@ -214,6 +235,50 @@
     <div class="ovbtns">
       <button class="pill mini" id="resetCancel" type="button">Cancel</button>
       <button class="ctrl wrong" id="resetGo" type="button">Reset to lobby</button>
+    </div>
+  </div>
+</div>
+
+<div id="rulesOv" class="ov hidden" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+  <div class="ovcard rules-card">
+    <button class="rules-x" id="rulesCloseX" type="button" aria-label="Close rules">&times;</button>
+    <h2 id="rulesTitle">Dingbats rules</h2>
+    <div class="rules-tabs" id="rulesTabs">
+      <button type="button" data-tab="overview">Overview</button>
+      <button type="button" data-tab="play">Play Mode</button>
+      <button type="button" data-tab="challenge">Challenge Mode</button>
+    </div>
+    <div class="rules-body">
+      <section class="rules-sec hidden" id="rulesSecOverview">
+        <h3>Overview</h3>
+        <ul>
+          <li><strong>Host &amp; order:</strong> The first name entered in the lobby (or whoever is closest to the host screen) acts as Host; entry order sets the play rotation.</li>
+          <li><strong>Target scores:</strong> First to 5, 10, or 15 points.</li>
+          <li><strong>Winning:</strong> A lone leader at or above the target wins immediately. If two or more players are tied at or above the target, Sudden Death triggers&mdash;cards stay hidden behind Show Card, Skip / Pass burns the card while staying in Sudden Death, and the next +1 that puts a tied player ahead wins.</li>
+          <li><strong>Mistakes:</strong> Undo last reverses the last point, Sudden Death state, or win transition.</li>
+        </ul>
+      </section>
+      <section class="rules-sec hidden" id="rulesSecPlay">
+        <h3>Play Mode</h3>
+        <ul>
+          <li><strong>How it works:</strong> Phones show the clue/answer view, with the answer hidden by default on the first card and every new card until the Reader taps to reveal it.</li>
+          <li><strong>Turn flow:</strong> Rotate who reads and who guesses in lobby order, then advance with Next card.</li>
+          <li><strong>Stumper / Reader point:</strong> If no one guesses correctly after going around the players in order, the Reader gets the point.</li>
+        </ul>
+      </section>
+      <section class="rules-sec hidden" id="rulesSecChallenge">
+        <h3>Challenge Mode</h3>
+        <ul>
+          <li><strong>How it works:</strong> Built for TV/big-screen play. Cards start behind the blue ARE YOU READY? curtain on the host screen, and phones show the matching Hidden - waiting for Show Card curtain with no answer leak.</li>
+          <li><strong>Reveal &amp; pacing:</strong> Tapping Show Card disables the button and reveals after a 1.8s delay so the host can pull their hand back.</li>
+          <li><strong>Shout-out &amp; Challenge:</strong> The first player to shout an answer claims the shot at the point. The quickest rival to shout "Challenge!" takes the single challenge slot and gives their alternative answer (no penalty if it misses). The Reader (person with the phone) checks the card to adjudicate.</li>
+          <li><strong>Scoring &amp; advancing:</strong> Award +1 on the host screen to whoever got it (or leave it if nobody did). The bottom button shows Skip / Pass before a point is scored on that card (burning the deck with no turn rotation) and switches to Next Card once a +1 is awarded.</li>
+          <li><strong>Optional table fallback:</strong> If shouting gets too close to call, use a designated slap zone in the centre of the table&mdash;first hand down gets to answer.</li>
+        </ul>
+      </section>
+    </div>
+    <div class="ovbtns">
+      <button class="ctrl correct" id="rulesCloseBtn" type="button">Got it!</button>
     </div>
   </div>
 </div>
@@ -662,6 +727,31 @@
   $('resetGo').addEventListener('click', function () { clearRevealTimer(); closeReset(); socket.emit('dingbats:reset', {}); });
   $('resetOv').addEventListener('click', function (e) { if (e.target === $('resetOv')) closeReset(); });
 
+  /* Rules sheet: one modal serves the lobby and the host screen. It opens on the tab for the mode
+     currently selected (Challenge in Challenge mode, Play in Play mode); Overview and the other
+     mode are one tap away. The full-screen .ov backdrop blocks any card / score tap behind it. */
+  var RULES_TABS = ['overview', 'play', 'challenge'];
+  var rulesTab = 'play';
+  function setRulesTab(tab) {
+    rulesTab = RULES_TABS.indexOf(tab) >= 0 ? tab : 'play';
+    $('rulesTabs').querySelectorAll('button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-tab') === rulesTab);
+    });
+    $('rulesSecOverview').classList.toggle('hidden', rulesTab !== 'overview');
+    $('rulesSecPlay').classList.toggle('hidden', rulesTab !== 'play');
+    $('rulesSecChallenge').classList.toggle('hidden', rulesTab !== 'challenge');
+  }
+  function openRules() { setRulesTab(currentMode(state)); $('rulesOv').classList.remove('hidden'); }
+  function closeRules() { $('rulesOv').classList.add('hidden'); }
+  $('rulesBtn').addEventListener('click', openRules);
+  $('rulesCloseX').addEventListener('click', closeRules);
+  $('rulesCloseBtn').addEventListener('click', closeRules);
+  $('rulesOv').addEventListener('click', function (e) { if (e.target === $('rulesOv')) closeRules(); });
+  $('rulesTabs').addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-tab]') : null;
+    if (b) setRulesTab(b.getAttribute('data-tab'));
+  });
+
   $('hubBtn').addEventListener('click', function () {
     socket.emit('dingbats:close', {});
     location.href = '../../game-hub.html';
@@ -676,7 +766,7 @@
   $('overEnd').addEventListener('click', function () { socket.emit('dingbats:close', {}); location.href = '../../game-hub.html'; });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeReset();
+    if (e.key === 'Escape') { closeRules(); closeReset(); }
   });
 
   /* Remember the Wi-Fi address on a laptop opened via localhost. */
