@@ -3394,5 +3394,581 @@
         "gibberish": "Neigh verse sane heifer",
         "answer": "Never say never",
         "hint": "Never rule anything out"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "fair if i'd hook hound",
+        "answer": "Verified account",
+        "hint": "The blue tick some social profiles carry"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "kin chaw noon",
+        "answer": "Kim Jong-un",
+        "hint": "Supreme leader of North Korea"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "rope herd mule lore",
+        "answer": "Robert Mueller",
+        "hint": "The investigator who probed Russian meddling in US polls"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "press hid hender ump",
+        "answer": "President Trump",
+        "hint": "The man who ran the White House from 2017 to 2021"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "key bit won hunt rid",
+        "answer": "Keep it 100",
+        "hint": "Stay completely honest and genuine"
+    },
+    {
+        "category": "Kids",
+        "gibberish": "vector hero yell",
+        "answer": "Victory Royale",
+        "hint": "The win screen at the end of a Fortnite match"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "tethers diss rail",
+        "answer": "The thirst is real",
+        "hint": "Playful remark that someone is very keen for attention"
+    },
+    {
+        "category": "Brands & Shops",
+        "gibberish": "pig bull herb rant",
+        "answer": "Big Baller Brand",
+        "hint": "A boastful sporting dad's footwear line"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "mocks suck curb berk",
+        "answer": "Mark Zuckerberg",
+        "hint": "Facebook's hoodie-wearing co-founder"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "for tea your all diversion",
+        "answer": "40-Year-Old Virgin",
+        "hint": "Film title about a man who never dated"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "hids nod hue wets may",
+        "answer": "It's not you, it's me",
+        "hint": "Classic break-up line that softens the blow"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "ellen mayo",
+        "answer": "LMAO",
+        "hint": "Text shorthand for falling about laughing"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "coal brook off he",
+        "answer": "Cold brew coffee",
+        "hint": "Slow-steeped iced drink from a cafe"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "furry wife eye",
+        "answer": "Free WiFi",
+        "hint": "Complimentary internet you ask for a code to use"
+    },
+    {
+        "category": "Brands & Shops",
+        "gibberish": "shoals hike hole",
+        "answer": "SoulCycle",
+        "hint": "Trendy indoor spin-studio chain"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "him pea cum mint",
+        "answer": "Impeachment",
+        "hint": "The process that can remove a president from office"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "hints stuck ramp gap shin",
+        "answer": "Instagram caption",
+        "hint": "The bit of text under a photo post"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "star mead annuals",
+        "answer": "Stormy Daniels",
+        "hint": "Adult-film star linked to a US president"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "Jim tam lawn tree",
+        "answer": "Gym, tan, laundry",
+        "hint": "The Jersey Shore cast's daily routine"
+    },
+    {
+        "category": "Brands & Shops",
+        "gibberish": "fifed holler food lawn",
+        "answer": "5 dollar footlong",
+        "hint": "Subway's cheap long sandwich deal"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "sad hurt ace surf forth a voice",
+        "answer": "Saturdays are for the boys",
+        "hint": "Meme phrase about mates owning weekends"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "per rake tee inner ned",
+        "answer": "Break the internet",
+        "hint": "Go so viral that sites crash"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "hatch meows hide hobo dad",
+        "answer": "Cash me ousside, how bow dat",
+        "hint": "Dr. Phil guest's mangled viral catchphrase"
+    },
+    {
+        "category": "Songs",
+        "gibberish": "mayan knock honda toned",
+        "answer": "My anaconda don't",
+        "hint": "Nicki Minaj lyric where a snake name means a curvy figure"
+    },
+    {
+        "category": "Brands & Shops",
+        "gibberish": "pars duels boards",
+        "answer": "Barstool Sports",
+        "hint": "US media company with a rowdy fanbase"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "check hen nan due awfuls",
+        "answer": "Chicken and waffles",
+        "hint": "American soul-food combo of two breakfast staples"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "nun she ammo",
+        "answer": "Non-GMO",
+        "hint": "Food label promising no lab-altered genes"
+    },
+    {
+        "category": "Kids",
+        "gibberish": "fish hits bin hers",
+        "answer": "Fidget spinners",
+        "hint": "Whirling gadget that took over playgrounds"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "bore dare well",
+        "answer": "Border wall",
+        "hint": "The barrier a US president wanted along Mexico"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "sure gore furry",
+        "answer": "Sugar free",
+        "hint": "Label on a drink with no added sweetness"
+    },
+    {
+        "category": "Brands & Shops",
+        "gibberish": "ab pole moose sick",
+        "answer": "Apple Music",
+        "hint": "iPhone maker's streaming service"
+    },
+    {
+        "category": "Brands & Shops",
+        "gibberish": "herb pam how'd tvet hers",
+        "answer": "Urban Outfitters",
+        "hint": "Hipster high-street clothing chain"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "own wind stays weave hair ping",
+        "answer": "On Wednesdays we wear pink",
+        "hint": "Mean Girls rule for the Plastics"
+    },
+    {
+        "category": "Songs",
+        "gibberish": "their heels limp shed he",
+        "answer": "The Real Slim Shady",
+        "hint": "Eminem's 2000 comeback smash"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "hay knob putty god dime fourth hat",
+        "answer": "Ain't nobody got time for that",
+        "hint": "Sweet Brown meme dismissing any hassle"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "son herb pod",
+        "answer": "Summer bod",
+        "hint": "Beach-ready figure people chase each June"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "ton hold romp shoe near",
+        "answer": "Donald Trump Jr",
+        "hint": "The ex-president's eldest son"
+    },
+    {
+        "category": "Songs",
+        "gibberish": "iowa cope lie hiss",
+        "answer": "I woke up like this",
+        "hint": "Beyonce lyric about being flawless without effort"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "quack his sex draw",
+        "answer": "Guac is extra",
+        "hint": "Chipotle's cheeky slogan about the green stuff"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "tint hurt eight",
+        "answer": "Tinder date",
+        "hint": "Meeting up with a swipe match"
+    },
+    {
+        "category": "Songs",
+        "gibberish": "thatch hutches lied",
+        "answer": "The cha cha slide",
+        "hint": "Party dance with a caller's instructions"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "sid hop drying tomb ache kvetch have been",
+        "answer": "Stop trying to make \"fetch\" happen",
+        "hint": "Mean Girls plea about a slang word that failed"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "gash shole knee",
+        "answer": "Cash only",
+        "hint": "Sign saying cards aren't welcome"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "pole lid tick glee anchor wrecked",
+        "answer": "Politically incorrect",
+        "hint": "Saying likely to offend, the old-school label"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "pot turn knit teed hest",
+        "answer": "Paternity test",
+        "hint": "DNA check to prove who a dad is"
+    },
+    {
+        "category": "Songs",
+        "gibberish": "hen newest fill led dale fear porn hand raced",
+        "answer": "In West Philadelphia, born and raised",
+        "hint": "Fresh Prince theme's opening line"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "hike ant eve hen",
+        "answer": "I can't even",
+        "hint": "Exasperated meme reaction to anything"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "mic cup two door real",
+        "answer": "Makeup tutorial",
+        "hint": "Beauty vlogger's step-by-step demo"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "walk hun dove oar ev her",
+        "answer": "Wakanda forever",
+        "hint": "Black Panther salute"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "fur stew hurled prop plums",
+        "answer": "First world problems",
+        "hint": "Whinging about trivial luxuries"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "foot comb uh",
+        "answer": "Food coma",
+        "hint": "Drowsiness after a huge meal"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "van heap hack",
+        "answer": "Fanny pack",
+        "hint": "Waist pouch worn round the middle"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "comp hooch ya",
+        "answer": "Kombucha",
+        "hint": "Fermented fizzy tea drink"
+    },
+    {
+        "category": "Songs",
+        "gibberish": "stir hate owe dug humped in",
+        "answer": "Straight Outta Compton",
+        "hint": "N.W.A's 1988 gangsta-rap anthem"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "clue tin furry",
+        "answer": "Gluten free",
+        "hint": "Diet label avoiding wheat protein"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "guy leech hen her",
+        "answer": "Kylie Jenner",
+        "hint": "Makeup-mogul reality TV sister"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "eighty age tee",
+        "answer": "ADHD",
+        "hint": "Condition that makes focusing hard"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "hill loom men hottie",
+        "answer": "Iluminati",
+        "hint": "Secret society conspiracy theorists love"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "awed toad dune",
+        "answer": "Auto-Tune",
+        "hint": "Software that corrects a singer's pitch"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "two huey fen lived pro",
+        "answer": "Do you even lift, bro?",
+        "hint": "Gym insult questioning someone's strength"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "this drug gull israel",
+        "answer": "The struggle is real",
+        "hint": "Meme moaning about a minor hassle"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "calf finned her ant",
+        "answer": "Kevin Durant",
+        "hint": "Tall NBA scoring star known as KD"
+    },
+    {
+        "category": "Songs",
+        "gibberish": "torn town furrow hut",
+        "answer": "Turn down for what?",
+        "hint": "Lil Jon and DJ Snake party anthem"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "mile hip czars healed",
+        "answer": "My lips are sealed",
+        "hint": "Promise that a secret is safe"
+    },
+    {
+        "category": "Songs",
+        "gibberish": "canned ache my high saw few",
+        "answer": "Can't take my eyes off you",
+        "hint": "Frankie Valli ballad of swooning devotion"
+    },
+    {
+        "category": "Songs",
+        "gibberish": "dez paws seed hoe",
+        "answer": "Despacito",
+        "hint": "Luis Fonsi and Daddy Yankee's Latin smash"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "moor nim bur wrath",
+        "answer": "Morning breath",
+        "hint": "Stale mouth you notice on waking"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "Lits got diss bur add",
+        "answer": "Let's get this bread",
+        "hint": "Meme about hustling for money"
+    },
+    {
+        "category": "Grown-Ups",
+        "gibberish": "Ford went he",
+        "answer": "420",
+        "hint": "Slang number cannabis fans celebrate"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "pray kik owd",
+        "answer": "Breaking out",
+        "hint": "What spotty teenage skin is doing"
+    },
+    {
+        "category": "Grown-Ups",
+        "gibberish": "spend tub bought oil",
+        "answer": "Spin the bottle",
+        "hint": "Kissing party game with a fizzy-drink container"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "eel own mosque",
+        "answer": "Elon Musk",
+        "hint": "Tesla and rockets billionaire"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "bud heard bur head",
+        "answer": "Buttered bread",
+        "hint": "Slice with a yellow spread on top"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "ghast haste own",
+        "answer": "Gas station",
+        "hint": "Roadside stop to fill the tank"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "Care old bass skin",
+        "answer": "Carol Baskin",
+        "hint": "Big-cat park owner from a true-crime hit"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "Sass kit woon bare ree",
+        "answer": "Saskatoon Berries",
+        "hint": "Canadian prairie fruit named after a city"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "grow trees tore",
+        "answer": "Grocery store",
+        "hint": "Where you push a trolley for food"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "sized cough ease",
+        "answer": "Iced coffees",
+        "hint": "Chilled cafe drinks in plastic cups"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "tiga tye grr eyes crane",
+        "answer": "Tiger tiger ice cream",
+        "hint": "Orange-and-black striped frozen treat"
+    },
+    {
+        "category": "Famous Faces",
+        "gibberish": "add hams handle err",
+        "answer": "Adam Sandler",
+        "hint": "Hollywood comic behind Happy Gilmore"
+    },
+    {
+        "category": "TV & Film",
+        "gibberish": "gerr have it eef alls",
+        "answer": "Gravity Falls",
+        "hint": "Disney cartoon set in a weird Oregon town"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "saw foot bowl dags",
+        "answer": "Soft boiled eggs",
+        "hint": "Breakfast with runny yolks in a cup"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "dent hast chay her",
+        "answer": "Dentist chair",
+        "hint": "Where you sit with your mouth wide open"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "hoe tell lob he",
+        "answer": "Hotel lobby",
+        "hint": "Where guests check in at a big inn"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "hand boar gerr",
+        "answer": "Hamburger",
+        "hint": "Beef patty in a bun"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "chalk oil let malks chake",
+        "answer": "Chocolate milkshake",
+        "hint": "Frothy cocoa-flavoured drink through a straw"
+    },
+    {
+        "category": "Kids",
+        "gibberish": "fear eeg hot mud her",
+        "answer": "Fairy godmother",
+        "hint": "Cinderella's magic helper"
+    },
+    {
+        "category": "Kids",
+        "gibberish": "pun show bud nor eat earn",
+        "answer": "Punch bug no return",
+        "hint": "Road-trip game spotting VW Beetles"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "hall toucan knit sure imp",
+        "answer": "All you can eat shrimp",
+        "hint": "Bottomless seafood buffet deal"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "hunt ted gravy hard",
+        "answer": "Haunted graveyard",
+        "hint": "Spooky place full of headstones"
+    },
+    {
+        "category": "General Knowledge",
+        "gibberish": "pole hair rowed calm era",
+        "answer": "Polaroid camera",
+        "hint": "Instant-photo device that spits out a print"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "catch sup ham us terd",
+        "answer": "Ketchup and mustard",
+        "hint": "Two colourful sauce bottles for burgers"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "fresh van ill ack app ouch chin owe",
+        "answer": "French vanilla cappuccino",
+        "hint": "Frothy coffee-shop order with a sweet twist"
+    },
+    {
+        "category": "Brands & Shops",
+        "gibberish": "burg irk in",
+        "answer": "Burger King",
+        "hint": "Home of the Whopper"
+    },
+    {
+        "category": "Everyday Phrases",
+        "gibberish": "bore third hay par tea",
+        "answer": "Birthday party",
+        "hint": "Celebration with cake and candles"
+    },
+    {
+        "category": "Food & Drink",
+        "gibberish": "sum oak ed sam own",
+        "answer": "Smoked salmon",
+        "hint": "Cured fish atop a bagel"
     }
 ]
