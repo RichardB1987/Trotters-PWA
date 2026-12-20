@@ -406,7 +406,7 @@ test('undo restores pips, scores, reveals and even the previous card', () => {
 test('race to the target ends the game with the right winner(s)', () => {
   const { game } = mk(SMALL);
   seat(game, 2);
-  game.configure({ mode: 'target', target: 5 });
+  game.configure({ target: 5 });
   game.start();
   let guard = 0;
   while (game.phase === 'play' && guard++ < 50) {
@@ -425,45 +425,252 @@ test('race to the target ends the game with the right winner(s)', () => {
   assert.ok(game.publicState().players.every(p => p.score === 0));
 });
 
-test('timed mode: the server clock ends the game once the card in flight is finished', () => {
-  const { game, clock } = mk(SMALL);
+test('game length is only First to 5 / 10 / 15 - the old Timer setting is gone', () => {
+  const { game } = mk(SMALL);
   seat(game, 2);
-  assert.equal(game.configure({ mode: 'timed', mins: 7 }).error, 'bad-setting');
-  assert.equal(game.configure({ mode: 'timed', mins: 10 }).ok, true);
+  assert.equal(game.configure({ mode: 'timed' }).error, 'bad-setting', 'timed mode no longer exists');
+  assert.equal(game.configure({ mode: 'challenge' }).ok, true);
+  assert.equal(game.configure({ target: 7 }).error, 'bad-setting');
+  assert.equal(game.configure({ target: 10 }).ok, true);
+  assert.deepEqual(game.publicState().settings, { difficulty: 'easy', mode: 'challenge', target: 10 });
+  assert.equal(game.start().ok, true);
+  assert.equal(game.configure({ difficulty: 'mixed' }).error, 'wrong-phase', 'settings reopen in the lobby');
+});
+
+test('lobby Mode + Game Length always configure as a matched pair - switching Play / Challenge never errors', () => {
+  const { game } = mk(SMALL);
+  seat(game, 2);
+  /* A Mode chip sends the selected length with it (and a length chip sends the current mode), so the
+     two rows can never drift out of step. Every accepted pick is a clean { ok: true } with no message -
+     the exact path that used to surface an "Unknown game length" notice / toast. */
+  const pairs = [];
+  for (let i = 0; i < 12; i++) pairs.push({ mode: i % 2 ? 'play' : 'challenge', target: engine.TARGETS[i % 3] });
+  pairs.forEach(p => {
+    const r = game.configure(p);
+    assert.equal(r.ok, true, 'accepted: ' + JSON.stringify(p));
+    assert.equal(r.message, undefined, 'no notice message for ' + JSON.stringify(p));
+    assert.deepEqual(game.publicState().settings, { difficulty: 'easy', mode: p.mode, target: p.target });
+  });
+  /* A single-field pick still works, and a stale Timer patch is ignored rather than rejected. */
+  assert.equal(game.configure({ mode: 'challenge' }).ok, true);
+  assert.equal(game.configure({ target: 15 }).ok, true);
+  assert.equal(game.configure({ mins: 20 }).ok, true, 'a stale Timer patch is silently ignored');
+  assert.deepEqual(game.publicState().settings, { difficulty: 'easy', mode: 'challenge', target: 15 });
+  /* Only genuinely stale / unmapped values are refused, and the pair stays valid afterwards. */
+  assert.equal(game.configure({ mode: 'target' }).error, 'bad-setting', 'the old First to N mode is gone');
+  assert.equal(game.configure({ mode: 'timed' }).error, 'bad-setting');
+  assert.equal(game.configure({ target: 7 }).error, 'bad-setting');
+  assert.deepEqual(game.publicState().settings, { difficulty: 'easy', mode: 'challenge', target: 15 });
+});
+
+test('challenge mode: the card starts hidden, Show Card reveals it, and Skip burns it with no turn pointer', () => {
+  const { game } = mk(SMALL);
+  seat(game, 3);
+  game.configure({ mode: 'challenge' });
   game.start();
-  assert.equal(game.publicState().deadline, clock.t + 10 * 60000);
-  clock.t += 9 * 60000;
-  assert.equal(game.tick(), false);
-  assert.equal(game.publicState().timeUp, false);
-  clock.t += 60000;
-  assert.equal(game.tick(), true, 'time is up');
   let st = game.publicState();
-  assert.equal(st.timeUp, true);
-  assert.equal(st.phase, 'play', 'an unfinished card may be finished');
-  game.correct(readerPid(game), false);
+  assert.equal(st.settings.mode, 'challenge');
+  assert.equal(st.readerId, null, 'no reader in challenge mode');
+  assert.equal(st.guesserId, null);
+  assert.equal(st.shown, false, 'the card starts behind the curtain');
+  assert.equal(st.turn, 1);
+  assert.ok(st.card, 'a card is dealt straight away');
+  assert.equal(hasAnswer(st), false, 'the TV never sees the answer');
+  assert.ok(st.players.every(p => p.pips === null && !p.isReader && !p.isGuesser));
+  /* The reader / guesser actions are refused in challenge mode. */
+  assert.equal(game.correct(null, true).error, 'wrong-mode');
+  assert.equal(game.wrong(null, true).error, 'wrong-mode');
+  assert.equal(game.stump(null, true).error, 'wrong-mode');
+  assert.equal(game.reclaim().error, 'wrong-mode');
+  assert.equal(game.claim('phone-id-1').error, 'wrong-mode');
+  /* Show Card turns it over. */
+  assert.equal(game.show().ok, true);
+  st = game.publicState();
+  assert.equal(st.shown, true);
+  assert.equal(game.show().ok, true, 'Show Card is idempotent');
+  /* A phone cannot skip; the host can - it burns the card and deals the next one hidden. */
+  assert.equal(game.nextCard('phone-id-1', false).error, 'not-host');
+  const firstId = st.card.id;
+  const usedBefore = game._state.usedIds.size;
+  assert.equal(game.nextCard(null, true).ok, true);
+  st = game.publicState();
+  assert.equal(st.turn, 2);
+  assert.equal(st.shown, false, 'the next card starts hidden again');
+  assert.notEqual(st.card.id, firstId, 'a fresh, unseen card is dealt');
+  assert.equal(game._state.usedIds.size, usedBefore + 1, 'the burned card stays used (never returns)');
+});
+
+test('challenge mode: reaching the target as a lone leader wins immediately (no match-point hop)', () => {
+  const { game } = mk(SMALL);
+  seat(game, 3);
+  game.configure({ mode: 'challenge', target: 5 });
+  game.start();
+  const ids = game.publicState().players.map(p => p.id);
+  assert.equal(game.score('nope').error, 'no-player');
+  const push = (id, n) => { for (let i = 0; i < n; i++) assert.equal(game.score(id).ok, true); };
+  push(ids[0], 4); push(ids[1], 2);
+  let st = game.publicState();
+  assert.equal(st.phase, 'play', 'still below the target');
+  assert.equal(st.suddenDeath, false);
+  /* The fifth point takes A clear of everyone - the game ends at once. */
+  push(ids[0], 1);
   st = game.publicState();
   assert.equal(st.phase, 'gameOver');
-  assert.equal(st.endReason, 'time');
-  game.rematch();
-  game.configure({ mode: 'timed', mins: 10 });
+  assert.equal(st.endReason, 'target');
+  assert.equal(st.players.find(p => p.id === ids[0]).score, 5);
+  assert.deepEqual(st.winners, [ids[0]]);
+  assert.equal(game.score(ids[1]).error, 'wrong-phase', 'no further points can be scored');
+  /* Undo reverses the win. */
+  assert.equal(game.undo().ok, true);
+  st = game.publicState();
+  assert.equal(st.phase, 'play');
+  assert.equal(st.players.find(p => p.id === ids[0]).score, 4);
+  assert.equal(st.cardScored, true, 'the earlier points on the card are still there');
+});
+
+test('challenge mode: the host knows whether a +1 has landed on the current card', () => {
+  const { game } = mk(SMALL);
+  seat(game, 3);
+  game.configure({ mode: 'challenge', target: 15 });   // a big target so nothing ends here
   game.start();
-  game.correct(readerPid(game), false);                 // a resolved card when the clock runs out
-  clock.t += 11 * 60000;
-  assert.equal(game.tick(), true);
-  assert.equal(game.publicState().phase, 'gameOver', 'ends at once');
-  game.rematch();
-  game.configure({ mode: 'target', target: 10 });
+  const ids = game.publicState().players.map(p => p.id);
+  let st = game.publicState();
+  assert.equal(st.cardScored, false, 'a fresh card has no points yet');
+  const firstCard = st.card.id;
+  assert.equal(game.score(ids[0]).ok, true);
+  st = game.publicState();
+  assert.equal(st.cardScored, true, 'the +1 marks the card as scored');
+  assert.equal(st.card.id, firstCard, 'still the same card');
+  /* Skip / Pass burns the card and the flag resets for the new card. */
+  assert.equal(game.nextCard(null, true).ok, true);
+  st = game.publicState();
+  assert.notEqual(st.card.id, firstCard);
+  assert.equal(st.cardScored, false, 'the new card starts unscored');
+  /* Undo reverses the skip (the card and its scored flag come back). */
+  assert.equal(game.undo().ok, true);
+  st = game.publicState();
+  assert.equal(st.card.id, firstCard);
+  assert.equal(st.cardScored, true);
+  /* Undo again reverses the +1 itself. */
+  assert.equal(game.undo().ok, true);
+  st = game.publicState();
+  assert.equal(st.cardScored, false, 'undoing the +1 clears the flag');
+  assert.equal(st.players.find(p => p.id === ids[0]).score, 0);
+});
+
+test('challenge mode: a tie at the target enters Sudden Death; Skip burns, the next +1 breaks it, Undo reverses both', () => {
+  const { game } = mk(SMALL);
+  seat(game, 3);
+  game.configure({ mode: 'challenge', target: 5 });
   game.start();
-  assert.equal(game.publicState().deadline, null);
-  game.correct(readerPid(game), false);
-  game.nextCard(readerPid(game), false);
+  const ids = game.publicState().players.map(p => p.id);
+  /* A tie at/above the target can only appear when two players are level there - e.g. two +1 taps
+     landing before the win is settled, or an Undo bringing a tie back. Set that state up directly. */
+  game._state.seats[0].score = 5;
+  game._state.seats[1].score = 4;
+  game._state.seats[2].score = 1;
+  assert.equal(game.score(ids[1]).ok, true);          // B 4 -> 5 ties A -> Sudden Death
+  let st = game.publicState();
+  assert.equal(st.phase, 'play');
+  assert.equal(st.suddenDeath, true, 'a tie at the target enters Sudden Death');
+  assert.equal(st.players.find(p => p.id === ids[0]).score, 5);
+  assert.equal(st.players.find(p => p.id === ids[1]).score, 5);
+  /* Undo reverses the Sudden Death entry itself. */
+  assert.equal(game.undo().ok, true);
+  st = game.publicState();
+  assert.equal(st.phase, 'play');
+  assert.equal(st.suddenDeath, false, 'undo reverses the Sudden Death entry');
+  assert.equal(st.players.find(p => p.id === ids[1]).score, 4);
+  /* Re-create the tie to carry on. */
+  assert.equal(game.score(ids[1]).ok, true);
+  st = game.publicState();
+  assert.equal(st.suddenDeath, true);
+  /* Skip / Pass burns the card and stays in Sudden Death. */
+  const burn = st.card.id;
+  assert.equal(game.nextCard(null, true).ok, true);
+  st = game.publicState();
+  assert.equal(st.suddenDeath, true, 'still Sudden Death');
+  assert.notEqual(st.card.id, burn, 'the card was burned');
+  assert.equal(st.shown, false, 'the next card is hidden');
+  assert.equal(st.cardScored, false, 'the new card has no points on it yet');
+  /* A point to a player below the tie does not win - they simply join it. */
+  assert.equal(game.score(ids[2]).ok, true);
+  st = game.publicState();
+  assert.equal(st.phase, 'play');
+  assert.equal(st.players.find(p => p.id === ids[2]).score, 2);
+  /* The next +1 to a tied player breaks the tie and wins outright. */
+  assert.equal(game.score(ids[0]).ok, true);
+  st = game.publicState();
+  assert.equal(st.phase, 'gameOver');
+  assert.deepEqual(st.winners, [ids[0]]);
+  /* Undo reverses both the point and the win. */
+  assert.equal(game.undo().ok, true);
+  st = game.publicState();
+  assert.equal(st.phase, 'play');
+  assert.equal(st.suddenDeath, true, 'Sudden Death is restored');
+  assert.equal(st.players.find(p => p.id === ids[0]).score, 5, 'the point is reversed');
+});
+
+
+test('challenge mode: a 3-way tie at the target stays in Sudden Death when Undo narrows it to 2', () => {
+  const { game } = mk(SMALL);
+  seat(game, 3);
+  game.configure({ mode: 'challenge', target: 5 });
+  game.start();
+  const ids = game.publicState().players.map(p => p.id);
+  /* A tie at the target (as can only arise via a race / Undo). */
+  game._state.seats[0].score = 5;
+  game._state.seats[1].score = 4;
+  game._state.seats[2].score = 4;
+  assert.equal(game.score(ids[1]).ok, true);          // B ties A -> Sudden Death
+  assert.equal(game.publicState().suddenDeath, true);
+  assert.equal(game.score(ids[2]).ok, true);          // C joins -> 3-way tie
+  let st = game.publicState();
+  assert.equal(st.suddenDeath, true);
+  assert.equal(st.players.filter(p => p.score === 5).length, 3);
+  /* Undo the point that created the 3-way tie -> back to a 2-way tie, still Sudden Death. */
+  assert.equal(game.undo().ok, true);
+  st = game.publicState();
+  assert.equal(st.phase, 'play');
+  assert.equal(st.suddenDeath, true);
+  assert.equal(st.players.filter(p => p.score === 5).length, 2, 'narrowed to 2');
+  /* One of the remaining tied players still wins on the next point. */
+  assert.equal(game.score(ids[0]).ok, true);
+  assert.equal(game.publicState().phase, 'gameOver');
+});
+
+test('challenge mode: every phone is sent the answer for its own tap-to-reveal', () => {
+  const { game } = mk(SMALL);
+  seat(game, 2);
+  game.configure({ mode: 'challenge' });
+  game.start();
+  const p1 = game.playerState('phone-id-1');
+  assert.equal(p1.settings.mode, 'challenge');
+  assert.equal(p1.me.canClaim, false, 'there is no reader to claim');
+  assert.equal(p1.card.answer, game._state.card.answer);
+  assert.equal(hasAnswer(p1), true);
+  assert.equal(game.playerState('phone-id-2').card.answer, game._state.card.answer);
+  /* The public (TV) view still hides the answer. */
+  assert.equal(hasAnswer(game.publicState()), false);
+});
+
+test('switching back to play mode restores the reader flow after a challenge game', () => {
+  const { game } = mk(SMALL);
+  seat(game, 3);
+  game.configure({ mode: 'challenge', target: 5 });
+  game.start();
+  game.score(game.publicState().players[0].id);
   assert.equal(game.reset().ok, true);
   assert.equal(game.publicState().phase, 'lobby');
-  assert.equal(game.configure({ difficulty: 'hard' }).ok, true, 'settings reopen in the lobby');
-  game.start();
-  assert.equal(game.configure({ difficulty: 'mixed' }).error, 'wrong-phase');
-  assert.equal(game.undo().error, 'nothing', 'a fresh game has no history');
+  assert.equal(game.configure({ mode: 'play' }).ok, true);
+  assert.equal(game.start().ok, true);
+  const st = game.publicState();
+  assert.equal(st.readerId, st.players[0].id, 'the first lobby seat reads again');
+  assert.equal(st.shown, true, 'play-mode cards are dealt face-up');
+  assert.equal(st.players.filter(p => p.isGuesser).length, 1);
+  assert.equal(game.correct(readerPid(game), false).ok, true, 'the reader flow works again');
 });
+
 
 test('presence marks a seat offline when its phone goes away', () => {
   const { game } = mk(SMALL);

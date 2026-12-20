@@ -51,6 +51,13 @@
   .cardbox .empty { font-size: 1.6rem; font-weight: 800; color: #888; text-align: center; }
   .cardbox .answer-tag { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); background: var(--amber); border: 3px solid var(--ink); border-radius: 10px; padding: 6px 14px; font-weight: 900; font-size: 1.4rem; max-width: 92%; }
 
+  /* Challenge mode: the card starts hidden behind this curtain until Show Card is tapped. */
+  .curtain { position: absolute; inset: 0; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(45deg, #1f5fd0 0 24px, #194bb0 24px 48px); z-index: 5; }
+  .curtain-inner { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .curtain-q { font-family: 'Arial Black', Impact, sans-serif; font-size: clamp(4rem, 14vw, 10rem); color: var(--amber); text-shadow: 6px 6px 0 var(--ink); line-height: 1; }
+  .curtain-title { font-family: 'Arial Black', Impact, sans-serif; font-size: clamp(1.6rem, 3.4vw, 2.8rem); color: #fff; text-transform: uppercase; letter-spacing: .04em; text-shadow: 3px 3px 0 var(--ink); }
+  .curtain-btn { font-size: 1.4rem; min-height: 64px; }
+
   .guessline { font-size: 1.25rem; font-weight: 900; background: #fff; border: 3px solid var(--ink); border-radius: 12px; padding: 8px 14px; text-align: center; }
   .guessline.warn { background: #ffe6e3; }
   .controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
@@ -72,6 +79,8 @@
   .row .sc { font-weight: 900; font-size: 1.5rem; }
   .row .tag { font-size: .8rem; font-weight: 900; text-transform: uppercase; background: var(--ink); color: #fff; border-radius: 6px; padding: 2px 6px; }
   .row .pips { font-size: .9rem; font-weight: 800; }
+  /* Challenge mode: a +1 button beside every player in the score list. */
+  .row .plusone { min-height: 46px; padding: 6px 14px; font-size: 1.05rem; flex: 0 0 auto; }
   .foot { font-size: .95rem; font-weight: 800; background: rgba(255,255,255,.9); border: 3px solid var(--ink); border-radius: 12px; padding: 6px 10px; text-align: center; }
   .connline { font-size: .95rem; font-weight: 800; color: #fff; text-shadow: 0 2px 0 var(--ink); }
   .connline.bad { color: #ffd0cb; }
@@ -141,9 +150,9 @@
         <h3>Difficulty</h3>
         <div class="seg" id="segDifficulty"></div>
         <h3>Game length</h3>
-        <div class="seg" id="segMode"></div>
-        <div class="seg" id="segTarget"></div>
-        <div class="seg hidden" id="segMins"></div>
+        <div class="seg" id="segLength"></div>
+        <h3>Mode</h3>
+        <div class="seg" id="segPlay"></div>
       </div>
       <div class="panel">
         <h3>Players (2-8)</h3>
@@ -164,6 +173,13 @@
       <div class="guessline" id="guessLine">-</div>
       <div class="frame" id="frame">
         <div class="cardbox" id="cardbox"></div>
+        <div class="curtain hidden" id="curtain">
+          <div class="curtain-inner">
+            <div class="curtain-q">?</div>
+            <div class="curtain-title">Are you ready?</div>
+            <button class="ctrl next curtain-btn" id="showBtn" type="button">Show Card</button>
+          </div>
+        </div>
       </div>
       <div class="controls">
         <button class="ctrl correct" id="correctBtn" type="button">Correct</button>
@@ -214,9 +230,19 @@
 
   /* ---- settings (the lobby choices; the engine validates them) ---- */
   var DIFFICULTIES = [['easy', 'Easy'], ['hard', 'Hard'], ['mixed', 'Mixed']];
-  var MODES = [['target', 'First to N'], ['timed', 'Timer']];
+  /* Game length is the win target: First to 5 / 10 / 15 (no timer any more). */
   var TARGETS = [5, 10, 15];
-  var MINUTES = [10, 15, 20];
+  var LENGTHS = TARGETS.map(function (t) { return [t, 'First to ' + t]; });
+  /* Mode: Play is the reader / guesser game; Challenge hides the card and scores with +1 taps. */
+  var MODES = [['play', 'Play'], ['challenge', 'Challenge']];
+  var MODE_KEYS = MODES.map(function (m) { return m[0]; });
+  /* The host's last chip choices, kept until the server echoes them back, so a mode pick and a length
+     pick always travel together as one valid pair (and neither can revert the other mid-click). */
+  var pickedMode = null, pickedTarget = null;
+  function safeTarget(v) { var t = Number(v); return TARGETS.indexOf(t) >= 0 ? t : TARGETS[0]; }
+  function safeMode(v) { return MODE_KEYS.indexOf(v) >= 0 ? v : MODE_KEYS[0]; }
+  function currentMode(s) { return safeMode(pickedMode || (s && s.settings && s.settings.mode)); }
+  function currentTarget(s) { return safeTarget(pickedTarget != null ? pickedTarget : (s && s.settings && s.settings.target)); }
 
   /* ---- sound: one pooled helper, host screen only ----
      Cues are served from /sounds/ (public/sounds via express.static). */
@@ -343,13 +369,40 @@
   socket.on('dingbats:hosted', function (m) {
     code = m.code;
     store(KEY_CODE, m.code);
+    pickedMode = null; pickedTarget = null;   // a fresh room starts from the server's own settings
   });
   socket.on('dingbats:closed', function () {
     code = null; store(KEY_CODE, null);
     socket.emit('dingbats:host-create', {});
   });
   socket.on('dingbats:notice', function (m) { if (m && m.message) toast(m.message); });
-  socket.on('dingbats:state', function (s) { state = s; applyCues(s); render(); });
+
+  /* Challenge mode has no reveal event: a point that lifts the total score plays the correct chime,
+     and the point that ends the game plays the winner fanfare (below). */
+  var chalSeen = { total: 0, phase: null };
+  function applyChallenge(s) {
+    var challenge = s.settings && s.settings.mode === 'challenge';
+    if (!challenge) { chalSeen.phase = s.phase; chalSeen.total = 0; return; }
+    if (s.phase === 'play') {
+      var total = 0;
+      (s.players || []).forEach(function (p) { total += p.score; });
+      if (chalSeen.phase === 'play' && total > chalSeen.total) playSound('correct');
+      chalSeen.total = total;
+    } else chalSeen.total = 0;
+    chalSeen.phase = s.phase;
+  }
+  var lastPhase = null;
+  socket.on('dingbats:state', function (s) {
+    if (lastPhase === 'play' && s.phase === 'gameOver') playSound('winner');
+    /* A pending Show Card reveal must never fire against a later card, phase or game. */
+    if (revealPending) {
+      var sameCard = !!(state && state.card && s.card && state.card.id === s.card.id);
+      if (s.phase !== 'play' || !sameCard) clearRevealTimer();
+    }
+    lastPhase = s.phase;
+    if (s.phase !== 'lobby') { pickedMode = null; pickedTarget = null; }   // settings are frozen in play
+    state = s; applyCues(s); applyChallenge(s); render();
+  });
 
   /* ---- lobby: join QR, code, Wi-Fi address, settings, seats ---- */
   function joinUrl() {
@@ -362,6 +415,15 @@
     }
     return new URL('player.html', base + location.pathname.replace(/[^/]*$/, '')).href + '?code=' + (code || '');
   }
+  /* Amber .on chip follows the tap immediately, so the highlight never waits for (or depends on) the
+     server round-trip; the next dingbats:state simply re-confirms it. */
+  function markSeg(id, value) {
+    var box = $(id);
+    if (!box) return;
+    box.querySelectorAll('button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-v') === String(value));
+    });
+  }
   function segFill(id, options, current, onPick) {
     var box = $(id);
     box.innerHTML = options.map(function (o) {
@@ -371,7 +433,10 @@
       b.addEventListener('click', function () {
         var raw = b.getAttribute('data-v');
         var n = Number(raw);
-        onPick(isNaN(n) || raw === '' ? raw : (TARGETS.indexOf(n) >= 0 || MINUTES.indexOf(n) >= 0 ? n : raw));
+        /* Numeric chips (5 / 10 / 15) come back as numbers; word chips (play / challenge) stay strings. */
+        var v = (raw !== '' && !isNaN(n)) ? n : raw;
+        markSeg(id, v);
+        onPick(v);
       });
     });
   }
@@ -382,11 +447,21 @@
     try { if (window.DBQ && code) $('qrWrap').innerHTML = DBQ.svg(url); } catch (e) {}
 
     segFill('segDifficulty', DIFFICULTIES, s.settings.difficulty, function (v) { socket.emit('dingbats:configure', { difficulty: v }); });
-    segFill('segMode', MODES, s.settings.mode, function (v) { socket.emit('dingbats:configure', { mode: v }); });
-    segFill('segTarget', TARGETS.map(function (t) { return [t, 'First to ' + t]; }), s.settings.target, function (v) { socket.emit('dingbats:configure', { target: v }); });
-    segFill('segMins', MINUTES.map(function (t) { return [t, t + ' min']; }), s.settings.mins, function (v) { socket.emit('dingbats:configure', { mins: v }); });
-    $('segTarget').classList.toggle('hidden', s.settings.mode !== 'target');
-    $('segMins').classList.toggle('hidden', s.settings.mode !== 'timed');
+    /* Game length = the win target (First to 5 / 10 / 15); Mode = Play or Challenge. Every pick sends
+       BOTH fields, so the engine always receives a valid mode + target pair - a chip can never fall
+       out of step with the other row, and an unmapped length is normalised instead of emitted (the old
+       "Unknown game length" toast came from sending a mode the server did not know). */
+    if (pickedMode && s.settings.mode === pickedMode) pickedMode = null;
+    if (pickedTarget != null && Number(s.settings.target) === pickedTarget) pickedTarget = null;
+    var mode = currentMode(s), target = currentTarget(s);
+    segFill('segLength', LENGTHS, target, function (v) {
+      pickedTarget = safeTarget(v);
+      socket.emit('dingbats:configure', { target: pickedTarget, mode: currentMode(state) });
+    });
+    segFill('segPlay', MODES, mode, function (v) {
+      pickedMode = safeMode(v);
+      socket.emit('dingbats:configure', { mode: pickedMode, target: currentTarget(state) });
+    });
 
     var chips = $('seatChips');
     chips.innerHTML = (s.players || []).map(function (p, i) {
@@ -412,7 +487,12 @@
   function renderCard(s) {
     var box = $('cardbox');
     var c = s.card;
+    var challenge = s.settings && s.settings.mode === 'challenge';
     $('frame').className = 'frame ' + TONE_CLASS[c ? c.tone : 0];
+    /* Challenge mode keeps the card hidden behind the curtain until Show Card is tapped. */
+    var curtainOn = !!(challenge && c && !s.shown);
+    $('curtain').classList.toggle('hidden', !curtainOn);
+    if (curtainOn) syncCurtain();   /* keep the "Revealing..." state across re-renders */
     if (!c) { box.innerHTML = '<div class="empty">Waiting for a card...</div>'; return; }
     var html = c.kind === 'image' && c.image
       ? '<img alt="Dingbats puzzle" src="' + esc(c.image) + '">'
@@ -421,52 +501,75 @@
     box.innerHTML = html;
   }
   function renderScore(s) {
+    var challenge = s.settings && s.settings.mode === 'challenge';
     var rows = (s.players || []).map(function (p, i) {
-      var tag = p.isReader ? '<span class="tag">Reader</span>' : (p.isGuesser ? '<span class="tag">Guess</span>' : '');
-      var pips = (p.pips != null && !p.isReader) ? '<span class="pips">' + p.pips + ' left</span>' : '';
-      var cls = 'row' + (p.isReader ? ' reader' : '') + (p.isGuesser ? ' guess' : '');
+      var tag = '', pips = '', cls = 'row';
+      var plus = '';
+      if (challenge) {
+        plus = '<button class="ctrl correct plusone" type="button" data-score="' + esc(p.id) + '">+1</button>';
+      } else {
+        tag = p.isReader ? '<span class="tag">Reader</span>' : (p.isGuesser ? '<span class="tag">Guess</span>' : '');
+        pips = (p.pips != null && !p.isReader) ? '<span class="pips">' + p.pips + ' left</span>' : '';
+        cls = 'row' + (p.isReader ? ' reader' : '') + (p.isGuesser ? ' guess' : '');
+      }
       return '<div class="' + cls + '">' +
         '<span class="tok" style="background:' + COLOURS[i % COLOURS.length] + '">' + esc((p.name || '?').charAt(0).toUpperCase()) + '</span>' +
         '<span class="nm">' + esc(p.name) + '</span>' + tag + pips +
-        '<span class="sc">' + p.score + '</span></div>';
+        '<span class="sc">' + p.score + '</span>' + plus + '</div>';
     }).join('');
     $('scorePanel').innerHTML = '<h3>Scores</h3>' + rows;
   }
   function renderPlay(s) {
     renderCard(s);
+    var challenge = s.settings && s.settings.mode === 'challenge';
     var reader = readerName(s);
     var guesser = (s.players || []).filter(function (p) { return p.isGuesser; })[0];
     var line;
-    if (s.tvReader) line = 'The TV is reading this card';
-    else if (s.revealed && s.outcome) {
-      var who = (s.players || []).filter(function (p) { return p.id === s.outcome.seatId; })[0];
-      line = s.outcome.kind === 'stump' ? 'Stumped - ' + (who ? who.name : reader) + ' takes the point' : 'Point to ' + (who ? who.name : '');
-    } else if (guesser) line = guesser.name + ' is guessing' + (reader ? ' - ' + reader + ' reads' : '');
-    else line = 'Everyone is out of guesses - Stump or Next card';
-    $('guessLine').textContent = line;
-    $('guessLine').classList.toggle('warn', !!s.tvReader);
+    if (challenge) {
+      if (!s.card) line = 'Waiting for a card...';
+      else if (s.suddenDeath) line = 'SUDDEN DEATH - only the tied players can win';
+      else if (!s.shown) line = 'Card hidden - tap Show Card';
+      else line = 'Host taps +1 next to whoever solves it';
+      $('guessLine').textContent = line;
+      $('guessLine').classList.toggle('warn', !!s.suddenDeath);
+    } else {
+      if (s.tvReader) line = 'The TV is reading this card';
+      else if (s.revealed && s.outcome) {
+        var who = (s.players || []).filter(function (p) { return p.id === s.outcome.seatId; })[0];
+        line = s.outcome.kind === 'stump' ? 'Stumped - ' + (who ? who.name : reader) + ' takes the point' : 'Point to ' + (who ? who.name : '');
+      } else if (guesser) line = guesser.name + ' is guessing' + (reader ? ' - ' + reader + ' reads' : '');
+      else line = 'Everyone is out of guesses - Stump or Next card';
+      $('guessLine').textContent = line;
+      $('guessLine').classList.toggle('warn', !!s.tvReader);
+    }
 
-    var readerPhoneOn = (s.players || []).some(function (p) { return p.isReader && p.connected; });
+    /* Reader buttons only exist in play mode; challenge hides them (the host taps +1 instead). */
+    $('correctBtn').classList.toggle('hidden', challenge);
+    $('wrongBtn').classList.toggle('hidden', challenge);
+    $('stumpBtn').classList.toggle('hidden', challenge);
     var canRead = !!s.card && !s.revealed;   // the TV can always drive the card as a backup
-    $('correctBtn').disabled = !canRead || !guesser;
-    $('wrongBtn').disabled = !canRead || !guesser;
-    $('stumpBtn').disabled = !canRead;
+    $('correctBtn').disabled = challenge || !canRead || !guesser;
+    $('wrongBtn').disabled = challenge || !canRead || !guesser;
+    $('stumpBtn').disabled = challenge || !canRead;
     $('nextBtn').disabled = !s.card;
+    /* Challenge: before any +1 lands it is Skip / Pass; once a point is on the card it advances
+       to the next one instead. */
+    $('nextBtn').textContent = challenge ? (s.cardScored ? 'Next Card' : 'Skip / Pass') : 'Next card';
 
-    var foot;
-    if (s.settings.mode === 'timed' && s.deadline) {
-      var secs = Math.max(0, Math.round((s.deadline - s.serverNow) / 1000));
-      foot = 'Time left: ' + Math.floor(secs / 60) + ':' + ('0' + (secs % 60)).slice(-2);
-    } else foot = 'First to ' + s.settings.target;
-    foot += ' - ' + s.settings.difficulty + ' deck';
-    if (!readerPhoneOn) foot += ' - Reader phone offline (use Reclaim Reader)';
+    var foot = 'First to ' + s.settings.target + ' - ' + s.settings.difficulty + ' deck';
+    if (challenge) {
+      if (s.suddenDeath) foot += ' - Sudden Death!';
+    } else {
+      var readerPhoneOn = (s.players || []).some(function (p) { return p.isReader && p.connected; });
+      if (!readerPhoneOn) foot += ' - Reader phone offline (use Reclaim Reader)';
+    }
     $('timeFoot').textContent = foot;
     renderScore(s);
   }
   function renderOver(s) {
     var names = (s.players || []).filter(function (p) { return (s.winners || []).indexOf(p.id) >= 0; }).map(function (p) { return p.name; });
     $('overBig').textContent = names.length ? (names.join(' & ') + (names.length > 1 ? ' tie for the win!' : ' wins!')) : 'Game over';
-    $('overReason').textContent = s.endReason === 'time' ? 'Time is up' : 'Target reached';
+    $('overReason').textContent = 'Target reached';
     $('overBoard').innerHTML = (s.players || []).map(function (p, i) {
       return '<div class="row" style="min-width:200px;background:#fff"><span class="tok" style="background:' + COLOURS[i % COLOURS.length] + '">' + esc((p.name || '?').charAt(0).toUpperCase()) + '</span><span class="nm">' + esc(p.name) + '</span><span class="sc">' + p.score + '</span></div>';
     }).join('');
@@ -477,7 +580,8 @@
   function render() {
     if (!state) return;
     var s = state;
-    $('reclaimBtn').disabled = !(s.phase === 'play' && !s.revealed && s.card);
+    var challenge = s.settings && s.settings.mode === 'challenge';
+    $('reclaimBtn').disabled = !(s.phase === 'play' && !s.revealed && s.card && !challenge);
     $('reclaimBtn').textContent = s.tvReader ? 'Hand back to reader' : 'Reclaim Reader';
     $('undoBtn').disabled = !s.canUndo;
     if (s.phase === 'lobby') { show('lobbyView'); renderLobby(s); return; }
@@ -511,17 +615,51 @@
   $('correctBtn').addEventListener('click', function () { onRead('correct'); });
   $('wrongBtn').addEventListener('click', function () { onRead('wrong'); });
   $('stumpBtn').addEventListener('click', function () { onRead('stump'); });
-  $('nextBtn').addEventListener('click', function () { socket.emit('dingbats:next-card', {}); });
+  $('nextBtn').addEventListener('click', function () { clearRevealTimer(); socket.emit('dingbats:next-card', {}); });
+
+  /* Challenge mode: Show Card turns the hidden card over; +1 buttons sit beside every player.
+     A ~1.8s reveal delay: the tap disables the button and shows "Revealing..." at once (so a
+     double-tap cannot queue a second reveal), then the card is flipped 1800ms later - giving the
+     host time to pull their hand back and keeping the TV and every phone in step. Any pending
+     reveal is cancelled the moment the card, the phase or the game changes. */
+  var REVEAL_DELAY_MS = 1800;
+  var revealTimer = null;
+  var revealPending = false;
+  function syncCurtain() {
+    $('showBtn').disabled = revealPending;
+    $('showBtn').textContent = revealPending ? 'Revealing...' : 'Show Card';
+  }
+  function clearRevealTimer() {
+    if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
+    revealPending = false;
+    syncCurtain();
+  }
+  function startReveal() {
+    if (revealPending || revealTimer) return;                    /* a reveal is already on its way */
+    if ($('curtain').classList.contains('hidden')) return;       /* only the visible challenge curtain */
+    revealPending = true;
+    syncCurtain();
+    revealTimer = setTimeout(function () {
+      revealTimer = null;
+      revealPending = false;
+      socket.emit('dingbats:show', {});
+    }, REVEAL_DELAY_MS);
+  }
+  $('showBtn').addEventListener('click', startReveal);
+  $('scorePanel').addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-score]') : null;
+    if (b) socket.emit('dingbats:score', { seatId: b.getAttribute('data-score') });
+  });
 
   $('reclaimBtn').addEventListener('click', function () { socket.emit('dingbats:reclaim', {}); });
-  $('undoBtn').addEventListener('click', function () { socket.emit('dingbats:undo', {}); });
+  $('undoBtn').addEventListener('click', function () { clearRevealTimer(); socket.emit('dingbats:undo', {}); });
 
   /* Reset asks first, in the themed card. */
   function openReset() { $('resetOv').classList.remove('hidden'); }
   function closeReset() { $('resetOv').classList.add('hidden'); }
   $('resetBtn').addEventListener('click', openReset);
   $('resetCancel').addEventListener('click', closeReset);
-  $('resetGo').addEventListener('click', function () { closeReset(); socket.emit('dingbats:reset', {}); });
+  $('resetGo').addEventListener('click', function () { clearRevealTimer(); closeReset(); socket.emit('dingbats:reset', {}); });
   $('resetOv').addEventListener('click', function (e) { if (e.target === $('resetOv')) closeReset(); });
 
   $('hubBtn').addEventListener('click', function () {
@@ -546,9 +684,6 @@
     store('dingbats_host_ip', ($('hostIp').value || '').trim());
     if (state) renderLobby(state);
   });
-
-  /* The timed clock: the server owns the deadline; redraw the footer each second. */
-  setInterval(function () { if (state && state.phase === 'play') renderPlay(state); }, 1000);
 
   show('lobbyView');
 })();

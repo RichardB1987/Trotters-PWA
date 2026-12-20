@@ -30,6 +30,11 @@
   .puzzle { position: relative; width: 100%; aspect-ratio: 3 / 2; border: 3px solid var(--ink); border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
   .puzzle img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .puzzle .text { font-weight: 900; font-size: clamp(1.4rem, 7vw, 2.4rem); text-align: center; padding: 8px; word-break: break-word; }
+  /* Challenge mode: while the card is hidden the puzzle / answer split is replaced by this
+     full-width blue diagonal-stripe curtain, matching the host's "Are you ready?" panel. */
+  .curtain { width: 100%; border: 3px solid var(--ink); border-radius: 12px; background: repeating-linear-gradient(45deg, #1f5fd0 0 24px, #194bb0 24px 48px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 30px 16px; min-height: 190px; text-align: center; }
+  .curtain-q { font-family: 'Arial Black', Impact, sans-serif; font-size: clamp(3rem, 16vw, 5rem); color: var(--amber); text-shadow: 4px 4px 0 var(--ink); line-height: 1; }
+  .curtain-title { font-family: 'Arial Black', Impact, sans-serif; font-size: clamp(1.1rem, 5vw, 1.5rem); color: #fff; text-transform: uppercase; letter-spacing: .04em; text-shadow: 2px 2px 0 var(--ink); white-space: normal; overflow-wrap: normal; word-break: normal; }
   .answer { margin-top: 10px; background: #fff7d6; border: 3px solid var(--ink); border-radius: 10px; padding: 10px; text-align: center; font-weight: 900; font-size: 1.3rem; word-break: break-word; }
   .toggle { width: 100%; margin-top: 8px; min-height: 48px; border: 3px solid var(--ink); border-radius: 12px; background: #fff; font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; }
   .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -82,9 +87,13 @@
     <div class="status" id="playStatus">-</div>
     <div class="card">
       <div class="card-title" id="cardTitle">Card</div>
-      <div class="puzzle">
+      <div class="puzzle" id="puzzle">
         <img id="puzzleImg" alt="Dingbats puzzle" hidden>
         <div class="text" id="puzzleText" hidden></div>
+      </div>
+      <div class="curtain hidden" id="phoneCurtain">
+        <div class="curtain-q">?</div>
+        <div class="curtain-title">Hidden - waiting for Show Card</div>
       </div>
       <div class="answer hidden" id="answerBox"></div>
       <button class="toggle hidden" id="toggleBtn" type="button">Hide answer</button>
@@ -140,7 +149,7 @@
   nameIn.value = prefillName || read(KEY_NAME) || '';
 
   var socket = io({ transports: ['websocket', 'polling'] });
-  var joined = false, code = null, lastState = null, answerShown = true;
+  var joined = false, code = null, lastState = null, answerShown = false, cardId = null;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
@@ -229,6 +238,7 @@
       $('lobbyPlayers').innerHTML = renderScores(players, meSeat);
       rolePill.textContent = meSeat ? 'Player' : 'Guest';
       turnPill.textContent = 'Lobby';
+      cardId = null;   /* a fresh game always hides the answer on its first card */
       return;
     }
     if (s.phase === 'gameOver') {
@@ -249,6 +259,55 @@
     /* play */
     showOnly(playView);
     turnPill.textContent = 'Card ' + (s.turn || 0);
+
+    /* Challenge mode: no reader - mirror the hidden / shown card, with the answer behind a
+       tap-to-reveal toggle that resets every time the card advances. Scoring is host-only. */
+    if (s.settings && s.settings.mode === 'challenge') {
+      var cc = s.card;
+      rolePill.textContent = meSeat ? 'Playing' : 'Watching';
+      rolePill.className = 'pill role-guesser';
+      var cst;
+      if (!cc) cst = 'Waiting for a card...';
+      else if (s.suddenDeath) cst = 'SUDDEN DEATH - only the tied players can win.';
+      else if (!s.shown) cst = 'The host is hiding the card...';
+      else cst = 'Solve it - the host taps +1.';
+      $('playStatus').textContent = cst;
+      $('playStatus').className = 'status' + (s.suddenDeath ? ' warn' : '');
+
+      $('cardTitle').textContent = 'Card ' + (s.turn || 0);
+      var hidden = !cc || !s.shown;
+      /* A new card always starts with the answer hidden again. */
+      if (cc && cc.id !== cardId) { cardId = cc.id; answerShown = false; }
+
+      /* While the card is hidden the whole puzzle / answer split is replaced by a full-width blue
+         diagonal-stripe curtain that matches the host's "Are you ready?" panel. */
+      $('phoneCurtain').classList.toggle('hidden', !hidden);
+      $('puzzle').classList.toggle('hidden', hidden);
+      if (hidden) {
+        $('puzzleImg').hidden = true; $('puzzleText').hidden = true;
+        $('puzzleImg').removeAttribute('src');
+        $('answerBox').classList.add('hidden');
+        $('toggleBtn').classList.add('hidden');
+      } else {
+        $('puzzleImg').hidden = true; $('puzzleText').hidden = true;
+        if (cc.kind === 'image' && cc.image) {
+          $('puzzleImg').src = cc.image; $('puzzleImg').hidden = false;
+        } else {
+          $('puzzleText').textContent = cc.text || ''; $('puzzleText').hidden = false;
+        }
+        var cAnswer = cc.answer ? cc.answer : '';
+        $('answerBox').textContent = cAnswer;
+        $('answerBox').classList.toggle('hidden', !(cAnswer && answerShown));
+        $('toggleBtn').classList.toggle('hidden', !cAnswer);
+        $('toggleBtn').textContent = answerShown ? 'Hide answer' : 'Show answer';
+      }
+
+      $('readerBtns').classList.add('hidden');
+      $('guessBanner').classList.add('hidden');
+      $('scores').innerHTML = renderScores(players, meSeat);
+      return;
+    }
+
     rolePill.textContent = isReader ? 'Reader' : (meSeat ? 'Guesser' : 'Watching');
     rolePill.className = 'pill ' + (isReader ? 'role-reader' : 'role-guesser');
 
@@ -277,6 +336,9 @@
         $('puzzleText').textContent = c.text || ''; $('puzzleText').hidden = false; $('puzzleImg').hidden = true;
       }
     }
+    /* A new card always starts with the answer hidden again (Play mode). */
+    if (c && c.id !== cardId) { cardId = c.id; answerShown = false; }
+
     /* Only the Reader phone is sent the answer before the reveal (the server decides that). */
     var answer = c && c.answer ? c.answer : '';
     var haveAnswer = !!answer && (isReader || s.revealed);
