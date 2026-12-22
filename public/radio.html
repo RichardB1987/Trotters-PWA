@@ -252,6 +252,9 @@
         const audioPlayer = document.getElementById('audio-player');
         const nowPlaying = document.getElementById('now-playing');
         let activeStationId = null;
+        let activeStreamUrl = null;
+        let switchToken = 0;    // bumped on every switch so a superseded play() never touches the UI
+        let connecting = false; // true while a play() request is still in flight
 
         function renderStations() {
             grid.innerHTML = '';
@@ -270,44 +273,67 @@
             });
         }
 
-        function playStation(station) {
+        // Stop whatever is playing and reset the media element before a new stream
+        // starts. Clearing the source + load() also settles the old play() request,
+        // which is what makes its AbortError harmless.
+        function stopAudio() {
+            switchToken++;
+            connecting = false;
             audioPlayer.pause();
-            audioPlayer.src = '';
-            activeStationId = station.id;
-            nowPlaying.innerText = `Switching to ${station.name}...`;
+            audioPlayer.removeAttribute('src');
+            audioPlayer.load();
+        }
+
+        function startStream(url, stationId, statusText, playingText, errorText) {
+            stopAudio();
+            const token = switchToken;
+            activeStationId = stationId;
+            activeStreamUrl = url;
+            nowPlaying.innerText = statusText;
             renderStations();
 
-            setTimeout(() => {
-                const proxyUrl = `/proxy-stream?url=${encodeURIComponent(station.url)}&_t=${Date.now()}`;
-                audioPlayer.src = proxyUrl;
-                audioPlayer.play().then(() => {
-                    nowPlaying.innerText = `Now Playing: ${station.name}`;
-                }).catch(e => {
-                    console.log("Playback error:", e);
-                    nowPlaying.innerText = `Error playing ${station.name} (Stream reconnecting...)`;
-                });
-            }, 700);
+            audioPlayer.src = `/proxy-stream?url=${encodeURIComponent(url)}&_t=${Date.now()}`;
+            connecting = true;
+            audioPlayer.play().then(() => {
+                if (token !== switchToken) return;
+                connecting = false;
+                nowPlaying.innerText = playingText;
+            }).catch(e => {
+                if (token !== switchToken) return;
+                connecting = false;
+                // pause() + a new source always aborts the previous play() request, so
+                // an AbortError just means a newer switch replaced this one - ignore it.
+                if (e && e.name === 'AbortError') return;
+                console.log("Playback error:", e);
+                nowPlaying.innerText = errorText;
+            });
+        }
+
+        function playStation(station) {
+            // Ignore a repeat tap on the stream that is already connecting or playing,
+            // so a double-click cannot pause()/load() the stream it has just started.
+            if (station.url === activeStreamUrl && (connecting || !audioPlayer.paused)) return;
+            startStream(
+                station.url,
+                station.id,
+                `Switching to ${station.name}...`,
+                `Now Playing: ${station.name}`,
+                `Error playing ${station.name} (Stream reconnecting...)`
+            );
         }
 
         function playCustomStream() {
             const urlInput = document.getElementById('custom-url').value.trim();
             if (!urlInput) return;
-            
-            audioPlayer.pause();
-            audioPlayer.src = '';
-            activeStationId = null;
-            nowPlaying.innerText = `Connecting to Custom Stream...`;
+            if (urlInput === activeStreamUrl && (connecting || !audioPlayer.paused)) return;
 
-            setTimeout(() => {
-                const proxyUrl = `/proxy-stream?url=${encodeURIComponent(urlInput)}&_t=${Date.now()}`;
-                audioPlayer.src = proxyUrl;
-                audioPlayer.play().then(() => {
-                    nowPlaying.innerText = `Now Playing: Custom Stream`;
-                }).catch(e => {
-                    console.log("Custom stream error:", e);
-                    nowPlaying.innerText = `Error playing custom stream`;
-                });
-            }, 700);
+            startStream(
+                urlInput,
+                null,
+                `Connecting to Custom Stream...`,
+                `Now Playing: Custom Stream`,
+                `Error playing custom stream`
+            );
         }
 
         renderStations();
