@@ -192,6 +192,7 @@ test('the server timer advances phases and pushes the new state to everyone', ()
   const ctx = setup();
   ctx.host.send('lfw:configure', { collectSecs: 30 });
   ctx.host.send('lfw:start');
+  ctx.phones[0].s.send('lfw:responses', { answers: TEXT });   // one writer, so there are words to deal
   const before = ctx.phones[0].s.count('lfw:state');
   ctx.clock.t += 29000; ctx.srv.tick();
   assert.equal(ctx.host.last('lfw:state').phase, 'collecting');
@@ -199,7 +200,7 @@ test('the server timer advances phases and pushes the new state to everyone', ()
   assert.equal(ctx.host.last('lfw:state').phase, 'composing');
   assert.equal(ctx.phones[0].s.last('lfw:state').phase, 'composing');
   assert.ok(ctx.phones[0].s.count('lfw:state') > before);
-  assert.equal(ctx.phones[0].s.last('lfw:state').me.bank.length, 16);
+  assert.ok(ctx.phones[0].s.last('lfw:state').me.bank.length >= 3);
   const n = ctx.phones[0].s.count('lfw:state');
   ctx.srv.tick();
   assert.equal(ctx.phones[0].s.count('lfw:state'), n, 'no spurious broadcast when nothing changed');
@@ -257,6 +258,17 @@ test('rematch from game over needs no re-joining', () => {
   assert.equal(ctx.host.last('lfw:state').players.length, 3);
   ctx.host.send('lfw:start');
   assert.equal(ctx.host.last('lfw:state').phase, 'collecting');
+});
+
+test('host can restart a game in progress without anyone rejoining', () => {
+  const ctx = setup();
+  ctx.host.send('lfw:start');
+  assert.equal(ctx.host.last('lfw:state').phase, 'collecting');
+  ctx.phones[0].s.send('lfw:restart');                       // a phone may not
+  assert.equal(ctx.host.last('lfw:state').phase, 'collecting');
+  ctx.host.send('lfw:restart');
+  assert.equal(ctx.host.last('lfw:state').phase, 'lobby');
+  assert.equal(ctx.host.last('lfw:state').players.length, 3);
 });
 
 /* ================================================================ milestone 5: hardening */
