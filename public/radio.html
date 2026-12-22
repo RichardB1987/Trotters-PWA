@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Live Radio Stations - Music Hub</title>
     <link rel="manifest" href="/manifest.json">
+    <!-- hls.js lets Edge/Chrome play HLS (Heart, Capital, Smooth, Classic FM, Gold...) so live
+         stations start in ~1-2s instead of waiting for a large Direct-MP3 buffer. It is served
+         from this server (public/hls.min.js, the unmodified hls.js 1.7.5 minified build) rather
+         than from a CDN: Edge's Tracking Prevention blocks storage for third-party scripts and
+         logs "Tracking Prevention blocked access to storage" for every one it loads, and a
+         local copy also means no third-party request is needed just to open this page. -->
+    <script src="/hls.min.js"></script>
     <style>
         :root {
             --bg-color: #0c0d12;
@@ -230,21 +237,27 @@
     </div>
 
     <script>
+        // Global (Heart / Capital / Smooth / Classic FM / Gold) publish a public HLS stream here.
+        // HLS delivers a few seconds at a time, so playback starts quickly; CORS is open ("*")
+        // so hls.js can fetch it straight from the browser. Stations without an hlsUrl keep
+        // their Direct-MP3 stream, played through the existing /proxy-stream route.
+        const globalHls = key => `https://hls.thisisdax.com/hls/${key}/master.m3u8`;
+
         const rawStations = [
             { id: 1, name: "MKFM (Milton Keynes)", genre: "Local Hit Music & News", url: "https://mkfmradioplayer.radioca.st/stream" },
             { id: 2, name: "Boom Radio", genre: "Great Songs, Great Times", url: "https://listen-boomradio.sharp-stream.com/65_boom_radio_live_128?platform=website" },
-            { id: 3, name: "Capital UK", genre: "The World's Biggest Hits", url: "https://media-ice.musicradio.com/CapitalMP3" },
-            { id: 4, name: "Capital Dance", genre: "Non-Stop Dance Anthems", url: "https://media-ice.musicradio.com/CapitalDanceMP3" },
-            { id: 5, name: "Heart FM", genre: "Turn Up The Feel Good", url: "https://media-ice.musicradio.com/HeartUKMP3" },
-            { id: 6, name: "Heart 80s", genre: "Feel Good 1980s Hits", url: "https://media-ice.musicradio.com/Heart80sMP3" },
-            { id: 7, name: "Heart 90s", genre: "Feel Good 1990s Hits", url: "https://media-ice.musicradio.com/Heart90sMP3" },
-            { id: 8, name: "Heart Dance", genre: "Feel Good Dance Tracks", url: "https://media-ice.musicradio.com/HeartDanceMP3" },
-            { id: 9, name: "Smooth Radio", genre: "Your Relaxing Music Mix", url: "https://media-ice.musicradio.com/SmoothUKMP3" },
+            { id: 3, name: "Capital UK", genre: "The World's Biggest Hits", url: "https://media-ice.musicradio.com/CapitalMP3", hlsUrl: globalHls("CapitalUK") },
+            { id: 4, name: "Capital Dance", genre: "Non-Stop Dance Anthems", url: "https://media-ice.musicradio.com/CapitalDanceMP3", hlsUrl: globalHls("CapitalDance") },
+            { id: 5, name: "Heart FM", genre: "Turn Up The Feel Good", url: "https://media-ice.musicradio.com/HeartUKMP3", hlsUrl: globalHls("HeartUK") },
+            { id: 6, name: "Heart 80s", genre: "Feel Good 1980s Hits", url: "https://media-ice.musicradio.com/Heart80sMP3", hlsUrl: globalHls("Heart80s") },
+            { id: 7, name: "Heart 90s", genre: "Feel Good 1990s Hits", url: "https://media-ice.musicradio.com/Heart90sMP3", hlsUrl: globalHls("Heart90s") },
+            { id: 8, name: "Heart Dance", genre: "Feel Good Dance Tracks", url: "https://media-ice.musicradio.com/HeartDanceMP3", hlsUrl: globalHls("HeartDance") },
+            { id: 9, name: "Smooth Radio", genre: "Your Relaxing Music Mix", url: "https://media-ice.musicradio.com/SmoothUKMP3", hlsUrl: globalHls("SmoothUK") },
             { id: 10, name: "Virgin Radio UK", genre: "Great Music & Chris Evans", url: "https://radio.virginradio.co.uk/stream" },
-            { id: 11, name: "Gold Radio", genre: "Gold Hits", url: "https://media-ice.musicradio.com/GoldMP3" },
-            { id: 12, name: "Classic FM", genre: "Classical Masterpieces", url: "https://media-ice.musicradio.com/ClassicFMMP3" },
-            { id: 13, name: "Heart Xmas", genre: "Feel Good Christmas Hits", url: "https://media-ice.musicradio.com/HeartXmasMP3" },
-            { id: 14, name: "Smooth Christmas", genre: "The Best Christmas Mix", url: "https://media-ice.musicradio.com/SmoothXmasMP3" },
+            { id: 11, name: "Gold Radio", genre: "Gold Hits", url: "https://media-ice.musicradio.com/GoldMP3", hlsUrl: globalHls("Gold") },
+            { id: 12, name: "Classic FM", genre: "Classical Masterpieces", url: "https://media-ice.musicradio.com/ClassicFMMP3", hlsUrl: globalHls("ClassicFM") },
+            { id: 13, name: "Heart Xmas", genre: "Feel Good Christmas Hits", url: "https://media-ice.musicradio.com/HeartXmasMP3", hlsUrl: globalHls("HeartXmas") },
+            { id: 14, name: "Smooth Christmas", genre: "The Best Christmas Mix", url: "https://media-ice.musicradio.com/SmoothXmasMP3", hlsUrl: globalHls("SmoothXmas") },
 
         ];
 
@@ -255,6 +268,7 @@
         let activeStreamUrl = null;
         let switchToken = 0;    // bumped on every switch so a superseded play() never touches the UI
         let connecting = false; // true while a play() request is still in flight
+        let hls = null;         // active hls.js engine (null while a plain Direct-MP3 stream is playing)
 
         function renderStations() {
             grid.innerHTML = '';
@@ -273,32 +287,120 @@
             });
         }
 
+        // Tear down the hls.js engine (while attached it owns the <audio> element through
+        // Media Source Extensions) so the next stream always starts from a clean slate.
+        function destroyHls() {
+            if (hls) {
+                try { hls.destroy(); } catch (e) { /* already gone */ }
+                hls = null;
+            }
+        }
+
+        // ---- Direct-MP3 / AAC live streams through a MediaSource --------------------------
+        // Edge/Chrome will not start an endless Direct-MP3 <audio src> until they have
+        // buffered roughly a megabyte of it (~47-60s). Pulling the same bytes in with
+        // fetch() and feeding a MediaSource SourceBuffer starts playback as soon as the
+        // first audio frame lands (~1-2s). If MediaSource is missing, or cannot take the
+        // stream's MIME type, playDirect() falls back to the plain <audio src> path.
+        const MSE_MAX_BUFFERED = 90;  // seconds of audio kept in the SourceBuffer
+        const MSE_KEEP_BEHIND = 20;   // seconds left behind the playhead after a trim
+        const MSE_START_TIMEOUT = 8000; // give up on MSE and fall back after this long
+        let mse = null;               // { ms, sb, objectUrl, controller, watchdog } while live
+
+        function destroyMse() {
+            if (!mse) return;
+            const active = mse;
+            mse = null;
+            clearTimeout(active.watchdog);
+            try { active.controller.abort(); } catch (e) { /* nothing in flight */ }
+            try { if (active.ms.readyState === 'open') active.ms.endOfStream(); } catch (e) { /* already closing */ }
+            try { URL.revokeObjectURL(active.objectUrl); } catch (e) { /* already gone */ }
+        }
+
+        // Which MSE MIME type can take this stream? (checked against the proxy's Content-Type)
+        function mseMimeFor(contentType) {
+            if (typeof MediaSource === 'undefined' || typeof MediaSource.isTypeSupported !== 'function') return null;
+            const type = (contentType || '').split(';')[0].trim().toLowerCase();
+            const candidates = (type === 'audio/aac' || type === 'audio/aacp' || type === 'audio/adts')
+                ? ['audio/aac', 'audio/aacp']
+                : ['audio/mpeg'];
+            for (let i = 0; i < candidates.length; i++) {
+                if (MediaSource.isTypeSupported(candidates[i])) return candidates[i];
+            }
+            return null;
+        }
+
+        // Keep the SourceBuffer from growing forever - an endless live stream would
+        // otherwise eventually hit QuotaExceededError. (force = trim after that error.)
+        function trimMseBuffer(sb, force) {
+            return new Promise(resolve => {
+                try {
+                    if (!sb.buffered.length || sb.updating) return resolve();
+                    const start = sb.buffered.start(0);
+                    const end = sb.buffered.end(sb.buffered.length - 1);
+                    const removeTo = (audioPlayer.currentTime || 0) - MSE_KEEP_BEHIND;
+                    if (removeTo <= start || (!force && end - start <= MSE_MAX_BUFFERED)) return resolve();
+                    const onEnd = () => { sb.removeEventListener('updateend', onEnd); resolve(); };
+                    sb.addEventListener('updateend', onEnd);
+                    sb.remove(start, Math.min(removeTo, end));
+                } catch (e) { resolve(); }
+            });
+        }
+
+        // Feed the fetch() body straight into the SourceBuffer, one chunk at a time.
+        async function pumpMse(sb, reader, token) {
+            const alive = () => token === switchToken && mse && mse.sb === sb;
+            const append = (chunk) => new Promise((resolve, reject) => {
+                const done = () => { sb.removeEventListener('updateend', onEnd); sb.removeEventListener('error', onErr); };
+                const onEnd = () => { done(); resolve(); };
+                const onErr = () => { done(); reject(new Error('SourceBuffer error')); };
+                sb.addEventListener('updateend', onEnd);
+                sb.addEventListener('error', onErr);
+                try { sb.appendBuffer(chunk); } catch (e) { done(); reject(e); }
+            });
+            try {
+                while (alive()) {
+                    const { done, value } = await reader.read();
+                    if (done || !alive()) return;
+                    try {
+                        await append(value);
+                    } catch (e) {
+                        if (!e || e.name !== 'QuotaExceededError') return;
+                        await trimMseBuffer(sb, true);
+                    }
+                    if (!alive()) return;
+                    await trimMseBuffer(sb, false);
+                }
+            } catch (e) { /* the reader is cancelled whenever the stream is switched */ }
+        }
+
         // Stop whatever is playing and reset the media element before a new stream
         // starts. Clearing the source + load() also settles the old play() request,
         // which is what makes its AbortError harmless.
         function stopAudio() {
             switchToken++;
             connecting = false;
+            destroyHls();
+            destroyMse();
             audioPlayer.pause();
             audioPlayer.removeAttribute('src');
             audioPlayer.load();
         }
 
-        function startStream(url, stationId, statusText, playingText, errorText) {
+        function startStream(stream, stationId, statusText, playingText, errorText) {
             stopAudio();
             const token = switchToken;
             activeStationId = stationId;
-            activeStreamUrl = url;
+            activeStreamUrl = stream.url;
             nowPlaying.innerText = statusText;
             renderStations();
 
-            audioPlayer.src = `/proxy-stream?url=${encodeURIComponent(url)}&_t=${Date.now()}`;
-            connecting = true;
-            audioPlayer.play().then(() => {
+            const settledPlaying = () => {
                 if (token !== switchToken) return;
                 connecting = false;
                 nowPlaying.innerText = playingText;
-            }).catch(e => {
+            };
+            const settledError = (e) => {
                 if (token !== switchToken) return;
                 connecting = false;
                 // pause() + a new source always aborts the previous play() request, so
@@ -306,7 +408,84 @@
                 if (e && e.name === 'AbortError') return;
                 console.log("Playback error:", e);
                 nowPlaying.innerText = errorText;
-            });
+            };
+            // Plain <audio src> fallback: the original Direct-MP3 path (MKFM, Boom, Virgin
+            // and any HLS fallback). Only used when the MediaSource path is unavailable.
+            const playViaSrc = () => {
+                destroyMse();
+                audioPlayer.src = `/proxy-stream?url=${encodeURIComponent(stream.url)}&_t=${Date.now()}`;
+                connecting = true;
+                audioPlayer.play().then(settledPlaying).catch(settledError);
+            };
+
+            // Direct-MP3/AAC path: stream the proxied bytes into a MediaSource so playback
+            // starts in ~1-2s instead of waiting for ~1MB of <audio src> pre-buffer.
+            const playDirect = () => {
+                if (typeof MediaSource === 'undefined' || typeof fetch !== 'function') { playViaSrc(); return; }
+                const controller = new AbortController();
+                const proxyUrl = `/proxy-stream?url=${encodeURIComponent(stream.url)}&_t=${Date.now()}`;
+                connecting = true;
+                fetch(proxyUrl, { signal: controller.signal })
+                    .then(res => {
+                        if (token !== switchToken) { controller.abort(); return; }
+                        const mime = (res.ok && res.body) ? mseMimeFor(res.headers.get('content-type')) : null;
+                        if (!mime) throw new Error('MediaSource cannot play this stream');
+                        const ms = new MediaSource();
+                        const objectUrl = URL.createObjectURL(ms);
+                        mse = { ms, sb: null, objectUrl, controller, watchdog: null };
+                        ms.addEventListener('sourceopen', () => {
+                            if (token !== switchToken || !mse || mse.ms !== ms) return;
+                            try {
+                                mse.sb = ms.addSourceBuffer(mime);
+                            } catch (e) {
+                                playViaSrc();
+                                return;
+                            }
+                            pumpMse(mse.sb, res.body.getReader(), token);
+                        }, { once: true });
+                        audioPlayer.src = objectUrl;
+                        // If MSE never manages to start, drop back to the plain path once.
+                        mse.watchdog = setTimeout(() => {
+                            if (token === switchToken && mse && audioPlayer.paused) playViaSrc();
+                        }, MSE_START_TIMEOUT);
+                        return audioPlayer.play().then(settledPlaying).catch(settledError);
+                    })
+                    .catch(err => {
+                        if (token !== switchToken) return;
+                        if (err && err.name === 'AbortError') return;
+                        playViaSrc();
+                    });
+            };
+
+            // Prefer HLS so live stations start in 1-3s rather than buffering ~1MB of MP3.
+            // hls.js drives the same <audio> element via MSE (Edge/Chrome); Safari uses native HLS.
+            if (stream.hlsUrl && typeof Hls !== 'undefined' && Hls.isSupported()) {
+                connecting = true;
+                let fellBack = false;
+                hls = new Hls();
+                hls.on(Hls.Events.MANIFEST_PARSED, () => {
+                    audioPlayer.play().then(settledPlaying).catch(settledError);
+                });
+                hls.on(Hls.Events.ERROR, (evt, data) => {
+                    if (token !== switchToken || !data.fatal) return;
+                    // If HLS cannot start, fall back once to the Direct-MP3 proxy.
+                    if (!fellBack && stream.url) {
+                        fellBack = true;
+                        destroyHls();
+                        playDirect();
+                    } else {
+                        settledError(new Error(`HLS ${data.type} ${data.details}`));
+                    }
+                });
+                hls.attachMedia(audioPlayer);
+                hls.loadSource(stream.hlsUrl);
+            } else if (stream.hlsUrl && audioPlayer.canPlayType('application/vnd.apple.mpegurl')) {
+                audioPlayer.src = stream.hlsUrl;
+                connecting = true;
+                audioPlayer.play().then(settledPlaying).catch(settledError);
+            } else {
+                playDirect();
+            }
         }
 
         function playStation(station) {
@@ -314,7 +493,7 @@
             // so a double-click cannot pause()/load() the stream it has just started.
             if (station.url === activeStreamUrl && (connecting || !audioPlayer.paused)) return;
             startStream(
-                station.url,
+                station,
                 station.id,
                 `Switching to ${station.name}...`,
                 `Now Playing: ${station.name}`,
@@ -328,7 +507,7 @@
             if (urlInput === activeStreamUrl && (connecting || !audioPlayer.paused)) return;
 
             startStream(
-                urlInput,
+                { url: urlInput, hlsUrl: /\.m3u8(\?|$)/i.test(urlInput) ? urlInput : null },
                 null,
                 `Connecting to Custom Stream...`,
                 `Now Playing: Custom Stream`,
