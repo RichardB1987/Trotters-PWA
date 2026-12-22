@@ -206,6 +206,21 @@
             z-index: 3;
             mix-blend-mode: overlay;
         }
+        /* Thin dark divider line at each wedge boundary (5 wedges = every 72deg).
+           Drawn as crisp anti-aliased SVG lines (one per boundary) so the seams stay
+           clean instead of stair-stepping like the old repeating-conic-gradient wedge.
+           Sits above the grooves/sheen but below the hub, and rotates with the wheel. */
+        .wheel-dividers {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+        }
+        .wheel-dividers line {
+            stroke: rgba(12, 13, 18, 0.9);
+            stroke-width: 1;
+            stroke-linecap: butt;
+        }
         /* Winning wedge highlight overlay removed */
         .wheel-pointer {
             position: absolute;
@@ -691,6 +706,18 @@
             <div class="wheel-container">
                 <div class="wheel-pointer"></div>
                 <div class="wheel" id="categoryWheel">
+                    <!-- Radial dividers as crisp anti-aliased SVG lines: one per wedge
+                         boundary at 0/72/144/216/288deg, running from under the hub out to
+                         the outer rim. viewBox is 100x100 centred on (50,50); each line
+                         starts at r=7 (hidden beneath the fixed 58px hub at every wheel
+                         size) and ends at r=50 (the inner edge of the border = the rim). -->
+                    <svg class="wheel-dividers" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                        <line x1="50" y1="43" x2="50" y2="0" />
+                        <line x1="56.657" y1="47.837" x2="97.553" y2="34.549" />
+                        <line x1="54.115" y1="55.663" x2="79.389" y2="90.451" />
+                        <line x1="45.885" y1="55.663" x2="20.611" y2="90.451" />
+                        <line x1="43.343" y1="47.837" x2="2.447" y2="34.549" />
+                    </svg>
                     <div class="wheel-center"></div>
                 </div>
             </div>
@@ -742,6 +769,37 @@
             "🎶 Decade",
             "⏱️ Within 3 years"
         ];
+
+        // ---- Wheel configuration (single source of truth) -------------------------------
+        // The wheel is drawn from WHEEL_SEGMENTS, and each mode's category list maps 1:1
+        // to those wedges by index (index 0 = first wedge, clockwise from 12 o'clock).
+        // The same 5 colours are used by the phone card (bingo-card.html) - keep in sync.
+        const WHEEL_SEGMENTS = [
+            { name: 'Blue',   color: '#3b82f6' }, // 0deg - 72deg
+            { name: 'Purple', color: '#8b5cf6' }, // 72deg - 144deg
+            { name: 'Pink',   color: '#ec4899' }, // 144deg - 216deg
+            { name: 'Amber',  color: '#f59e0b' }, // 216deg - 288deg
+            { name: 'Green',  color: '#10b981' }  // 288deg - 360deg
+        ];
+
+        // Where the pointer actually reads the wheel, measured clockwise from 12 o'clock.
+        // The .wheel-pointer is rotated 35deg, so it reads at 35deg - NOT at 0deg.
+        const POINTER_ANGLE_DEG = 35;
+
+        // Land inside the middle 60% of a wedge so the pointer never stops on a seam.
+        const SAFE_ZONE_FRACTION = 0.6;
+
+        // Draw the wheel from WHEEL_SEGMENTS so the visible wedges can never drift from
+        // the category lists below (the static CSS gradient is only a no-JS fallback).
+        function buildWheel() {
+            const wheel = document.getElementById('categoryWheel');
+            const n = WHEEL_SEGMENTS.length;
+            const slice = 360 / n;
+            const stops = WHEEL_SEGMENTS.map((seg, i) =>
+                `${seg.color} ${i * slice}deg ${(i + 1) * slice}deg`
+            );
+            wheel.style.background = `conic-gradient(${stops.join(', ')})`;
+        }
 
         let currentMode = 'beginner';
         let deck = [];
@@ -841,6 +899,17 @@
             });
         }
 
+        // Proper Fisher-Yates shuffle: returns a NEW shuffled array and never mutates
+        // the array passed in, so the original track list keeps its order.
+        function shuffle(array) {
+            const out = array.slice();
+            for (let i = out.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const t = out[i]; out[i] = out[j]; out[j] = t;
+            }
+            return out;
+        }
+
         async function initGame() {
             deck = [];
             for (const decade in DECADE_SEEDS) {
@@ -853,7 +922,7 @@
                     });
                 }
             }
-            deck.sort(() => Math.random() - 0.5);
+            deck = shuffle(deck);
             if (deck.length > 0) {
                 loadTrack(0);
             }
@@ -901,17 +970,35 @@
             wheelSound.currentTime = 0;
             wheelSound.play().catch(e => console.error("Wheel sound failed", e));
 
-            const numSegments = categories.length;
-            const sliceDegree = 360 / numSegments;
-            const randomIndex = Math.floor(Math.random() * numSegments);
+            const n = WHEEL_SEGMENTS.length;
+            const slice = 360 / n;
+
+            // 1. Choose the wedge to land on, and a point inside the middle of it
+            //    (SAFE_ZONE_FRACTION of the wedge width, centred) so the pointer can
+            //    never stop ambiguously on a seam between two wedges.
+            const targetIndex = Math.floor(Math.random() * n);
+            const safeHalf = (slice * SAFE_ZONE_FRACTION) / 2;
+            const offset = (Math.random() * 2 - 1) * safeHalf;
+            const localAngle = targetIndex * slice + slice / 2 + offset;
+
+            // 2. Work out the rotation that puts that local angle under the pointer.
+            //    The wheel is drawn with rotate(-R): a wedge at local angle `a` appears
+            //    at screen angle (a - R), so we need R = a - POINTER_ANGLE_DEG.
+            const baseRotation = ((localAngle - POINTER_ANGLE_DEG) % 360 + 360) % 360;
+            const currentResidue = ((currentRotation % 360) + 360) % 360;
+            const delta = ((baseRotation - currentResidue) % 360 + 360) % 360;
             const extraSpins = 360 * (5 + Math.floor(Math.random() * 3));
-            const targetDegree = extraSpins + (randomIndex * sliceDegree) + (sliceDegree / 2);
             
-            currentRotation += targetDegree;
+            currentRotation += extraSpins + delta;
             wheel.style.transform = `rotate(-${currentRotation}deg)`;
 
             setTimeout(() => {
-                display.textContent = categories[randomIndex];
+                // 3. Derive the winner from the pointer's final angle and the wheel's
+                //    actual wedge layout - never from a separate random pick, so the
+                //    shown category can never disagree with what is under the pointer.
+                const pointerLocalAngle = ((POINTER_ANGLE_DEG + currentRotation) % 360 + 360) % 360;
+                const winnerIndex = Math.floor(pointerLocalAngle / slice) % n;
+                display.textContent = categories[winnerIndex];
                 display.style.color = 'var(--gold)';
 
                 // Restore volume
@@ -1033,6 +1120,7 @@
             }
         });
 
+        buildWheel();
         initGame();
     </script>
     </div>
