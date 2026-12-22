@@ -327,7 +327,7 @@
   var stage = $('stage');
 
   VIEWS.boot = {
-    build: function () { stage.appendChild(h('div', { class: 'center' }, [h('p', { class: 'sub', text: 'Setting up your room...' })])); },
+    build: function () { stage.appendChild(h('div', { class: 'center' }, [h('p', { class: 'sub', id: 'bootMsg', text: 'Setting up your room...' })])); },
     update: function () {}
   };
 
@@ -638,6 +638,11 @@
   function connect() {
     var sock = io();
     S.sock = sock;
+    // if the server never answers, say so instead of spinning forever
+    setTimeout(function () {
+      var m = $('bootMsg');
+      if (!S.state && m) m.textContent = 'Cannot reach the game server. Stop it and run npm start again (make sure you are on the lost-for-words branch), then reload this page.';
+    }, 6000);
     sock.on('connect', function () {
       $('net').hidden = true;
       var code = ssg(K_CODE);
