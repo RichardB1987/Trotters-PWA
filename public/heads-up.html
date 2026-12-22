@@ -1140,8 +1140,15 @@
         let gameActive = false;
         let timeUpPlayed = false;  // once-per-round guard for the time-up sound
 
+        // Proper Fisher-Yates shuffle: returns a NEW shuffled array and never mutates
+        // the array passed in, so buildDeck can reuse `remaining` / `all` safely.
         function shuffle(arr) {
-            return arr.slice().sort(() => Math.random() - 0.5);
+            const out = arr.slice();
+            for (let i = out.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const t = out[i]; out[i] = out[j]; out[j] = t;
+            }
+            return out;
         }
 
         function selectCategory(cat) {
